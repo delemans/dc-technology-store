@@ -7,7 +7,10 @@
   "reloj-inteligente-smartwatch-h19": "ANC ya no ofrece este producto",
   "reloj-inteligente-smartwatch-z90": "ANC ya no ofrece este producto",
   "reloj-inteligente-smartwatch-m9": "ANC ya no ofrece este producto",
+  "netflix": "Agotado o retirado en ANC",
+  "disney-plus": "Agotado o retirado en ANC",
   "iptv-smarters": "ANC ya no ofrece este producto",
+  "combo-3-o-4-plataformas": "Agotado o retirado en ANC",
   "youtube-premium": "Agotado o retirado en ANC",
   "capcut-pro": "Agotado o retirado en ANC",
   "office-365": "Agotado o retirado en ANC",
@@ -916,9 +919,6 @@
   "er-gorra-yeison-jimenez-ch557-2047": "Emprende Red en pausa (solo se vende lo de ANC)"
  },
  "variantes": {
-  "netflix": {
-   "Pantalla Internacional 30 días": "ANC ya no ofrece este plan"
-  },
   "prime-video": {
    "Cuenta Completa (6 Dispositivos)": "ANC ya no ofrece este plan"
   },
@@ -970,5 +970,5 @@
    "Acero de Lujo P13": 3
   }
  },
- "actualizado": "2026-11-26T02:33:07.025Z"
+ "actualizado": "2026-11-30T02:25:24.961Z"
 }
