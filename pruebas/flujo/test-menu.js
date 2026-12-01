@@ -190,3 +190,36 @@ ok(llega('573001110081', 'canva').texto.startsWith('💻 *Canva Pro*'), 'un solo
 ok(llega('573001110082', 'ya pagué').via === 'ia' && llega('573001110083', 'cuál me recomiendas para ver fútbol').via === 'ia', 'sin coincidencias o frase larga → IA');
 memoria.ia = { ...(memoria.ia || {}), '573001110084': Date.now() };
 ok(llega('573001110084', 'disney').via === 'ia', 'en medio de una charla con la IA no se interrumpe con la búsqueda');
+
+// --- 01/12/2026 · Silencio BAENAMORA a toda prueba, promos y servicio técnico ---
+etiqueta('labels.edit', { id: '8', name: '💖 Bae Namora', instance: 'dc-bot' });
+ok(llega('573001116666', 'menu').ruta === null, 'etiqueta con emoji, espacio y minúsculas («💖 Bae Namora») → igual no responde');
+etiqueta('labels.edit', { id: '8', name: 'BAENAMORA', instance: 'dc-bot' });
+for (const t of ['hola', 'menu', '1', '0', 'netflix', 'asesor', 'renovar', 'quiero comprar', 'promos', 'esto es una estafa']) ok(llega('573001116666', t).ruta === null, `BAENAMORA + «${t}» → silencio total`);
+ok(llega('573001116666', null, { message: { imageMessage: { caption: 'ya pagué' } } }).ruta === null && llega('573001116666', null, { message: { audioMessage: { ptt: true } } }).ruta === null, 'BAENAMORA + foto o audio → silencio total');
+etiqueta('labels.association', { instance: 'dc-bot', type: 'add', chatId: '773001000000200@lid', labelId: '8' });
+const crudoAlt = (id, remoteJid, remoteJidAlt) => { datos = { 'Config bot': [config], 'Webhook Evolution': [{ body: { event: 'messages.upsert', data: { key: { remoteJid, remoteJidAlt, fromMe: false, id }, pushName: 'X', message: { conversation: 'hola' } } } }] }; return ejecutar('Normalizar mensaje').length; };
+ok(crudoAlt('ALT1', '573001115555@s.whatsapp.net', '773001000000200@lid') === 0, 'etiqueta en el ID oculto y el mensaje llega por el número → no responde');
+ok(llega('573001115555', 'hola').ruta === null, '…y lo recuerda aunque después llegue solo el número');
+datos = { 'Config bot': [config], 'Normalizar mensaje': [{ numero: '573001116666', ruta: 'menu', jids: [] }] };
+ok(ejecutar('¿Lo atiende una persona?').length === 0, 'segunda barrera: etiqueta puesta mientras se procesaba → no sale la respuesta');
+{
+    const mem = memoria.etiquetas; const antes = mem.sincronizadas; delete mem.sincronizadas;
+    datos = { 'Config bot': [{ ...config, etiquetas_obligatorias: 'si' }], 'Webhook Evolution': [evento('573001112299', { conversation: 'hola' })] };
+    ok(ejecutar('Normalizar mensaje').length === 0 && memoria.sinEtiquetas > 0, 'sin etiquetas cargadas (n8n nuevo) → el bot se calla y queda para avisarte');
+    mem.sincronizadas = antes;
+}
+ok(llega('573001112298', 'hola').ruta === 'menu', 'un cliente normal sigue recibiendo el menú');
+const kbNuevo = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../bot-conocimiento.json'), 'utf8'));
+let p1 = llega('573001112297', 'hola', { kbVivo: kbNuevo });
+ok(/Promos y regalos/.test(p1.texto) && /Servicio técnico para tu PC/.test(p1.texto) && /8️⃣ Hablar con una persona/.test(p1.texto), 'menú de producción: 8 opciones con promos y servicio técnico');
+p1 = llega('573001112297', '2', { kbVivo: kbNuevo });
+ok(/Promos y regalos/.test(p1.texto) && /DCTECH2026/.test(p1.texto) && p1.texto.includes("*1.* ") && !/a cotizar/.test(p1.texto), 'opción 2 → promos reales (cupón y combos) y regalos con precio');
+const p2 = llega('573001112297', '1', { kbVivo: kbNuevo });
+ok(/Responde con el número de la opción/.test(p2.texto), '…elige un regalo → ve sus planes y precios');
+ok(/Servicios técnicos/.test(llega('573001112296', 'revision de mi pc', { kbVivo: kbNuevo }).texto), '«revisión de mi pc» → servicios técnicos');
+llega('573001112295', 'menu', { kbVivo: kbNuevo });
+ok(llega('573001112295', '8', { kbVivo: kbNuevo }).ruta === 'asesor', 'opción 8 → una persona');
+const ocultosAnc = kbNuevo.catalogo.filter((x) => x.oculto && !String(x.id).startsWith('er-'));
+let vistos = ''; for (const c of ['streaming', 'licencias', 'pines', 'tecnologia']) { memoria.menu['573001112294'] = { id: 'principal', opciones: [`cat:${c}`], atras: null, t: Date.now(), activo: true }; vistos += llega('573001112294', '1', { kbVivo: kbNuevo }).texto; }
+ok(ocultosAnc.every((x) => !vistos.includes(x.nombre + ' ·')), `ningún producto oculto por ANC (${ocultosAnc.length}) aparece en el menú`);

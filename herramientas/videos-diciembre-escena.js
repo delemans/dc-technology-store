@@ -386,10 +386,16 @@ ${planes.map((v, i) => `<div class="tk-r" id="tk${i}"><span>${esc(v.nombre)}</sp
                 if (d.tipo === 'categoria') return `<div class="pe a">${esc(d.etiqueta)}</div><div class="pf a">${d.titulo}</div><div class="pc a">${d.imagenes.map((im, i) => `<span style="--i:${i}"><img src="${esc(im)}" alt=""></span>`).join('')}</div><div class="pp a">${esc(d.precio)}</div>${d.sub ? `<div class="ps a">${esc(d.sub)}</div>` : ''}`;
                 if (d.tipo === 'pasos') return `<div class="pf a">${d.titulo}</div>${d.pasos.map((p) => `<div class="pt a"><i>${esc(p[0])}</i><div><b>${esc(p[1])}</b><span>${esc(p[2])}</span></div></div>`).join('')}`;
                 if (d.tipo === 'carga') return `<div class="pe a">${esc(d.etiqueta ?? 'Cargando')}</div><div class="pk a" data-desde="${d.desde ?? 0}" data-hasta="${d.hasta}">${d.desde ?? 0}%</div><div class="pb a"><i></i></div><div class="pf a pf-s">${d.texto}</div>${d.sub ? `<div class="ps a">${esc(d.sub)}</div>` : ''}`;
+                if (d.tipo === 'movil') return `<div class="pf pf-m a">${d.titulo}</div><div class="mv a"><img src="${esc(d.imagen)}" alt=""><i></i></div>${d.sub ? `<div class="ps a">${esc(d.sub)}</div>` : ''}`;
+                if (d.tipo === 'chat') return `<div class="pf pf-m a">${d.titulo}</div><div class="ch">${d.mensajes.map(([q, tx]) => `<div class="gl gl-${q}">${esc(tx).split('\n').join('<br>')}</div>`).join('')}</div>`;
                 if (d.tipo === 'cta') return `<div class="pf a">${d.texto}</div><div class="pw a">💬 ${esc('322 328 4622')}</div><div class="pu a">www.dctecnology.xyz</div>`;
                 return '';
             };
             esc2.innerHTML = D.diapos.map((d, k) => `<div class="dp" id="dp${k}">${html(d)}</div>`).join('');
+            esc2.insertAdjacentHTML('beforeend', `<div id="hist">${D.diapos.map(() => '<i><b></b></i>').join('')}</div><div id="luz"></div>`);
+            // Titulares palabra por palabra
+            esc2.querySelectorAll('.pf').forEach((h) => { const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); const T = []; while (w.nextNode()) T.push(w.currentNode);
+                T.forEach((n) => { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach((p) => { if (!p.trim()) f.append(p); else { const s = document.createElement('span'); s.className = 'pw1'; s.textContent = p; f.append(s); } }); n.replaceWith(f); }); });
             this.eventos = D.diapos.flatMap((d, k) => [{ t: this.ini[k], tipo: k ? 'whoosh' : 'drone' }, { t: this.ini[k] + 0.35, tipo: d.tipo === 'logo' || d.tipo === 'cuenta' ? 'boom' : d.tipo === 'cta' ? 'golpe' : 'tic' }, ...(d.tipo === 'logo' ? [{ t: this.ini[k] + 0.6, tipo: 'brillo' }] : [])]);
             D.diapos.forEach((d, k) => { if (d.tipo === 'logo' || d.tipo === 'cta') rafaga(this.ini[k] + 0.35, W / 2, 820, 70, 0.9); });
         },
@@ -401,10 +407,15 @@ ${planes.map((v, i) => `<div class="tk-r" id="tk${i}"><span>${esc(v.nombre)}</sp
                 S(el, o, `scale(${lerp(1.06, 1, eo(seg(u, 0, d.dur)))})`, { filter: `blur(${lerp(10, 0, eo(seg(u, 0, 0.35)))}px)` });
                 if (!vis) return;
                 el.querySelectorAll('.a').forEach((a, i) => { const x = eb(seg(u, 0.15 + i * 0.2, 0.65 + i * 0.2)); S(a, cl(x * 1.3), `translateY(${lerp(70, 0, x)}px) scale(${lerp(0.9, 1, x)})`); });
+                el.querySelectorAll('.pf .pw1').forEach((s, i) => { const x = eo(seg(u, 0.2 + i * 0.09, 0.62 + i * 0.09)); s.style.transform = `translateY(${lerp(60, 0, x)}px) rotate(${lerp(6, 0, x)}deg)`; s.style.opacity = x; s.style.filter = `blur(${lerp(8, 0, x)}px)`; });
+                const mv = el.querySelector('.mv'); if (mv) { const g = eio(seg(u, 0.2, d.dur)); mv.style.transform += ` perspective(1800px) rotateY(${lerp(-16, 9, g)}deg) rotateX(${lerp(6, 1, g)}deg)`; mv.querySelector('img').style.transform = `scale(${lerp(1, 1.06, g)})`; mv.querySelector('i').style.transform = `translateX(${lerp(-160, 160, seg(u, 0.6, 2.2))}%)`; }
+                el.querySelectorAll('.gl').forEach((g, i, l) => { const a = 0.6 + i * ((d.dur - 1.8) / l.length); const x = eb(seg(u, a, a + 0.4)); S(g, cl(x * 1.4), `translateY(${lerp(50, 0, x)}px) scale(${lerp(0.85, 1, x)})`); });
                 // barra de carga: el porcentaje sube durante la escena
                 el.querySelectorAll('.pk').forEach((k) => { const p = Math.round(lerp(Number(k.dataset.desde), Number(k.dataset.hasta), eio(seg(u, 0.5, d.dur * 0.8)))); k.textContent = `${p}%`; const b = el.querySelector('.pb i'); if (b) b.style.width = `${p}%`; });
                 el.querySelectorAll('.pc span').forEach((sp, i) => { sp.style.transform = `rotate(${(i - 1) * 8}deg) translateY(${Math.abs(i - 1) * 30 + Math.sin(t * 2 + i) * 8}px)`; });
             });
+            document.querySelectorAll('#hist b').forEach((b, k) => { b.style.width = `${seg(t, this.ini[k], this.ini[k] + D.diapos[k].dur) * 100}%`; });
+            S($('#luz'), 1, `translateX(${((t * 260) % 2600) - 1300}px) rotate(18deg)`);
             ['#marca', '#tema', '#h1', '#vit', '#info', '#pie'].forEach((s) => S($(s), 0));
         },
     };
@@ -434,7 +445,7 @@ ${planes.map((v, i) => `<div class="tk-r" id="tk${i}"><span>${esc(v.nombre)}</sp
     let BASE = 0;
     const cierre = document.createElement('div');
     cierre.id = 'cierre';
-    cierre.innerHTML = `<div class="ci-halo"></div><img src="${D.logo}" alt=""><div class="ci-m">DC <b>TECNOLOGY</b></div><div class="ci-l">Tecnología · Plataformas · Pines · Servicio técnico</div>
+    cierre.innerHTML = `<div class="ci-halo"></div><img src="${D.logo}" alt=""><div class="ci-m">DC <b>TECNOLOGY</b></div><div class="ci-l">Tecnología · Plataformas · Servicio técnico</div>
 <div class="ci-w">💬 322 328 4622</div><div class="ci-u">www.dctecnology.xyz</div>`;
     root.appendChild(cierre);
     function outro(u) {

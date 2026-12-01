@@ -25,7 +25,7 @@
         const chip = document.createElement('span');
         chip.id = 'en-vivo';
         chip.className = 'en-vivo';
-        chip.setAttribute('title', 'Precios leídos de la base al abrir la tienda; los proveedores se sincronizan cada 6 horas');
+        chip.setAttribute('title', 'Precios leídos de la base al abrir la tienda; se validan con el proveedor cada 30 minutos');
         chip.innerHTML = '<i aria-hidden="true"></i><span></span>';
         chip.querySelector('span').textContent = `${d.conUnidades ? 'Precios y unidades' : 'Precios'} en vivo · ${d.hora.toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' })}`;
         conteo.insertAdjacentElement('beforebegin', chip);

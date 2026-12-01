@@ -67,7 +67,7 @@ const sel = (ids) => ids.map((i) => porId[i]).filter(Boolean);
 const PROMO = [
     { id: 'menos-de-20000', titulo: 'Regalos por menos de <em>$20.000</em>', sub: 'Para el amigo secreto y los detalles de diciembre', items: datos.filter((x) => desde(x) < 20000).sort((a, b) => desde(a) - desde(b)).slice(0, 6) },
     { id: 'tecnologia', titulo: 'Tecnología para <em>regalar</em>', sub: 'Envíos a todo el país', items: datos.filter((x) => x.tipo === 'tecnologia').slice(0, 6) },
-    { id: 'series', titulo: 'Para los que aman <em>las series</em>', sub: 'La pantalla llega por WhatsApp al validar tu pago', items: sel(['netflix', 'disney-plus', 'hbo-max', 'prime-video', 'vix-premium', 'apple-tv']) },
+    { id: 'series', titulo: 'Para los que aman <em>las series</em>', sub: 'La pantalla llega por WhatsApp al validar tu pago', items: sel(['netflix', 'disney-plus', 'hbo-max', 'prime-video', 'vix-premium', 'apple-tv', 'paramount-plus', 'universal-plus']) },
     { id: 'como-comprar', info: 'pasos' },
     { id: 'gamer', titulo: 'Para el <em>gamer</em> de la casa', sub: 'Vacaciones de pura partida', items: sel(['diademas-gamer-a3s-alambrico', 'pin-virtual-roblox', 'crunchyroll', 'diademas-inalambricas-cr-8-con-luces-r9s7x']) },
     { id: 'whatsapp', titulo: 'Regalos que llegan <em>por WhatsApp</em>', sub: 'Pines para regalar sin tarjeta de crédito', items: datos.filter((x) => x.tipo === 'pines').slice(0, 6) },
@@ -78,6 +78,16 @@ const PROMO = [
     { id: 'futbol', titulo: 'Diciembre <em>de fútbol</em>', sub: 'Que no te cuenten el partido', items: sel(['directv-go', 'pin-virtual-win-play', 'pin-virtual-directv-go']) },
     { id: 'estudio', titulo: 'Arranca el 2027 <em>con todo</em>', sub: 'Para estudiar, trabajar y proteger tu PC', items: sel(['canva-pro', 'duolingo-super', 'mcafee-antivirus', 'servicio-mantenimiento-computadores', 'servicio-reparacion-repuestos', 'pin-virtual-datacredito']) },
     { id: 'ultimas', titulo: '<em>Últimas unidades</em>', sub: 'Unidades reales disponibles hoy', items: datos.filter((x) => x.tipo === 'tecnologia' && x.quedan && x.quedan <= 5).slice(0, 6) },
+    // 01/12/2026 · fichas de equipos (una por producto, con sus características reales y unidades), servicios, consejos y fin de año
+    ...datos.filter((x) => x.tipo === 'tecnologia').map((x) => ({ id: `equipo-${x.id.slice(0, 40)}`, info: 'ficha', x, nombre: `Conoce: ${corto(x.nombre)}` })),
+    { id: 'revision-se-descuenta', info: 'lista', nombre: 'La revisión se descuenta', titulo: 'Tu revisión <em>se descuenta</em>', sub: 'Servicio técnico para tu computador', lista: [['🔍', `Revisión ${cop(desde(porId['servicio-reparacion-repuestos']))}`, 'Te decimos qué tiene y cuánto cuesta repararlo'], ['🤝', 'Tú decides', 'La reparación se cotiza después de revisar'], ['💸', 'Si reparas, se descuenta', 'Lo que pagaste por la revisión baja del total']] },
+    { id: 'senales-mantenimiento', info: 'lista', nombre: 'Señales de mantenimiento', titulo: 'Tu PC <em>pide ayuda</em> si…', sub: `Mantenimiento desde ${cop(desde(porId['servicio-mantenimiento-computadores']))}`, lista: [['🐢', 'Está lento', 'Tarda en encender y en abrir programas'], ['🔥', 'Se calienta', 'El ventilador suena fuerte'], ['🔌', 'Se apaga o se reinicia', 'Sin que tú lo hagas'], ['🧹', 'Nunca lo han limpiado', 'El polvo lo asfixia']] },
+    { id: 'pantalla-o-cuenta', info: 'lista', nombre: 'Pantalla o cuenta completa', titulo: '¿Pantalla o <em>cuenta completa</em>?', sub: 'Elige según cómo ves', lista: [['1️⃣', 'Pantalla', 'Un perfil para ti, en un dispositivo a la vez. Lo más económico'], ['👨‍👩‍👧', 'Cuenta completa', 'La cuenta entera, con varios perfiles para la familia'], ['💬', '¿Dudas?', `Escríbenos al ${WA} y te ayudamos`]] },
+    { id: 'compra-segura', info: 'lista', nombre: 'Compra segura', titulo: 'En diciembre, <em>compra seguro</em>', sub: 'Consejos para comprar por internet', lista: [['🌐', 'Escribe tú la dirección', 'La nuestra es dctecnology.xyz'], ['🔑', 'Nunca des tus claves', 'Nadie debe pedirte la del banco'], ['🧾', 'Guarda el comprobante', 'Hasta recibir tu pedido']] },
+    { id: 'tu-negocio-2027', info: 'lista', nombre: 'Tu negocio en 2027', titulo: 'Tu negocio <em>en internet</em>', sub: 'Propósito 2027: te lo hacemos y lo cotizamos contigo', lista: [['🌐', 'Catálogo virtual', 'Con tus productos y precios'], ['💬', 'Pedidos por WhatsApp', 'Ordenados y claros'], ['🤖', 'Automatizaciones', 'Menos tareas a mano'], ['📊', 'Tableros', 'Ventas e inventario al día']] },
+    { id: 'fin-de-ano', titulo: 'Cierra el año <em>con todo</em>', sub: 'Para arrancar el 2027 al día', items: sel(['servicio-mantenimiento-computadores', 'mcafee-antivirus', 'canva-pro', 'duolingo-super', 'spotify-premium', 'auriculares-inalambricos-de-gancho-sp16']) },
+    { id: 'viaje', titulo: 'Para el <em>viaje</em> de diciembre', sub: 'Música y películas para el camino', items: sel(['auriculares-inalambricos-m25-con-powerbank', 'spotify-premium', 'prime-video', 'deezer-premium', 'diademas-inalambricas-cr-8-con-luces-r9s7x', 'hbo-max']) },
+    { id: 'estudia-y-crea', titulo: 'Estudia y <em>crea</em>', sub: 'Vacaciones que sí sirven', items: sel(['canva-pro', 'duolingo-super', 'mcafee-antivirus']) },
 ].filter((p) => p.info || p.items.length >= 3);
 
 /* ---------- Calendario 25/11 → 31/12 ---------- */
@@ -113,32 +123,32 @@ const plan = dias.map((d) => {
 /* ---------- Diseño de las imágenes nuevas ---------- */
 const LOGO = `data:image/png;base64,${fs.readFileSync(path.join(RAIZ, 'img', 'logo-dc-192.png')).toString('base64')}`;
 const CSS = `*{box-sizing:border-box}html,body{margin:0;overflow:hidden;font-family:Inter,system-ui,sans-serif}
-body{position:relative;display:flex;flex-direction:column;color:#fff;background:radial-gradient(70% 40% at 100% 0%,rgba(224,52,69,.55),transparent 60%),radial-gradient(70% 40% at 0% 100%,rgba(31,122,77,.55),transparent 60%),#0B0F1E}
-em{font-style:normal;color:#F2C14E}
+body{position:relative;display:flex;flex-direction:column;color:#fff;background:radial-gradient(70% 40% at 100% 0%,rgba(224,52,69,.55),transparent 60%),radial-gradient(70% 40% at 0% 100%,rgba(255,42,95,.28),transparent 60%),#0A0B10}
+em{font-style:normal;color:#FF7587}
 .copo{position:absolute;border-radius:50%;background:#fff;opacity:.5}
-.cab{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;padding:46px 0 0;font:900 40px/1 Outfit;letter-spacing:.06em}.cab img{width:76px;height:76px;border-radius:18px;background:#fff}.cab b{color:#F2C14E}
+.cab{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;padding:46px 0 0;font:900 40px/1 Outfit;letter-spacing:.06em}.cab img{width:76px;height:76px;border-radius:18px;background:#fff}.cab b{color:#FF7587}
 .pie{position:relative;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 56px;background:#000;font:800 34px/1 Inter}
-.pie .w{display:flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:#059669}.pie .u{font:900 34px/1 Outfit}.pie .u b{color:#F2C14E}
+.pie .w{display:flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:#059669}.pie .u{font:900 34px/1 Outfit}.pie .u b{color:#FF7587}
 h1{position:relative;margin:30px 60px 0;font:900 84px/1.04 Outfit;letter-spacing:-.02em;text-align:center;text-wrap:balance}
 .sub{position:relative;margin:16px 60px 0;font:600 32px/1.3 Inter;text-align:center;opacity:.85}
 .grid{position:relative;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:34px 56px;align-content:center}
 .grid.dos{grid-template-columns:repeat(2,1fr);padding:34px 120px}
 .it{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:#fff;color:#141824;box-shadow:0 26px 50px -26px rgba(0,0,0,.8)}
-.it .f{aspect-ratio:1.15;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#fff,#EEF0F4 60%,#DDE2E9)}.it .f img{width:76%;height:76%;object-fit:contain}
+.it .f{height:205px;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#fff,#EEF0F4 60%,#DDE2E9)}.it .f img{width:76%;height:165px;object-fit:contain}
 .it .n{padding:14px 16px 4px;font:800 25px/1.15 Inter;text-align:center;min-height:64px;display:grid;place-items:center}
 .it .p{padding:0 16px 16px;font:900 36px/1 Outfit;color:#C8102E;text-align:center}
 .it .q{margin:0 auto 14px;padding:6px 14px;border-radius:999px;background:#C8102E;color:#fff;font:800 18px/1 Inter}
 .pasos{position:relative;flex:1;display:grid;gap:24px;padding:40px 70px;align-content:center}
 .paso{display:flex;gap:28px;align-items:center;padding:30px 34px;border-radius:30px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
-.paso i{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:900 52px/1 Outfit;font-style:normal;background:#F2C14E;color:#1A0B00}
+.paso i{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:900 52px/1 Outfit;font-style:normal;background:#C8102E;color:#fff}
 .paso b{display:block;font:900 40px/1.1 Outfit}.paso span{display:block;margin-top:8px;font:600 28px/1.3 Inter;opacity:.85}
 /* cuenta regresiva */
 .etq{position:relative;align-self:center;margin-top:60px;padding:14px 30px;border-radius:999px;background:#C8102E;font:800 30px/1 Inter;letter-spacing:.16em;text-transform:uppercase}
-.num{position:relative;text-align:center;margin-top:24px;font:900 330px/.85 Outfit;letter-spacing:-.04em;background:linear-gradient(180deg,#FFF6D8,#F2C14E 60%,#C98A1C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{position:relative;text-align:center;margin-top:24px;font:900 330px/.85 Outfit;letter-spacing:-.04em;background:linear-gradient(180deg,#FFFFFF,#FF8A97 55%,#E03445);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num.txt{font-size:200px;line-height:.95}
 .lin{position:relative;text-align:center;font:900 76px/1 Outfit;margin-top:10px}
-.dia{position:relative;margin:56px 70px 0;flex:1;display:flex;flex-direction:column;border-radius:44px;overflow:hidden;background:#fff;color:#141824;box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 0 8px #F2C14E}
-.dia .k{padding:22px;background:#F2C14E;color:#1A0B00;text-align:center;font:900 32px/1 Outfit;letter-spacing:.12em;text-transform:uppercase}
+.dia{position:relative;margin:56px 70px 0;flex:1;display:flex;flex-direction:column;border-radius:44px;overflow:hidden;background:#fff;color:#141824;box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 0 8px #E03445}
+.dia .k{padding:22px;background:#C8102E;color:#fff;text-align:center;font:900 32px/1 Outfit;letter-spacing:.12em;text-transform:uppercase}
 .dia .f{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#fff,#EEF0F4 60%,#DDE2E9)}.dia .f img{max-width:70%;max-height:85%;object-fit:contain}
 .dia .n{padding:22px 30px 6px;text-align:center;font:900 50px/1.1 Outfit}.dia .s{padding:0 40px;text-align:center;font:600 28px/1.3 Inter;color:#4A5160}
 .dia .p{padding:16px 30px 30px;text-align:center;font:900 76px/1 Outfit;color:#C8102E}
@@ -158,13 +168,17 @@ function htmlPromo(p) {
 <div class="paso"><i>📱</i><div><b>Pagas desde tu app</b><span>Nequi, Daviplata o Llave Bre-B</span></div></div>
 <div class="paso"><i>🚚</i><div><b>Envíos a todo el país</b><span>Y lo digital llega por WhatsApp al validar tu pago</span></div></div>
 <div class="paso"><i>🛠</i><div><b>Servicio técnico</b><span>Revisión de tu PC por ${cop(desde(porId['servicio-reparacion-repuestos']))}</span></div></div></div>`);
+    if (p.info === 'lista') return marco(1350, `<h1>${p.titulo}</h1><p class="sub">${esc(p.sub)}</p><div class="pasos">${p.lista.map(([i, b, t]) => `<div class="paso"><i>${i}</i><div><b>${esc(b)}</b><span>${esc(t)}</span></div></div>`).join('')}</div>`);
+    if (p.info === 'ficha') { const x = p.x; return marco(1350, `<h1 style="font-size:70px">${esc(corto(x.nombre))}</h1><p class="sub">${esc(x.s)}</p><div style="position:relative;display:flex;gap:34px;padding:36px 56px;flex:1;align-items:center">
+<div style="flex:none;width:450px;height:520px;border-radius:40px;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#fff,#EEF0F4 60%,#DDE2E9);box-shadow:0 0 0 6px #FF5C72,0 40px 70px -30px #000"><img src="${esc(x.imagen)}" style="width:84%;height:84%;object-fit:contain" alt=""></div>
+<div style="flex:1;display:grid;gap:18px">${x.b.map((b) => `<div style="padding:22px 26px;border-radius:24px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 2px rgba(255,255,255,.13);font:800 31px/1.2 Inter">✅ ${esc(b)}</div>`).join('')}<div style="font:900 84px/1 Outfit;margin-top:8px">${precioTxt(x)}</div>${x.quedan && x.quedan <= 5 ? `<div style="justify-self:start;padding:12px 22px;border-radius:999px;background:#C8102E;font:800 28px/1 Inter">Solo quedan ${x.quedan}</div>` : ''}<div style="font:700 28px/1.3 Inter;opacity:.85">🚚 Envíos a todo el país · garantía</div></div></div>`); }
     const it = p.items.slice(0, 6);
     return marco(1350, `<h1>${p.titulo}</h1><p class="sub">${esc(p.sub)}</p><div class="grid${it.length === 4 ? ' dos' : ''}">${it.map((x) => `<div class="it"><div class="f"><img src="${esc(x.imagen)}" alt=""></div><div class="n">${esc(corto(x.nombre))}</div><div class="p">${precioTxt(x)}</div>${x.quedan && x.quedan <= 5 ? `<div class="q">Solo quedan ${x.quedan}</div>` : ''}</div>`).join('')}</div>`);
 }
 const minimoTipo = (t) => cop(Math.min(...datos.filter((x) => x.tipo === t).map(desde)));
 function htmlExpectativa(n) {
     return marco(1920, `<div class="etq">✨ Muy pronto</div><div class="num">${n}</div><div class="lin">${n === 1 ? 'día' : 'días'}</div>
-<h1 style="margin-top:70px">La nueva era de<br><em>DC Tecnology</em></h1><p class="sub">Tecnología · Plataformas · Pines · Servicio técnico</p>
+<h1 style="margin-top:70px">La nueva era de<br><em>DC Tecnology</em></h1><p class="sub">Tecnología · Plataformas · Servicio técnico</p>
 <div class="pasos"><div class="paso"><i>📅</i><div><b>Llega el 27 de noviembre</b><span>Estuvimos trabajando para darte un servicio más rápido y mejor</span></div></div>
 <div class="paso"><i>💬</i><div><b>Guarda nuestro número</b><span>WhatsApp ${WA}</span></div></div></div>`);
 }
@@ -184,8 +198,8 @@ function htmlBienvenida() {
     return marco(1920, `<div class="etq">🎉 ¡Ya llegó!</div><h1 style="margin-top:40px;font-size:96px">Bienvenido a la<br><em>nueva era digital</em></h1><p class="sub">Todo lo que necesitas, en un solo lugar</p>
 <div class="pasos"><div class="paso"><i>⌚</i><div><b>Tecnología</b><span>Relojes y audífonos desde ${minimoTipo('tecnologia')} · envíos a todo el país</span></div></div>
 <div class="paso"><i>🎬</i><div><b>Plataformas</b><span>Series y películas desde ${minimoTipo('streaming')} · llega por WhatsApp</span></div></div>
-<div class="paso"><i>🎁</i><div><b>Pines</b><span>Regalos digitales desde ${minimoTipo('pines')}</span></div></div>
-<div class="paso"><i>🛠</i><div><b>Servicio técnico</b><span>Revisión de tu PC por ${cop(desde(porId['servicio-reparacion-repuestos']))}</span></div></div></div>
+${datos.some((x) => x.tipo === 'pines') ? `<div class="paso"><i>🎁</i><div><b>Pines</b><span>Regalos digitales desde ${minimoTipo('pines')}</span></div></div>
+` : ''}<div class="paso"><i>🛠</i><div><b>Servicio técnico</b><span>Revisión de tu PC por ${cop(desde(porId['servicio-reparacion-repuestos']))}</span></div></div></div>
 <div class="nota">💬 Escríbenos: te ayudamos a elegir</div>`);
 }
 function htmlCuenta(c, fecha) {
@@ -198,6 +212,8 @@ function htmlCuenta(c, fecha) {
 /* ---------- Textos para acompañar cada pieza ---------- */
 const textoPromo = (p) => p.info === 'pasos' ? [`🎄 Así de fácil compras en DC Tecnology`, '1️⃣ Elige tu regalo en dctecnology.xyz o escríbenos', '2️⃣ Paga desde tu app: Nequi, Daviplata o Llave Bre-B', '3️⃣ Recíbelo: lo digital por WhatsApp al validar tu pago; la tecnología con envío a todo el país', '', `🛒 ${WEB}`, `💬 WhatsApp ${WA}`].join('\n')
     : p.info === 'razones' ? ['🎄 ¿Por qué DC Tecnology?', `💬 Te atendemos por WhatsApp: ${WA}`, '📱 Pagas desde tu app: Nequi, Daviplata o Llave Bre-B', '🚚 Envíos a todo el país; lo digital llega por WhatsApp', `🛠 Revisión de tu PC por ${cop(desde(porId['servicio-reparacion-repuestos']))}`, '', `🛒 ${WEB}`].join('\n')
+    : p.info === 'lista' ? [`✨ ${p.titulo.replace(/<\/?em>/g, '')}`, p.sub, '', ...p.lista.map(([i, b, t]) => `${i} ${b}: ${t}`), '', `🛒 ${WEB}`, `💬 WhatsApp ${WA}`].join('\n')
+    : p.info === 'ficha' ? [`⌚ ${corto(p.x.nombre)} · ${precioTxt(p.x)}`, p.x.s, '', ...p.x.b.map((b) => `✅ ${b}`), '', `🛒 ${WEB}/p/${p.x.id}.html`, `💬 WhatsApp ${WA}`].join('\n')
         : [`🎄 ${p.titulo.replace(/<\/?em>/g, '')}`, p.sub, '', ...p.items.slice(0, 6).map((x) => `🎁 ${corto(x.nombre)}: ${precioTxt(x).toLowerCase()}`), '', `🛒 ${WEB}`, `💬 WhatsApp ${WA}`].join('\n');
 const textoCuenta = (c) => [`🎄 ${c.grande} ${c.linea}${c.etiqueta !== 'Cuenta regresiva' ? ` · ${c.etiqueta}` : ''}`, `⭐ El regalo de hoy: ${corto(c.x.nombre)}`, c.x.s, `💰 ${precioTxt(c.x)}`,
     digital(c.x) ? '⚡ Llega por WhatsApp al validar tu pago' : '', `🛒 ${WEB}/p/${c.x.id}.html`, `💬 WhatsApp ${WA}`].filter(Boolean).join('\n');
@@ -211,18 +227,45 @@ const EXPE = path.join(DESTINO, 'Expectativa 1080x1920');
 // Festividades y oferta real (videos-diciembre.mjs --variante festivos): reemplazan el video de ese turno en su fecha
 const FES = path.join(DESTINO, 'Festividades 1080x1920');
 const FESTIVOS = {
-    '2026-12-01': { hora: '12:30', archivo: 'F1-oferta-primera-compra', nombre: 'Oferta primera compra', t: '🎁 ¿Primera compra en DC Tecnology? Usa el código DCTECH2026 y tienes descuento en tu primera compra.\nPlataformas, pines y tecnología.' },
+    '2026-12-01': { hora: '12:30', archivo: 'F1-oferta-primera-compra', nombre: 'Oferta primera compra', t: '🎁 ¿Primera compra en DC Tecnology? Usa el código DCTECH2026 y tienes descuento en tu primera compra.\nPlataformas y tecnología.' },
     '2026-12-07': { hora: '19:30', archivo: 'F2-noche-de-velitas', nombre: 'Noche de velitas', t: '🕯️ Feliz noche de velitas. Ilumina a los tuyos con un regalo: audífonos y relojes con envío a todo el país.' },
     '2026-12-09': { hora: '12:30', archivo: 'F1-oferta-primera-compra', nombre: 'Oferta primera compra', t: '🎁 ¿Primera compra? Código DCTECH2026 al pagar.' },
     '2026-12-12': { hora: '19:30', archivo: 'F3-amigo-secreto', nombre: 'Amigo secreto', t: '🤫 ¿Te tocó el amigo secreto? Regalos digitales que llegan por WhatsApp al validar tu pago.' },
     '2026-12-15': { hora: '19:30', archivo: 'F4-llego-la-prima', nombre: 'Llegó la prima', t: '💰 ¡Llegó la prima! Date el gusto: relojes inteligentes y el combo de plataformas.' },
-    '2026-12-16': { hora: '19:30', archivo: 'F5-empieza-la-novena', nombre: 'Empieza la novena', t: '🎄 Empieza la novena: nueve días para regalar. Pines sin tarjeta de crédito.' },
+    '2026-12-16': { hora: '19:30', archivo: 'F5-empieza-la-novena', nombre: 'Empieza la novena', t: '🎄 Empieza la novena: nueve días para regalar. Lo digital llega por WhatsApp.' },
     '2026-12-19': { hora: '12:30', archivo: 'F1-oferta-primera-compra', nombre: 'Oferta primera compra', t: '🎁 Código DCTECH2026: descuento en tu primera compra.' },
     '2026-12-24': { hora: '19:30', archivo: 'F6-nochebuena', nombre: 'Nochebuena', t: '🌟 ¿Te faltó un regalo? Lo digital llega por WhatsApp al validar tu pago. ¡Feliz Nochebuena!' },
     '2026-12-25': { hora: '12:30', archivo: 'F7-feliz-navidad', nombre: 'Feliz Navidad', t: '🎄 ¡Feliz Navidad! Gracias por confiar en DC Tecnology.' },
     '2026-12-31': { hora: '19:30', archivo: 'F8-feliz-2027', nombre: 'Feliz 2027', t: '🎆 ¡Feliz año nuevo! Arranca el 2027 con todo.' },
 };
+const ESPECIALES = [
+    ['Presentación 1080x1920', { P1: ['Presentación del sistema', '🚀 Hoy empieza la nueva era digital de DC Tecnology. Entra, elige, paga y recibe desde tu celular.'], P3: ['Qué hacemos en DC', '✨ Mucho más que una tienda: tecnología, plataformas, servicio técnico y soluciones para tu negocio.'], P2: ['Así pides por WhatsApp', '💬 Escribe «menú», elige con un número y listo.'] }],
+    ['Educativos 1080x1920', { E1: ['Cómo comprar', '📲 Cómo comprar paso a paso.'], E7: ['Qué incluye la revisión', '🔍 Esto incluye la revisión de tu equipo. Si reparas, se descuenta.'], E4: ['Señales de mantenimiento', '🐢 ¿Tu PC está lento o se calienta? Te está pidiendo ayuda.'], E2: ['Pantalla o cuenta completa', '📺 ¿Pantalla o cuenta completa? Te lo explicamos.'], E6: ['Cómo elegir tu reloj', '⌚ ¿Qué reloj inteligente elegir?'], E5: ['Compra segura', '🔐 En diciembre compra seguro: 3 consejos.'], E10: ['Qué ver según tu gusto', '🍿 ¿Qué plataforma es para ti?'], E3: ['Cuida tu pantalla', '👤 3 consejos para cuidar tu pantalla.'], E8: ['Cuida tu batería', '🔋 Cuida la batería de tu portátil.'], E9: ['Por qué un antivirus', '🛡️ Protege tu equipo en diciembre.'] }],
+    ['Navidad 1080x1920', { N1: ['Llegó diciembre', '🎄 ¡Llegó diciembre! Empieza tus compras.'], N2: ['Regalo para papá', '👨 ¿No sabes qué regalarle a papá?'], N3: ['Regalo para mamá', '💐 Consiente a mamá este diciembre.'], N4: ['Regalo para el gamer', '🎮 Para el gamer de la casa.'], N5: ['Maratón navideña', '🍫 Cobija, chocolate y maratón de películas.'], N6: ['Tu música en las fiestas', '🎶 Diciembre suena mejor con tu música.'], N7: ['Regalo de última hora', '⏰ ¿Te cogió la noche? Lo digital llega por WhatsApp al validar tu pago.'] }],
+    ['Promociones video 1080x1920', { Q1: ['Combo de plataformas', '🧩 Arma tu combo: entre más plataformas, mejor precio.'], Q2: ['Regalos de menos de 20 mil', '🎁 Regalos de menos de $20.000.'], Q3: ['La revisión se descuenta', '🛠 Si reparas, la revisión se descuenta.'], Q4: ['Pocas unidades', '⏳ Quedan pocas unidades.'] }],
+    ['Fin de año 1080x1920', { Y1: ['PC al día', '💻 Cierra el año con tu PC al día.'], Y2: ['Tu negocio en 2027', '📈 Propósito 2027: tu negocio en internet.'], Y4: ['Propósitos 2027', '🎯 3 propósitos para el 2027.'], Y3: ['Gracias 2026', '🙏 Gracias por este 2026.'] }],
+].flatMap(([carpeta, m]) => Object.entries(m).map(([id, [nombre, t]]) => ({ id, nombre, t, dir: path.join(DESTINO, carpeta) })));
+// Solo los que ya existen. «Así pides por WhatsApp» (P2) sale únicamente con --con-bot (cuando el bot esté encendido)
+const archivoDe = (e) => { try { const a = fs.readdirSync(e.dir).find((x) => x.startsWith(`${e.id}-`) && x.endsWith('.mp4')); return a ? path.join(e.dir, a) : null; } catch { return null; } };
+const LISTOS = ESPECIALES.map((e) => ({ ...e, f: archivoDe(e) })).filter((e) => e.f && (e.id !== 'P2' || args.includes('--con-bot')));
+const TURNOS = ['P1', 'E1', 'N1', 'Q1', 'E7', 'N2', 'P3', 'E4', 'N3', 'Q2', 'E2', 'N4', 'E6', 'Q3', 'N5', 'E5', 'P2', 'N6', 'E10', 'Q4', 'E3', 'N7', 'E9', 'N5', 'Q2', 'Y1', 'Y2', 'E8', 'Y4', 'P3', 'Y3'];
+function especialDelDia(fecha, salto = 0) {
+    const n = Math.round((Date.parse(fecha) - Date.parse('2026-12-01')) / 864e5); if (n < 0 || !LISTOS.length) return null;
+    const pref = LISTOS.find((e) => e.id === TURNOS[n]); if (pref && !salto) return pref;
+    const rota = LISTOS.filter((e) => e.id !== TURNOS[n] && !['Y3', 'P1'].includes(e.id) && (!/^N/.test(e.id) || fecha <= '2026-12-25')); return rota.length ? rota[(n * 3 + salto) % rota.length] : pref;
+}
 function piezas(p) {
+    const lista = conEspecial(p); if (p.fase !== 'productos' || p.fecha < '2026-12-01') return lista;
+    // Un video que aún no se ha generado (cupo de voz) se cubre con uno especial ya listo: ningún turno queda vacío
+    const usados = new Set(lista.map((x) => x.f));
+    return lista.map((x, k) => { if (x.tipo !== 'video' || fs.existsSync(x.f)) return x; for (let j = 1; j <= LISTOS.length; j++) { const e = especialDelDia(p.fecha, j + k); if (e && !usados.has(e.f)) { usados.add(e.f); return { ...x, f: e.f, nombre: e.nombre, t: `${e.t}\n\n🛒 ${WEB}\n💬 WhatsApp ${WA}` }; } } return x; });
+}
+function conEspecial(p) {
+    const lista = conFestivo(p); const e = p.fase === 'productos' ? especialDelDia(p.fecha) : null;
+    if (e) { lista.push({ hora: '10:00', tipo: 'video', f: e.f, nombre: e.nombre, t: `${e.t}\n\n🛒 ${WEB}\n💬 WhatsApp ${WA}` }); lista.sort((a, b) => a.hora.localeCompare(b.hora)); }
+    return lista;
+}
+function conFestivo(p) {
     const lista = piezasBase(p); const fe = FESTIVOS[p.fecha];
     if (fe && p.fase === 'productos') { const k = lista.findIndex((x) => x.hora === fe.hora && x.tipo === 'video'); if (k >= 0) lista[k] = { hora: fe.hora, tipo: 'video', f: path.join(FES, `${fe.archivo}.mp4`), t: `${fe.t}\n\n🛒 ${WEB}\n💬 WhatsApp ${WA}`, nombre: `Especial: ${fe.nombre}` }; }
     return lista;
@@ -255,19 +298,19 @@ function piezasBase(p) {
     }
     if (p.fase === 'lanzamiento') return [
         { hora: '07:30', tipo: 'imagen', f: path.join(CUENTA, `${p.fecha}.jpg`), t: ['🎉 ¡Bienvenido a la nueva era digital de DC Tecnology!', `⌚ Tecnología desde ${minimoTipo('tecnologia')} (envíos a todo el país)`, `🎬 Plataformas desde ${minimoTipo('streaming')} (llega por WhatsApp)`, `🎁 Pines desde ${minimoTipo('pines')}`, `🛠 Revisión de tu PC por ${cop(desde(porId['servicio-reparacion-repuestos']))}`, '', `🛒 ${WEB}`, `💬 WhatsApp ${WA}`].join('\n'), nombre: 'Bienvenida' },
-        { hora: '12:30', tipo: 'video', f: path.join(LAN, 'L3-bienvenida-nueva-era.mp4'), t: ['🎉 Estuvimos trabajando para ti: bienvenido a la nueva era digital de DC Tecnology.', 'Tecnología · Plataformas · Pines · Servicio técnico, todo en un solo lugar.', '', `🛒 ${WEB}`, `💬 WhatsApp ${WA}`].join('\n'), nombre: 'Video bienvenida' },
+        { hora: '12:30', tipo: 'video', f: path.join(LAN, 'L3-bienvenida-nueva-era.mp4'), t: ['🎉 Estuvimos trabajando para ti: bienvenido a la nueva era digital de DC Tecnology.', 'Tecnología · Plataformas · Servicio técnico, todo en un solo lugar.', '', `🛒 ${WEB}`, `💬 WhatsApp ${WA}`].join('\n'), nombre: 'Video bienvenida' },
         { hora: '15:00', tipo: 'imagen', f: path.join(PROMOS, 'como-comprar.jpg'), t: textoPromo(PROMO.find((x) => x.info === 'pasos')), nombre: 'Cómo comprar' },
         { hora: '19:30', tipo: 'video', f: path.join(LAN, 'L4-lo-que-vas-a-encontrar.mp4'), t: ['🎁 Esto es lo que vas a encontrar en DC Tecnology', `⌚ Tecnología desde ${minimoTipo('tecnologia')}`, `🎬 Plataformas desde ${minimoTipo('streaming')}`, `🎁 Pines desde ${minimoTipo('pines')}`, `💻 Licencias desde ${minimoTipo('licencias')}`, '', `🛒 ${WEB}`, `💬 WhatsApp ${WA}`].join('\n'), nombre: 'Video lo que vas a encontrar' },
         { hora: '21:00', tipo: 'video', f: path.join(LAN, 'L5-asi-de-facil-compras.mp4'), t: textoPromo(PROMO.find((x) => x.info === 'pasos')), nombre: 'Video así de fácil compras' },
     ];
-    const v1 = p.video1 === 'resumen' ? { f: path.join(VID, '00-todo-el-catalogo-de-navidad.mp4'), t: `🎄 Todo para esta Navidad en DC Tecnology: ${datos.length} regalos entre tecnología, plataformas, pines y servicios.\n\n🛒 ${WEB}\n💬 WhatsApp ${WA}`, nombre: 'Resumen del catálogo' }
+    const v1 = p.video1 === 'resumen' ? { f: path.join(VID, '00-todo-el-catalogo-de-navidad.mp4'), t: `🎄 Todo para esta Navidad en DC Tecnology: ${datos.length} opciones entre tecnología, plataformas y servicios.\n\n🛒 ${WEB}\n💬 WhatsApp ${WA}`, nombre: 'Resumen del catálogo' }
         : { f: path.join(VID, `${p.video1.archivo}.mp4`), t: p.video1.texto.replace(/#\S+/g, '').trim(), nombre: corto(p.video1.nombre) };
     return [
         { hora: '07:30', tipo: 'imagen', f: path.join(CUENTA, `${p.fecha}.jpg`), t: textoCuenta(p.cuenta), nombre: `Cuenta regresiva (${corto(p.cuenta.x.nombre)})` },
         { hora: '12:30', tipo: 'video', ...v1 },
         { hora: '15:00', tipo: 'imagen', f: path.join(DESTINO, 'Feed 1080x1350', `${p.feed.archivo}.jpg`), t: p.feed.texto.replace(/#\S+/g, '').trim(), nombre: corto(p.feed.nombre) },
         { hora: '19:30', tipo: 'video', f: path.join(VID, `${p.video2.archivo}-v2.mp4`), t: textoV2(p.video2), nombre: `${corto(p.video2.nombre)} (v2)` },
-        { hora: '21:00', tipo: 'imagen', f: path.join(PROMOS, `${p.promo.id}.jpg`), t: textoPromo(p.promo), nombre: p.promo.titulo ? p.promo.titulo.replace(/<\/?em>/g, '') : p.promo.info === 'pasos' ? 'Cómo comprar' : 'Por qué DC Tecnology' },
+        { hora: '21:00', tipo: 'imagen', f: path.join(PROMOS, `${p.promo.id}.jpg`), t: textoPromo(p.promo), nombre: p.promo.nombre ? p.promo.nombre : p.promo.titulo ? p.promo.titulo.replace(/<\/?em>/g, '') : p.promo.info === 'pasos' ? 'Cómo comprar' : 'Por qué DC Tecnology' },
     ];
 }
 
@@ -328,7 +371,7 @@ const EXPECTATIVA = [
     { id: 'cargando-80', html: () => htmlCarga(80, 'Falta muy poco.') },
     { id: 'cargando-99', html: () => htmlCarga(99, 'Mañana, 27 de noviembre.') },
     { id: 'imaginate-comprar', html: () => htmlImagina('Poder comprar <em>así</em>', [['📱', 'Eliges en tu celular', 'Tu plataforma, tu pin o tu tecnología'], ['💳', 'Pagas desde tu app', 'Nequi, Daviplata o Llave Bre-B'], ['💬', 'Lo recibes por WhatsApp', 'Sin filas ni esperas']]) },
-    { id: 'imaginate-todo', html: () => htmlImagina('Tenerlo todo en <em>un solo lugar</em>', [['🎬', 'Tus series y tu música', 'Netflix, Disney, Spotify y más'], ['🎁', 'Pines para regalar', 'Sin tarjeta de crédito'], ['⌚', 'Tecnología', 'Con envío a todo el país'], ['🛠', 'Servicio técnico', 'Para tu PC']]) },
+    { id: 'imaginate-todo', html: () => htmlImagina('Tenerlo todo en <em>un solo lugar</em>', [['🎬', 'Tus series y tu música', 'Max, Prime Video, Spotify y más'], ['🎁', 'Pines para regalar', 'Sin tarjeta de crédito'], ['⌚', 'Tecnología', 'Con envío a todo el país'], ['🛠', 'Servicio técnico', 'Para tu PC']]) },
     { id: 'imaginate-automatizar', html: () => htmlImagina('Automatizar <em>tu negocio</em>', [['🤖', 'Catálogo con bot', 'Tus clientes piden por WhatsApp'], ['📦', 'Inventario', 'Sabes qué tienes y qué se vende'], ['📊', 'Tableros', 'Tus números claros']]) },
 ];
 fs.rmSync(EXPE, { recursive: true, force: true }); fs.mkdirSync(EXPE, { recursive: true });
@@ -369,11 +412,12 @@ if (args.includes('--solo-expectativa')) { console.log(`Listo: ${EXPECTATIVA.len
 fs.rmSync(PAQUETE, { recursive: true, force: true }); fs.mkdirSync(PAQUETE, { recursive: true });
 const faltan = [];
 const cal = ['CALENDARIO DE PUBLICIDAD · DC Tecnology · 25 de noviembre al 31 de diciembre de 2026',
-    'Cada día: 2 videos + 3 imágenes. Horas sugeridas (Colombia): 07:30 · 12:30 · 15:00 · 19:30 · 21:00.',
+    'Cada día: 3 videos + 3 imágenes. Horas sugeridas (Colombia): 07:30 · 10:00 · 12:30 · 15:00 · 19:30 · 21:00.',
     'Dónde: estados de WhatsApp (todo), historias y Reels de Instagram/Facebook (videos y cuenta regresiva), feed de Facebook/Instagram (imágenes 1080x1350), TikTok (videos).',
     'Automático en estados: node --use-system-ca herramientas/paquete-diario.mjs --publicar (o instala la tarea con --instalar).', ''];
 const limpio = (s) => s.replace(/[\\/:*?"<>|]/g, '').slice(0, 60).trim();
-for (const p of plan) {
+const HOY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
+for (const p of plan.filter((x) => x.fecha >= HOY)) {
     const dia = p.d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
     const dir = path.join(PAQUETE, `${p.fecha} ${p.d.toLocaleDateString('es-CO', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}`);
     fs.mkdirSync(dir, { recursive: true });
@@ -396,28 +440,28 @@ fs.writeFileSync(path.join(PAQUETE, 'CALENDARIO.txt'), cal.join('\r\n'));
         const dia = p.d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
         return `<article class="dia${p.fase !== 'productos' || FESTIVOS[p.fecha] ? ' esp' : ''}"><header><b>${esc(dia)}</b><span>${esc(etq)}</span></header><ol>${ps.map((x) => `<li><time>${x.hora}</time><i>${x.tipo === 'video' ? '🎬' : '🖼'}</i><div><b>${esc(x.nombre)}</b><small>${esc(x.t.split('\n')[0])}</small></div></li>`).join('')}</ol></article>`; };
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan de publicidad · Diciembre 2026</title>
-<style>body{margin:0;background:#0B0F1E;color:#EEF1F8;font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:980px;margin:0 auto;padding:20px 16px 60px}h1{font:900 28px/1.1 system-ui;margin:8px 0}h1 em{color:#F2C14E;font-style:normal}h2{margin:34px 0 10px;font-size:19px;color:#F2C14E}
+<style>body{margin:0;background:#0A0B10;color:#EEF1F8;font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:980px;margin:0 auto;padding:20px 16px 60px}h1{font:900 28px/1.1 system-ui;margin:8px 0}h1 em{color:#FF7587;font-style:normal}h2{margin:34px 0 10px;font-size:19px;color:#FF7587}
 .tarj{background:#141A2E;border:1px solid #232B45;border-radius:16px;padding:16px 18px;margin:10px 0}ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
 .dia{background:#141A2E;border:1px solid #232B45;border-radius:16px;margin:12px 0;overflow:hidden}.dia.esp{border-color:#C8102E;box-shadow:0 0 0 1px #C8102E}
-.dia header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#1B2340}.dia header b{text-transform:capitalize}.dia header span{color:#F2C14E;font-weight:700}
+.dia header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#1B2340}.dia header b{text-transform:capitalize}.dia header span{color:#FF7587;font-weight:700}
 .dia ol{list-style:none;margin:0;padding:6px 10px}.dia li{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px solid #1F2742}.dia li:last-child{border:0}
 time{flex:none;width:46px;font-weight:800;color:#9FB0D9}i{font-style:normal}small{display:block;color:#9AA6C4}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #232B45;text-align:left;vertical-align:top}</style></head><body><main>
 <p style="color:#9AA6C4;margin:0">DC Tecnology · Plan de publicidad</p><h1>Diciembre <em>2026</em></h1>
-<div class="tarj"><b>Objetivo:</b> vender más en la temporada navideña mostrando SOLO lo que hay: ${datos.length} productos y servicios (tecnología, plataformas, pines, licencias y servicio técnico), con precios vigentes y la marca en cada pieza.</div>
+<div class="tarj"><b>Objetivo:</b> vender más en la temporada navideña mostrando SOLO lo que hay: ${datos.length} productos y servicios (tecnología, plataformas, licencias y servicio técnico), con precios vigentes y la marca en cada pieza.</div>
 <h2>Cómo funciona</h2><div class="tarj"><ul>
-<li><b>Fases:</b> 25 y 26 nov expectativa («Faltan 2 días», «Falta 1 día») · 27 nov lanzamiento (bienvenida, «Lo que vas a encontrar», «Así de fácil») · desde el 28 nov, paquete diario.</li>
-<li><b>Cada día:</b> 2 videos con voz + 3 imágenes · 07:30 cuenta regresiva · 12:30 video · 15:00 producto · 19:30 video · 21:00 guía de regalos o «cómo comprar».</li>
+<li><b>Fases:</b> 1 dic presentación del sistema · 2 al 15 Navidad, consejos y promociones · 16 al 24 novena y última hora · 26 al 31 fin de año y propósitos 2027.</li>
+<li><b>Cada día:</b> 3 videos con voz + 3 imágenes · 07:30 cuenta regresiva · 10:00 video especial (presentación, consejo, Navidad, promoción o fin de año) · 12:30 video · 15:00 producto · 19:30 video · 21:00 guía de regalos o «cómo comprar».</li>
 <li><b>Dónde:</b> estados de WhatsApp (todo), Reels e historias de Instagram/Facebook y TikTok (videos y cuenta regresiva), feed de Facebook/Instagram (imágenes).</li>
 <li><b>Fechas especiales:</b> oferta de primera compra (1, 9 y 19 dic, cupón real DCTECH2026), velitas (7), amigo secreto (12), prima (15), novena (16), Nochebuena (24), Navidad (25), Año Nuevo (31).</li>
 <li><b>Desde el 18 dic</b> el regalo del día es digital: llega por WhatsApp al validar el pago (sin prometer envíos que no alcancen).</li>
 <li><b>En la tienda:</b> «Encuentra el regalo perfecto» con enlaces directos para la publicidad: <code>dctecnology.xyz/#regalos?para=gamer</code> (también ninos, mama, el, ella, amigo, estudio) y <code>&hasta=20000</code>.</li>
 <li><b>Reglas:</b> precios vigentes de la base · «Solo quedan N» solo con unidades reales · sin descuentos inventados · nunca se nombra al proveedor · cada locución se verifica (palabras completas, marca y precios).</li></ul></div>
-<h2>Calendario día a día</h2>${plan.map(fila).join('')}
+<h2>Calendario día a día</h2>${plan.filter((x) => x.fecha >= HOY).map(fila).join('')}
 <p style="color:#9AA6C4">Archivos: Escritorio › Anuncios DC Tecnology › Diciembre 2026 › Paquete diario (una carpeta por día con los textos listos). Generado el ${new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' })}.</p></main></body></html>`;
     fs.writeFileSync(path.join(DESTINO, 'PLAN DE PUBLICIDAD DICIEMBRE 2026.html'), html);
 }
 
 fs.rmSync(TMP, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
-console.log(`Listo: ${plan.length} días en ${PAQUETE} (${plan.length * 2} videos y ${plan.length * 3} imágenes programadas)`);
+console.log(`Listo: ${plan.length} días en ${PAQUETE} (desde hoy: ${plan.filter((x) => x.fecha >= HOY).length} días con 3 videos y 3 imágenes cada uno)`);
 if (faltan.length) console.log(`⚠ Faltan ${faltan.length} archivos (¿ya corrió videos-diciembre.mjs?):\n  ${faltan.slice(0, 10).join('\n  ')}${faltan.length > 10 ? '\n  …' : ''}`);
 if (fallas.length) { console.log(`⚠ Revisar ${fallas.length}:\n  ${fallas.join('\n  ')}`); process.exitCode = 1; }

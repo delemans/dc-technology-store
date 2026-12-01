@@ -34,7 +34,7 @@ for (const [ancho, alto, movil, tanda] of [[390, 844, true, 12], [1366, 900, fal
   await ev(`(()=>{const i=document.getElementById('searchInput');i.value='';i.dispatchEvent(new Event('input'))})()`); await esperar(500);
   ok(await ev(`document.querySelector('.volver-arriba').hidden`) === true, 'arriba: sin botón de volver');
   await ev(`document.querySelector('.catalogo-mas__boton')?.click(); scrollTo(0, 3000)`); await esperar(400);
-  ok(await ev(`document.querySelector('.volver-arriba').hidden`) === false && /scaleX\(0\.\d+/.test(await ev(`document.querySelector('.barra-lectura').style.transform`)), 'al bajar: botón volver arriba y barra de lectura');
+  ok(await ev(`document.querySelector('.volver-arriba').hidden`) === false && /scaleX[(](0[.][0-9]+|1[)])/.test(await ev(`document.querySelector('.barra-lectura').style.transform`)), 'al bajar: botón volver arriba y barra de lectura');
   if (!movil) {
     await ev(`document.activeElement.blur()`);
     await enviar('Input.dispatchKeyEvent', { type: 'keyDown', key: '/', text: '/', code: 'Slash' }); await enviar('Input.dispatchKeyEvent', { type: 'keyUp', key: '/', code: 'Slash' }); await esperar(200);

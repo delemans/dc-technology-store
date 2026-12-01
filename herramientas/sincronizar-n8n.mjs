@@ -58,7 +58,7 @@ const SIN_CREDENCIALES = ['n8n-nodes-base.code', 'n8n-nodes-base.switch', 'n8n-n
 const tipoCredencial = (n) => (n.parameters?.authentication === 'predefinedCredentialType' ? n.parameters.nodeCredentialType
     : n.parameters?.authentication === 'genericCredentialType' ? n.parameters.genericAuthType : null);
 const credencialViva = (tipo) => (tipo ? vivo.nodes.find((x) => x.credentials?.[tipo])?.credentials[tipo] ?? null : null);
-const CON_REGLAS = ['n8n-nodes-base.switch', 'n8n-nodes-base.if'];
+const CON_REGLAS = ['n8n-nodes-base.scheduleTrigger', 'n8n-nodes-base.switch', 'n8n-nodes-base.if'];
 const sinIds = (v) => JSON.stringify(v, (k, x) => (k === 'id' ? undefined : x));
 const aristas = (conexiones) => Object.entries(conexiones ?? {}).flatMap(([desde, tipos]) => Object.entries(tipos ?? {})
     .flatMap(([tipo, salidas]) => (salidas ?? []).flatMap((s, i) => (s ?? []).map((c) => `${desde} [${tipo} ${i}] → ${c.node}`))));

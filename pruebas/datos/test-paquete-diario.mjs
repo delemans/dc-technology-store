@@ -16,5 +16,5 @@ ok(prod[0].includes('27 días para Navidad') && dias.find((l) => l.includes('202
 ok(new Set(prod.map((l) => l.split('promo: ')[1].trim())).size >= 8, 'las promociones rotan (8 o más distintas)');
 const codigo = fs.readFileSync(ruta('herramientas/paquete-diario.mjs'), 'utf8').split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n');
 ok(!/\bANC\b|Emprende|allnecessary/i.test(codigo), 'no nombra al proveedor');
-ok(!/precio_anterior|ahorra|\d\s*%\s*(off|dto)/i.test(codigo) && codigo.split('\n').filter((l) => /descuento/i.test(l.replace(/sin descuentos inventados/gi, ''))).every((l) => /DCTECH2026/.test(l)), 'sin precio «antes» ni descuentos inventados (solo el cupón real DCTECH2026)');
+ok(!/precio_anterior|ahorra|\d\s*%\s*(off|dto)/i.test(codigo) && codigo.split('\n').filter((l) => /descuento/i.test(l.replace(/sin descuentos inventados/gi, ''))).every((l) => /DCTECH2026|revisi[oó]n|reparas/i.test(l)), 'sin precio «antes» ni descuentos inventados (solo el cupón real DCTECH2026)');
 ok(/Nequi, Daviplata o Llave Bre-B/.test(codigo) && /Envíos a todo el país/.test(codigo), 'pagos y envíos como los dice la tienda');

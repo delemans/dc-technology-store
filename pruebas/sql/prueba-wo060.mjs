@@ -1,0 +1,47 @@
+// wo-060 (reinicio) y wo-060b (clave del panel): por defecto no borran nada, guardan copia, no tocan el catálogo ni el PQR
+import { PGlite } from '@electric-sql/pglite';
+import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
+import fs from 'node:fs';
+const RAIZ = (process.argv[2] ?? new URL('../../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1').replace(/%20/g, ' ').replace(/\/$/, ''));
+const ok = (c, m) => { console.log(`${c ? 'OK   ' : 'FALLA'} ${m}`); if (!c) process.exitCode = 1; };
+const db = new PGlite({ extensions: { pgcrypto } });
+const sql = fs.readFileSync(`${RAIZ}/supabase/wo-060-reinicio.sql`, 'utf8');
+const falla = async (q) => { try { await db.exec(q); return ''; } catch (e) { return e.message; } };
+const n = async (t) => Number((await db.query(`select count(*) n from ${t}`)).rows[0].n);
+ok(/Nada se aplicó/.test(await falla(sql)), 'en otra base se detiene con «Nada se aplicó…»');
+await db.exec(`create table public.catalogo_precios (producto_id text, variante text, producto text, tipo text, precio bigint, activo boolean default true);
+insert into public.catalogo_precios values ('prime-video', 'Pantalla', 'Prime Video', 'streaming', 14000), ('vix-premium', 'Pantalla', 'Vix', 'streaming', 12000);
+create table public.ordenes_web (id bigint generated always as identity primary key, codigo text not null unique check (codigo ~ '^DC-[A-Z0-9]{5}$'), secreto_hash text not null, whatsapp text not null, nombre text, items jsonb not null, total_declarado bigint not null, metodo text not null, estado text not null default 'ESPERANDO_PAGO');
+create table public.comprobantes_web (id bigint generated always as identity primary key, orden_id bigint not null references public.ordenes_web (id) on delete cascade, ruta text);
+create table public.clientes (id bigint generated always as identity primary key, whatsapp text);
+create table public.pqr (id int); insert into public.pqr values (1);
+insert into public.ordenes_web (codigo, secreto_hash, whatsapp, items, total_declarado, metodo) values ('DC-AAAAA', 'x', '573001112233', '[]', 1, 'NEQUI'), ('DC-BBBBB', 'x', '573001112233', '[]', 1, 'NEQUI');
+insert into public.comprobantes_web (orden_id, ruta) values (1, 'a'); insert into public.clientes (whatsapp) values ('573001112233');`);
+ok((await falla(sql)) === '' && await n('public.ordenes_web') === 2 && await n('public.clientes') === 1, 'sin confirmar solo cuenta: no borra nada');
+const si = sql.replace('v_confirmar boolean := false', 'v_confirmar boolean := true');
+ok(si !== sql, 'la línea de confirmación existe');
+await db.exec('create table public.ajena (id int, orden_id bigint references public.ordenes_web (id))');
+ok(/foreign key/.test(await falla(si)) && await n('public.ordenes_web') === 2, 'si una tabla ajena depende de las órdenes, se detiene y no cambia nada');
+await db.exec('drop table public.ajena');
+const e = await falla(si);
+ok(e === '', `con «true» se reinicia${e ? `: ${e}` : ''}`);
+ok(await n('public.clientes') === 0 && await n('public.comprobantes_web') === 0, 'clientes y comprobantes en cero');
+const o = (await db.query('select * from public.ordenes_web')).rows;
+ok(o.length === 1 && o[0].codigo === 'DC-PRUEB' && Number(o[0].id) === 1 && Number(o[0].total_declarado) === 12000, 'queda solo el pedido de prueba DC-PRUEB, numeración desde 1');
+ok(await n('public.catalogo_precios') === 2 && await n('public.pqr') === 1, 'catálogo y libro de PQR intactos');
+const esq = (await db.query("select nspname from pg_namespace where nspname like 'respaldo_%'")).rows[0]?.nspname;
+ok(esq && await n(`${esq}.ordenes_web`) === 2 && await n(`${esq}.clientes`) === 1, 'la copia de respaldo tiene todo lo borrado');
+
+// 060b
+await db.exec(`create schema auth; create schema extensions; create extension pgcrypto schema extensions;
+create table auth.users (id int primary key, email text, encrypted_password text, email_confirmed_at timestamptz, updated_at timestamptz, last_sign_in_at timestamptz);
+insert into auth.users values (1, 'admin@ejemplo.co', 'vieja'), (2, 'otro@ejemplo.co', 'otra');
+create table public.administradores (user_id int primary key); insert into public.administradores values (1);`);
+const clave = fs.readFileSync(`${RAIZ}/supabase/wo-060b-clave-admin.sql`, 'utf8');
+ok(/Escribe tu contraseña nueva/.test(await falla(clave)), 'sin escribir la contraseña no hace nada');
+ok(/mínimo 10/.test(await falla(clave.replace("'ESCRIBE_AQUI'", "'corta'"))), 'rechaza contraseñas cortas');
+const e2 = await falla(clave.replace("'ESCRIBE_AQUI'", "'UnaClaveLarga2026'"));
+const u = (await db.query("select id, encrypted_password = extensions.crypt('UnaClaveLarga2026', encrypted_password) as ok, encrypted_password p from auth.users order by id")).rows;
+ok(e2 === '' && u[0].ok === true && u[1].p === 'otra', `cambia solo la del administrador${e2 ? `: ${e2}` : ''}`);
+await db.exec('insert into public.administradores values (2)');
+ok(/2 administradores/.test(await falla(clave.replace("'ESCRIBE_AQUI'", "'OtraClaveLarga2026'"))), 'con más de un administrador no adivina');

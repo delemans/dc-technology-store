@@ -29,7 +29,7 @@ const vivo = JSON.parse(fs.readFileSync(new URL('../../productos.json', import.m
 ok(vivo.filter((p) => String(p.id).startsWith('er-')).every((p) => p.oculto), 'productos.json: todo lo de Emprende Red va oculto');
 
 const y = fs.readFileSync(new URL('../../.github/workflows/vigilante-catalogo.yml', import.meta.url), 'utf8');
-ok(/cron: '0 \*\/3 \* \* \*'/.test(y) && /'--rapido'/.test(y), 'GitHub corre el vigilante rápido cada 3 h');
+ok(y.includes("cron: '15 * * * *'") && y.includes("'--rapido'"), 'GitHub corre el vigilante rápido cada hora');
 ok(/cron: '30 11 \* \* \*'/.test(y), '… y la revisión completa una vez al día');
 const v = fs.readFileSync(new URL('../../herramientas/vigilante-catalogo.mjs', import.meta.url), 'utf8');
 ok(/if \(!RAPIDO\) try \{/.test(v) && /if \(!RAPIDO\) \{\s*const antes = fs\.readFileSync\(RUTA_PRODUCTOS/.test(v) && /\/\* ---------- 3\) Políticas de los proveedores ---------- \*\/\s*if \(!RAPIDO\)/.test(v),

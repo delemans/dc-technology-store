@@ -77,6 +77,17 @@ function utilidades() {
         return incompleta ? null : texto.replace(/[ \t]+$/, '');
     }).filter((l) => l !== null).join('\n').replace(/\n{3,}/g, '\n\n').trim();
     const normalizar = (t) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    // Etiquetas de silencio (BAENAMORA): una sola regla para todos los nodos (01/12/2026). Reconoce el nombre aunque traiga
+    // emojis, mayúsculas o espacios («💖 Bae Namora») y el chat por su número o por su ID oculto (@lid), en cualquier orden.
+    const chatSilenciado = (memoria, cfg, ids) => {
+        const et = memoria.etiquetas ?? {}; const chats = et.chats ?? {}, nombres = et.nombres ?? {}; const alias = memoria.alias ?? {};
+        const llano = (t) => normalizar(t).replace(/[^a-z0-9]/g, '');
+        const silencio = String(cfg.etiquetas_silencio ?? 'BAENAMORA').split(',').map(llano).filter(Boolean);
+        if (!silencio.length) return false;
+        const base = ids.map((x) => String(x ?? '').split('@')[0].split(':')[0]).filter(Boolean);
+        const todos = [...new Set([...base, ...base.map((x) => alias[x]).filter(Boolean)])];
+        return todos.some((c) => (chats[c] ?? []).some((id) => { const n = llano(nombres[id]); return n && silencio.some((s) => n.includes(s)); }));
+    };
     // Consulta al proveedor por los productos de un pedido (canal manual): sin datos del cliente
     const consultaProveedor = (cfg, referencia, items) => {
         if (String(cfg.consultar_proveedor ?? 'si').trim().toLowerCase() === 'no') return null;
@@ -116,7 +127,8 @@ function utilidades() {
         const conCategorias = Object.prototype.hasOwnProperty.call(filas[0] ?? {}, 'existencias'); // base con wo-047
         return (catalogo ?? []).map((p) => {
             const b = por.get(p.id);
-            if (p.oculto && !conCategorias) return null;
+            // Lo que la tienda oculta porque ANC no lo tiene (disponibilidad.json) tampoco lo ofrece el bot, aunque la base aún tenga su precio
+            if (p.oculto && (!conCategorias || !String(p.id).startsWith('er-'))) return null;
             if (!b) return p.sincronizado ? null : p;
             const variantes = (p.variantes ?? []).map((v) => {
                 if ((b.find((y) => y.variante === v.nombre) ?? {}).agotado === true) return null; // agotado (wo-050): no se ofrece
@@ -253,9 +265,12 @@ function normalizarMensaje() {
     if (String(cfg.bot_responde ?? 'si').trim().toLowerCase() === 'no') return [];
     // Chats con una etiqueta de silencio (por defecto BAENAMORA): el bot no responde nada, los atiendes tú
     const etiquetas = memoria.etiquetas ?? { chats: {}, nombres: {} };
-    const silencio = String(cfg.etiquetas_silencio ?? 'BAENAMORA').split(',').map((x) => normalizar(x).trim()).filter(Boolean);
-    const delChat = [...new Set([...(etiquetas.chats[numero] ?? []), ...(etiquetas.chats[original.split('@')[0]] ?? [])])];
-    if (delChat.some((id) => silencio.includes(normalizar(etiquetas.nombres[id] ?? '').trim()))) return [];
+    // El mismo chat puede llegar por su número o por su ID oculto: se recuerda la pareja para reconocer la etiqueta siempre
+    const idA = original.split('@')[0], idB = alterno.split('@')[0];
+    if (idA && idB && idA !== idB) { memoria.alias = memoria.alias ?? {}; memoria.alias[idA] = idB; memoria.alias[idB] = idA; const k = Object.keys(memoria.alias); if (k.length > 6000) for (const x of k.slice(0, k.length - 6000)) delete memoria.alias[x]; }
+    if (chatSilenciado(memoria, cfg, [numero, original, alterno])) return [];
+    // Sin la lista de etiquetas cargada (n8n recién instalado) no se contesta a nadie: podría ser un chat BAENAMORA. «Revisar salud» te avisa
+    if (String(cfg.etiquetas_obligatorias ?? 'no').trim().toLowerCase() === 'si' && !etiquetas.sincronizadas) { memoria.sinEtiquetas = ahora; return []; }
     if (memoria.pausados[numero]) return []; // un asesor (o tú) atiende este chat
     // Anti-abuso: una ráfaga de más de 15 mensajes en 1 minuto del mismo número se ignora (el límite de la IA va al final)
     const recientes = (memoria.ritmo[numero] || []).filter((t) => ahora - t < 60e3);
@@ -315,6 +330,8 @@ function normalizarMensaje() {
             const atajos = [
                 ['principal', /^(menu|el menu|ver menu|ver el menu|inicio|opciones|ver opciones|volver|regresar|empezar)$/],
                 ['catalogo', /^(catalogo|ver catalogo|el catalogo|precios|lista de precios|productos|ver productos|que venden|que tienen|que productos tienen|que manejan|servicios)$/],
+                ['regalos', /^(promo|promos|promocion|promociones|oferta|ofertas|descuento|descuentos|cupon|cupones|regalo|regalos|navidad|regalos de navidad|regalos navidad|aguinaldo|amigo secreto)$/],
+                ['cat:servicios', /^(servicio tecnico|tecnico|mantenimiento|reparacion|revision|revision de (mi )?(pc|computador|portatil)|reparar (mi )?(pc|computador|portatil)|arreglar (mi )?(pc|computador|portatil))$/],
                 ['soporte', /^(soporte|ayuda|garantia|soporte tecnico|tengo un problema)$/],
                 ['pedidos', /^(accesos|mis accesos|pedidos|mis pedidos|mi pedido|estado de mi pedido|mi compra)$/],
                 ['pagos', /^(pagos|formas de pago|medios de pago|metodos de pago|como pago|como puedo pagar|donde pago)$/],
@@ -548,6 +565,18 @@ function responderMenu() {
             return { lineas: [`${s.emoji} *${s.titulo}*`, '', faq.respuesta, ...(faq.accion ? [] : ['', T.sigue]), T.volver_soporte], opciones: [], atras: 'soporte', accion: faq.accion ?? null };
         }
         if (id === 'comprar') return { lineas: [...M.comprar, ...(lineaCombos ? [lineaCombos] : []), '', T.comprar_pie, T.volver_menu], opciones: ['catalogo'], atras: 'principal' };
+        // Promos y regalos (01/12/2026): cupón y combos REALES y los productos más económicos con sus precios de la base
+        if (id === 'regalos') {
+            const min = (p) => Math.min(...(p.variantes ?? []).map((v) => Number(v.precio)).filter((v) => v > 0));
+            const conPrecio = catalogo.filter((p) => !['servicios', 'alquiler'].includes(p.tipo) && Number.isFinite(min(p)));
+            const digitales = conPrecio.filter((p) => DIGITALES.includes(p.tipo)).sort((a, b) => min(a) - min(b)).slice(0, 5);
+            const fisicos = conPrecio.filter((p) => !DIGITALES.includes(p.tipo)).sort((a, b) => min(a) - min(b)).slice(0, 4);
+            const lista = [...digitales, ...fisicos];
+            return { lineas: [T.regalos ?? '🎁 *Promos y regalos*', '',
+                ...(kb.promociones ?? []).filter((p) => p.activa && !p.pendiente_configurar).slice(0, 2).map((p) => `🎟️ ${p.descripcion}`),
+                ...(lineaCombos ? [lineaCombos] : []), '', ...lista.map((p, j) => `*${j + 1}.* ${p.nombre} · ${desde(p)}`), '', T.elige_producto, T.volver_menu],
+            opciones: lista.map((p) => `prod:${p.id}`), atras: 'principal' };
+        }
         if (id === 'pedidos') return { lineas: [...M.pedidos, '', T.volver_menu], opciones: [], atras: 'principal' };
         if (id === 'pagos') {
             const locales = grupos.map((g) => g.nombre);
@@ -1960,6 +1989,9 @@ function enrutarEvento() {
 // F1 · Lee todo el catálogo (Inertia: primera página en el HTML, las demás en JSON) y arma precio y stock
 async function leerProveedor() {
     const cfg = $('Config bot').first().json;
+    const mem = $getWorkflowStaticData('global');
+    if (Date.now() - (mem.ultimoEmprendeRed || 0) < 5.8 * 3600e3) return []; // la rama corre cada 30 min por ANC; este, cada 6 h
+    mem.ultimoEmprendeRed = Date.now();
     // 19/10/2026: catálogo de distribuidor en emprendered.com.co (la tienda vieja de catalogovirtual.co se ignora) y 50 %
     const base = String(cfg.emprendered_url && !/catalogovirtual\.co/i.test(cfg.emprendered_url) ? cfg.emprendered_url : 'https://emprendered.com.co').replace(/\/+$/, '');
     const margen = Number(cfg.emprendered_margen) >= 50 ? Number(cfg.emprendered_margen) : 50;
@@ -2166,6 +2198,8 @@ function atencionHumana() {
     const msg = $('Normalizar mensaje').first().json;
     if (!msg || msg.ruta === 'triangulacion') return [{ json: msg }];
     const cfg = $('Config bot').first().json;
+    // Segunda barrera: si la etiqueta llegó mientras se procesaba el mensaje, tampoco se responde
+    if (chatSilenciado($getWorkflowStaticData('global'), cfg, [msg.numero, ...(msg.jids ?? [])])) return [];
     const registros = ['Historial del chat', 'Historial del chat (lid)'].flatMap((nombre) => {
         try { return $(nombre).all().flatMap((i) => i.json?.messages?.records ?? []); } catch { return []; }
     });
@@ -2215,9 +2249,7 @@ function medioEntrante() {
     if (proveedores.includes(numero) || numero === soloDigitos(cfg.numero_aviso_admin)) return no;
     const memoria = $getWorkflowStaticData('global');
     if (memoria.pausados?.[numero] || (memoria.vistos ?? []).includes(key.id)) return no;
-    const etiquetas = memoria.etiquetas ?? { chats: {}, nombres: {} };
-    const silencio = String(cfg.etiquetas_silencio ?? 'BAENAMORA').split(',').map((x) => normalizar(x).trim()).filter(Boolean);
-    if ((etiquetas.chats[numero] ?? []).some((id) => silencio.includes(normalizar(etiquetas.nombres[id] ?? '').trim()))) return no;
+    if (chatSilenciado(memoria, cfg, [numero, original, alterno])) return no;
     const crudo = d.message ?? {};
     const m = crudo.ephemeralMessage?.message ?? crudo.viewOnceMessageV2?.message ?? crudo.viewOnceMessage?.message ?? crudo;
     if (m.audioMessage) {
@@ -2643,7 +2675,7 @@ function resultadoPreciosAnc() {
         const hora = Number(new Date(ahora).toLocaleString('en-US', { timeZone: 'America/Bogota', hour: 'numeric', hour12: false })) % 24;
         if (!admin || hora < 7 || hora >= 21 || ahora - (memoria.avisoPreciosAnc || 0) < 24 * 3600e3) return [];
         memoria.avisoPreciosAnc = ahora;
-        return [{ json: { numero: admin, texto: `⚠️ *Precios de ANC*\n${causa}\nLos precios quedan como estaban; reintento en 6 horas.` } }];
+        return [{ json: { numero: admin, texto: `⚠️ *Precios de ANC*\n${causa}\nLos precios quedan como estaban; reintento en 30 minutos.` } }];
     }
     const cambios = (r.cambios ?? []);
     const repuestosAnc = Array.isArray(disp.repuestos) ? disp.repuestos : [];
@@ -2710,14 +2742,17 @@ async function revisarSalud() {
         }
         memoria.salud[r.clave] = actual;
     }
+    // Llegaron mensajes y aún no está la lista de etiquetas (BAENAMORA): el bot se quedó callado por seguridad
+    if (memoria.sinEtiquetas && aviso && !memoria.etiquetas?.sincronizadas && Date.now() - (memoria.avisoSinEtiquetas || 0) > 6 * 3600e3) {
+        memoria.avisoSinEtiquetas = Date.now();
+        salida.push({ json: { numero: aviso, texto: ['🏷️ *El bot está callado por seguridad*', 'No tiene cargadas las etiquetas de WhatsApp (BAENAMORA) y no contestará hasta tenerlas.', 'En el PC de la oficina: node herramientas/sincronizar-etiquetas.mjs --aplicar'].join('\n') } });
+    }
     // Mensajes que llegaron atrasados (WhatsApp estuvo sin recibir): resumen para que les respondas tú
     const atrasados = memoria.atrasados ?? [];
     if (atrasados.length && aviso) {
-        const silencio = String(cfg.etiquetas_silencio ?? 'BAENAMORA').split(',').map((x) => normalizar(x).trim()).filter(Boolean);
-        const et = memoria.etiquetas ?? { chats: {}, nombres: {} };
         const porNumero = new Map();
         for (const m of atrasados) {
-            if ((et.chats[m.numero] ?? []).some((id) => silencio.includes(normalizar(et.nombres[id] ?? '').trim()))) continue;
+            if (chatSilenciado(memoria, cfg, [m.numero])) continue;
             const prev = porNumero.get(m.numero) ?? { ...m, n: 0 };
             porNumero.set(m.numero, { ...prev, n: prev.n + 1, texto: m.texto, t: m.t });
         }
@@ -2834,6 +2869,8 @@ nodo('Config bot', 'n8n-nodes-base.set', 3.4, [220, 0], set({
     palabras_asesor: kb.escalamiento.palabras_clave.join(','),
     // Etiquetas de WhatsApp Business en las que el bot NO responde (separadas por coma): contactos personales u otros negocios
     etiquetas_silencio: 'BAENAMORA',
+    // 'si' = sin la lista de etiquetas cargada el bot no contesta a nadie (en las pruebas va en 'no')
+    etiquetas_obligatorias: process.env.DC_KB ? 'no' : 'si',
     // Precio de venta = tienda de ANC + este % (0 = igual que ANC). Se aplica cada 6 h (WO-042)
     anc_margen: '12',
     anc_descuento_max: '10',
@@ -2855,7 +2892,7 @@ const historialChat = (indice) => ({
 // Si Evolution no responde, el mensaje sigue normal (nunca se queda un cliente sin respuesta por esta revisión)
 nodo('Historial del chat', 'n8n-nodes-base.httpRequest', 4.2, [550, 160], historialChat(0), { onError: 'continueRegularOutput', alwaysOutputData: true });
 nodo('Historial del chat (lid)', 'n8n-nodes-base.httpRequest', 4.2, [660, 160], historialChat(1), { onError: 'continueRegularOutput', alwaysOutputData: true });
-nodoCodigo('¿Lo atiende una persona?', [770, 160], atencionHumana);
+nodoCodigo('¿Lo atiende una persona?', [770, 160], atencionHumana, { conUtilidades: true });
 const regla = (valor, salida, campo = 'ruta') => ({
     conditions: {
         options: { caseSensitive: true, leftValue: '', typeValidation: 'strict', version: 2 },
@@ -3212,7 +3249,8 @@ nodo('Latido bot', 'n8n-nodes-base.httpRequest', 4.2, [440, -160], rpcPanel('reg
 nodo('Latido ANC', 'n8n-nodes-base.httpRequest', 4.2, [440, 460], rpcPanel('registrar_latido', '={{ JSON.stringify({ p_rama: "anc" }) }}'), { onError: 'continueRegularOutput', alwaysOutputData: true });
 
 /* ---------- F) Emprende Red cada 6 horas (WO-041): costo, precio y stock en catalogo_precios ---------- */
-nodo('Proveedor cada 6 horas', 'n8n-nodes-base.scheduleTrigger', 1.2, [-220, 1000], { rule: { interval: [{ field: 'hours', hoursInterval: 6 }] } });
+// 01/12/2026: ANC se valida cada 30 minutos (precio, costo y agotados); Emprende Red, pausado, sigue cada 6 h (lo frena su propio nodo)
+nodo('Proveedor cada 6 horas', 'n8n-nodes-base.scheduleTrigger', 1.2, [-220, 1000], { rule: { interval: [{ field: 'minutes', minutesInterval: 30 }] } });
 nodo('Marcar proveedor', 'n8n-nodes-base.set', 3.4, [0, 1000], set({ sincronizar_proveedor: 'si' }));
 nodoCodigo('Leer Emprende Red', [440, 1000], leerProveedor, { conUtilidades: true }, { onError: 'continueRegularOutput' });
 nodo('Sincronizar precios proveedor', 'n8n-nodes-base.httpRequest', 4.2, [660, 1000],

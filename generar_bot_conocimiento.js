@@ -440,14 +440,16 @@ const menu = {
     garantia_dias: negocio.garantia_dias_por_defecto ?? negocioPorDefecto.garantia_dias_por_defecto,
     principal: {
         saludo: '¡Hola{nombre}! 👋 Te saluda *DC TECNOLOGY*',
-        lema: 'Streaming, licencias, pines y recargas con entrega por este chat ⚡',
+        lema: 'Plataformas, tecnología y servicio técnico, todo por este chat ⚡',
         titulo: '📋 *Menú DC TECNOLOGY*',
         pregunta: '*¿En qué te ayudo?* Responde con un número:',
         opciones: [
             { id: 'catalogo', texto: 'Catálogo y precios' },
+            { id: 'regalos', texto: 'Promos y regalos de Navidad 🎁' },
             { id: 'comprar', texto: 'Cómo comprar' },
             { id: 'pedidos', texto: 'Mis pedidos y accesos' },
             { id: 'soporte', texto: 'Soporte y garantía' },
+            { id: 'cat:servicios', texto: 'Servicio técnico para tu PC' },
             { id: 'pagos', texto: 'Formas de pago' },
             { id: 'asesor', texto: 'Hablar con una persona' },
         ],
@@ -525,6 +527,7 @@ const menu = {
     ],
     textos: {
         catalogo: '🛍️ *Catálogo DC TECNOLOGY*',
+        regalos: '🎁 *Promos y regalos de Navidad*',
         elige_categoria: 'Elige una categoría:',
         elige_producto: 'Responde con el número para ver planes y precios.',
         elige_opcion_digital: 'Responde con el número de la opción que quieres y te digo cómo pagar.',

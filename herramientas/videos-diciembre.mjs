@@ -16,6 +16,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { hablar, wav, SR as SR_VOZ } from './voz-gemini.mjs';
 import { transcribir, parecido } from './transcribir.mjs';
+import { guionesNuevos } from './videos-diciembre-nuevos.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DESTINO = path.join(process.env.USERPROFILE ?? 'C:/Users/dise12', 'Desktop', 'Anuncios DC Tecnology', 'Diciembre 2026');
@@ -39,7 +40,7 @@ const VOCES = ['Puck', 'Aoede', 'Charon', 'Kore', 'Zephyr', 'Fenrir', 'Leda', 'O
 if (args.includes('--instalar')) {
     const tarea = 'DC Tecnology - videos de diciembre';
     const node = process.execPath, raiz = RAIZ.replace(/'/g, "''");
-    const cmd = `cd /d "${RAIZ}" && "${node}" --use-system-ca herramientas\videos-diciembre.mjs --variante todo >> herramientas\salida\videos-diario.log 2>&1 && "${node}" --use-system-ca herramientas\paquete-diario.mjs >> herramientas\salida\videos-diario.log 2>&1`;
+    const cmd = `cd /d "${RAIZ}" && "${node}" --use-system-ca herramientas/videos-diciembre.mjs --variante todo >> herramientas\\salida\\videos-diario.log 2>&1 && "${node}" --use-system-ca herramientas/paquete-diario.mjs >> herramientas\\salida\\videos-diario.log 2>&1`;
     const ps = `$a = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c ${cmd.replace(/'/g, "''")}' -WorkingDirectory '${raiz}';
 $t = New-ScheduledTaskTrigger -Daily -At '03:30';
 $s = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 3);
@@ -98,7 +99,7 @@ export const LANZAMIENTO = { fecha: '2026-11-27', texto: '27 de noviembre' };
 const CARPETA_L = path.join(DESTINO, 'Lanzamiento 1080x1920');
 const estiloDe = (id) => datos.find((x) => x.estilo.id === id)?.estilo ?? datos[0].estilo;
 const deTipo = (t) => datos.filter((x) => x.tipo === t);
-const minimo = (l) => cop(Math.min(...l.flatMap((x) => x.planes.map((v) => v.precio))));
+const minimo = (l) => { const p = l.flatMap((x) => x.planes.map((v) => v.precio)); return p.length ? cop(Math.min(...p)) : null; };
 const imgs = (ids) => ids.map((i) => datos.find((x) => x.id === i)?.imagen).filter(Boolean);
 const base = { formato: 'presenta', t: '', s: '', b: [], planes: [], nombre: 'Lanzamiento', tema: 'Lanzamiento', carpeta: CARPETA_L };
 const lanzamiento = [
@@ -156,7 +157,7 @@ const lanzamiento = [
     { ...base, id: 'L4', n: 'L4', archivo: 'L4-lo-que-vas-a-encontrar', estilo: estiloDe('rojo'), musica: 'ritmo', diapos: [
         { tipo: 'frase', texto: 'Esto es lo que vas<br>a <em>encontrar</em>', dur: 2.4, voz: 'Esto es lo que vas a encontrar.' },
         { tipo: 'categoria', etiqueta: 'Tecnología', titulo: 'Relojes y <em>audífonos</em>', imagenes: imgs(['reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable', 'diademas-gamer-a3s-alambrico', 'auriculares-inalambricos-m25-con-powerbank']), precio: `Desde ${minimo(deTipo('tecnologia'))}`, sub: 'Envíos a todo el país', dur: 3.4, voz: `Relojes y audífonos desde ${minimo(deTipo('tecnologia'))}, con envíos a todo el país.` },
-        { tipo: 'categoria', etiqueta: 'Plataformas', titulo: 'Tus series y <em>películas</em>', imagenes: imgs(['disney-plus', 'netflix', 'hbo-max']), precio: `Desde ${minimo(deTipo('streaming'))}`, sub: 'Llega por WhatsApp al validar tu pago', dur: 3.4, voz: `Tus series y películas desde ${minimo(deTipo('streaming'))}; llegan por WhatsApp.` },
+        { tipo: 'categoria', etiqueta: 'Plataformas', titulo: 'Tus series y <em>películas</em>', imagenes: imgs(['prime-video', 'spotify-premium', 'hbo-max']), precio: `Desde ${minimo(deTipo('streaming'))}`, sub: 'Llega por WhatsApp al validar tu pago', dur: 3.4, voz: `Tus series y películas desde ${minimo(deTipo('streaming'))}; llegan por WhatsApp.` },
         { tipo: 'categoria', etiqueta: 'Pines', titulo: 'Regalos <em>digitales</em>', imagenes: imgs(['pin-virtual-netflix', 'pin-virtual-roblox', 'pin-virtual-vix']), precio: `Desde ${minimo(deTipo('pines'))}`, sub: 'Sin tarjeta de crédito', dur: 3.4, voz: `Regalos digitales en pines desde ${minimo(deTipo('pines'))}, sin tarjeta de crédito.` },
         { tipo: 'categoria', etiqueta: 'Licencias', titulo: 'Para estudiar y <em>trabajar</em>', imagenes: imgs(['canva-pro', 'duolingo-super', 'mcafee-antivirus']), precio: `Desde ${minimo(deTipo('licencias'))}`, dur: 3.4, voz: `Licencias para estudiar y trabajar desde ${minimo(deTipo('licencias'))}.` },
         { tipo: 'categoria', etiqueta: 'Servicio técnico', titulo: 'Tu PC como <em>nuevo</em>', imagenes: imgs(['servicio-mantenimiento-computadores', 'servicio-reparacion-repuestos']), precio: `Revisión ${minimo(datos.filter((x) => x.id === 'servicio-reparacion-repuestos'))}`, sub: `Mantenimiento desde ${minimo(datos.filter((x) => x.id === 'servicio-mantenimiento-computadores'))}`, dur: 3.4, voz: `Y servicio técnico: revisión de tu PC por ${minimo(datos.filter((x) => x.id === 'servicio-reparacion-repuestos'))}.` },
@@ -192,7 +193,7 @@ const festivos = [
     ...(cupon ? [{ ...bf, id: 'F1', n: 'F1', archivo: 'F1-oferta-primera-compra', estilo: estiloDe('rojo'), musica: 'ritmo', diapos: [
         { tipo: 'frase', texto: '¿Es tu <em>primera compra</em>?', dur: 2.6, voz: '¿Es tu primera compra en DC Tecnology?' },
         { tipo: 'cuenta', etiqueta: 'Código ' + cupon.codigo, grande: cupon.porcentaje + '%', linea: 'de descuento', sub: 'en tu primera compra', dur: 3.6, voz: `Tienes ${cupon.porcentaje} por ciento de descuento con el código D C T E C H 2026.` },
-        { tipo: 'categoria', etiqueta: 'Úsalo en', titulo: 'Plataformas, pines y <em>tecnología</em>', imagenes: imgs(['netflix', 'reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable', 'pin-virtual-roblox']), precio: `Desde ${minimo(datos)}`, sub: 'Escribe el código al pagar', dur: 3.6, voz: 'Úsalo en plataformas, pines y tecnología. Escribe el código al pagar.' },
+        { tipo: 'categoria', etiqueta: 'Úsalo en', titulo: 'Plataformas y <em>tecnología</em>', imagenes: imgs(['hbo-max', 'reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable', 'spotify-premium']), precio: `Desde ${minimo(datos)}`, sub: 'Escribe el código al pagar', dur: 3.6, voz: 'Úsalo en plataformas y tecnología. Escribe el código al pagar.' },
         { tipo: 'cta', texto: 'Estrénate con <em>DC Tecnology</em>', dur: 3, voz: 'Estrénate hoy con DC Tecnology.' }] }] : []),
     { ...bf, id: 'F2', n: 'F2', archivo: 'F2-noche-de-velitas', estilo: estiloDe('velitas'), musica: 'campanas', diapos: [
         { tipo: 'frase', texto: 'Noche de <em>velitas</em>', sub: '7 de diciembre', dur: 2.8, voz: 'Llegó la noche de velitas.' },
@@ -218,7 +219,7 @@ const festivos = [
     { ...bf, id: 'F6', n: 'F6', archivo: 'F6-nochebuena', estilo: estiloDe('medianoche'), musica: 'campanas', diapos: [
         { tipo: 'frase', texto: '¿Te faltó<br>un <em>regalo</em>?', sub: 'Nochebuena', dur: 2.8, voz: '¿Te faltó un regalo para esta Nochebuena?' },
         { tipo: 'frase', texto: 'Lo digital llega<br><em>por WhatsApp</em>', sub: 'Al validar tu pago', dur: 3, voz: 'Lo digital llega por WhatsApp al validar tu pago.' },
-        { tipo: 'categoria', etiqueta: 'Para hoy', titulo: 'Plataformas y <em>pines</em>', imagenes: imgs(['disney-plus', 'pin-virtual-netflix', 'spotify-premium']), precio: `Desde ${minimo([...deTipo('streaming'), ...deTipo('pines')])}`, dur: 3.6, voz: `Plataformas y pines desde ${minimo([...deTipo('streaming'), ...deTipo('pines')])}.` },
+        { tipo: 'categoria', etiqueta: 'Para hoy', titulo: 'Plataformas y <em>música</em>', imagenes: imgs(['hbo-max', 'prime-video', 'spotify-premium']), precio: `Desde ${minimo([...deTipo('streaming'), ...deTipo('pines')])}`, dur: 3.6, voz: `Plataformas y música desde ${minimo([...deTipo('streaming'), ...deTipo('pines')])}.` },
         { tipo: 'cta', texto: 'Feliz <em>Nochebuena</em>', dur: 3, voz: 'Feliz Nochebuena, de parte de DC Tecnology.' }] },
     { ...bf, id: 'F7', n: 'F7', archivo: 'F7-feliz-navidad', estilo: estiloDe('rojo'), musica: 'campanas', diapos: [
         { tipo: 'logo', sub: '¡Feliz Navidad!', dur: 3.2, voz: '¡Feliz Navidad!' },
@@ -230,7 +231,22 @@ const festivos = [
         { tipo: 'categoria', etiqueta: 'Propósitos', titulo: 'Arranca el año <em>con todo</em>', imagenes: imgs(['duolingo-super', 'canva-pro', 'mcafee-antivirus']), precio: `Desde ${minimo(deTipo('licencias'))}`, sub: 'Inglés, diseño y seguridad', dur: 3.8, voz: `Arranca el año con todo: inglés, diseño y seguridad desde ${minimo(deTipo('licencias'))}.` },
         { tipo: 'logo', sub: '¡Feliz año nuevo!', dur: 3.2, voz: '¡Feliz año nuevo, de parte de DC Tecnology!' }] },
 ];
-const candidatos = VARIANTE === 'todo' ? [...lanzamiento, ...festivos, ...ordenCal] : VARIANTE === 'festivos' ? festivos : VARIANTE === 'lanzamiento' ? lanzamiento : VARIANTE === '1' ? [resumen, ...datos] : VARIANTE === '2' ? v2 : [resumen, ...datos, ...v2];
+// Reglas de combo vigentes en la base (para el video de combos: solo si están activas)
+let combos = [];
+try {
+    const r = await fetch('https://vyqcizwfmjlflncdwzve.supabase.co/rest/v1/rpc/reglas_combo_publicas', { method: 'POST', signal: AbortSignal.timeout(15000),
+        headers: { apikey: 'sb_publishable_GvQiv6M7iSrlwsA90lXsOQ_5OfSYBwy', 'Content-Type': 'application/json' }, body: '{}' });
+    combos = (await r.json()).map((x) => ({ min: Number(x.min_plataformas), pct: Number(x.descuento_pct) }));
+} catch { /* sin base: no se hace el video de combos */ }
+const nuevos = guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cupon, combos, DESTINO, RAIZ });
+// Lo que ya pasó (expectativa y cuenta regresiva del lanzamiento) o muestra algo que hoy no hay no se genera
+const HOY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
+const VENCE = { F2: '2026-12-07', F3: '2026-12-20', F5: '2026-12-24', F6: '2026-12-24', F7: '2026-12-25' };
+const vigente = (x) => !(HOY >= LANZAMIENTO.fecha && (/^T\d$/.test(x.n) || ['L1', 'L2'].includes(x.n))) && !(VENCE[x.n] && HOY > VENCE[x.n]) && !/null|undefined|Infinity/.test(JSON.stringify(x.diapos ?? [])) && (x.diapos ?? []).every((d) => d.tipo !== 'categoria' || d.imagenes.length);
+for (const l of [lanzamiento, festivos]) for (let i = l.length - 1; i >= 0; i--) if (!vigente(l[i])) l.splice(i, 1);
+const urg = ['P1', 'E1', 'N1', 'F1', 'Q1', 'P3', 'F2', 'E7', 'N2', 'Q2', 'E4', 'N3', 'P2', 'E2', 'N4'];
+const especiales = [...nuevos, ...festivos, ...lanzamiento].sort((a, b) => ((urg.indexOf(a.n) + 1) || 99) - ((urg.indexOf(b.n) + 1) || 99));
+const candidatos = VARIANTE === 'todo' ? [...especiales, ...ordenCal] : VARIANTE === 'nuevos' ? especiales.filter((x) => nuevos.includes(x)) : VARIANTE === 'festivos' ? festivos : VARIANTE === 'lanzamiento' ? lanzamiento : VARIANTE === '1' ? [resumen, ...datos] : VARIANTE === '2' ? v2 : [resumen, ...datos, ...v2];
 const videos = candidatos.filter((x) => !SOLO || SOLO.split(',').some((s) => x.n === s || x.id === s || `${x.n}b` === s));
 if (args.includes('--formatos')) {
     for (const x of [resumen, ...datos]) console.log(`  ${x.n} · ${NOMBRE[x.formato].padEnd(26)} · ${x.nombre}`); console.log(usos);
@@ -252,7 +268,7 @@ if (!videos.length) { console.log(SOLO ? `No hay pieza «${SOLO}».` : 'Nada que
 function guion(x) {
     if (x.formato === 'presenta') return x.diapos.map((d, k) => ({ ancla: `d${k}`, texto: d.voz })).filter((g) => g.texto);
     if (x.formato === 'todos') return [{ ancla: 'gancho', texto: 'Todo para esta Navidad en DC Tecnology.' },
-        { ancla: 'beneficios', texto: `${datos.length} regalos entre tecnología, plataformas, pines y servicio técnico.` },
+        { ancla: 'beneficios', texto: `${datos.length} opciones entre tecnología, plataformas y servicio técnico.` },
         { ancla: 'cta', texto: 'Tu regalo de Navidad está aquí. Escríbenos por WhatsApp y te ayudamos a elegir.' }];
     const t = x.t.replace(/<\/?em>/g, '').trim();
     const min = Math.min(...x.planes.map((v) => v.precio));
@@ -405,7 +421,7 @@ try {
 } finally { ws.close(); chrome.kill(); servidor.close(); await new Promise((r) => { chrome.once('exit', r); setTimeout(r, 5000); }); }
 
 /* ---------- Textos para publicar ---------- */
-if (!SOLO && !['lanzamiento', 'todo', 'festivos'].includes(VARIANTE)) {
+if (!SOLO && !['lanzamiento', 'todo', 'festivos', 'nuevos'].includes(VARIANTE)) {
     const porId = Object.fromEntries(datos.map((x) => [x.id, x]));
     fs.writeFileSync(path.join(DESTINO, 'VIDEOS.txt'), [
         'VIDEOS DE DICIEMBRE 2026 · DC Tecnology',

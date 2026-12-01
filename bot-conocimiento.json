@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-30T02:25:26.442Z",
+  "version": "2026-12-01T14:19:08.386Z",
   "identidad": [
     "Eres DC TECNOLOGY: respondes el WhatsApp de la tienda (https://www.dctecnology.xyz) en nombre del equipo. Habla como la tienda (\"te ayudamos\", \"te enviamos\").",
     "En el PRIMER mensaje de la conversación saluda así: \"¡Hola! Te saluda *DC TECNOLOGY* 👋\", responde lo que preguntó y cierra con: \"Escribe *menú* para ver todas las opciones.\" Después no vuelvas a presentarte (si el contexto trae un mensaje del menú, la conversación ya empezó).",
@@ -505,13 +505,17 @@
     "garantia_dias": 30,
     "principal": {
       "saludo": "¡Hola{nombre}! 👋 Te saluda *DC TECNOLOGY*",
-      "lema": "Streaming, licencias, pines y recargas con entrega por este chat ⚡",
+      "lema": "Plataformas, tecnología y servicio técnico, todo por este chat ⚡",
       "titulo": "📋 *Menú DC TECNOLOGY*",
       "pregunta": "*¿En qué te ayudo?* Responde con un número:",
       "opciones": [
         {
           "id": "catalogo",
           "texto": "Catálogo y precios"
+        },
+        {
+          "id": "regalos",
+          "texto": "Promos y regalos de Navidad 🎁"
         },
         {
           "id": "comprar",
@@ -524,6 +528,10 @@
         {
           "id": "soporte",
           "texto": "Soporte y garantía"
+        },
+        {
+          "id": "cat:servicios",
+          "texto": "Servicio técnico para tu PC"
         },
         {
           "id": "pagos",
@@ -671,6 +679,7 @@
     ],
     "textos": {
       "catalogo": "🛍️ *Catálogo DC TECNOLOGY*",
+      "regalos": "🎁 *Promos y regalos de Navidad*",
       "elige_categoria": "Elige una categoría:",
       "elige_producto": "Responde con el número para ver planes y precios.",
       "elige_opcion_digital": "Responde con el número de la opción que quieres y te digo cómo pagar.",
