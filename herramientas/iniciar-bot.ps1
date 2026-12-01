@@ -32,6 +32,7 @@ function Esperar($nombre, $prueba, $segundos) {
 
 if (-not (Test-Path $certificado)) { Write-Host "Falta $certificado (certificado de Kaspersky)." -ForegroundColor Red; exit 1 }
 $env:NODE_EXTRA_CA_CERTS = $certificado
+$env:NODE_OPTIONS = "--use-system-ca"   # certificados de Windows: si Kaspersky cambia el suyo, sigue funcionando
 Write-Host "`nEncendiendo el bot de DC TECNOLOGY…" -ForegroundColor Cyan
 
 # 1) Evolution API (WhatsApp)

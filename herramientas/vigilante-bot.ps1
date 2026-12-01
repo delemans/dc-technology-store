@@ -62,6 +62,8 @@ $clave = $envVars['EVOLUTION_API_KEY']
 $certificado = 'C:\evolution-api\kaspersky-ca.pem'
 $carpetaEvolution = if ($envVars['EVOLUTION_CARPETA']) { $envVars['EVOLUTION_CARPETA'] } else { 'C:\evolution-api\evolution-api-main' }
 $env:NODE_EXTRA_CA_CERTS = $certificado
+# Certificados de Windows además del archivo: si Kaspersky cambia el suyo (24/11/2026 dejó a n8n sin internet), sigue funcionando
+$env:NODE_OPTIONS = "--use-system-ca"
 $estadoArchivo = Join-Path $salida 'vigilante-estado.json'
 $estado = if (Test-Path $estadoArchivo) { Get-Content $estadoArchivo -Raw | ConvertFrom-Json } else { [pscustomobject]@{ fallos = 0 } }
 
