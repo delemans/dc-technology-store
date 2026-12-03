@@ -29,9 +29,9 @@ export function guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cup
     const combo2 = combos?.find((c) => c.min === 2)?.pct, combo3 = combos?.find((c) => c.min === 3)?.pct;
     const rev = desde('servicio-reparacion-repuestos'), man = desde('servicio-mantenimiento-computadores');
     return [
-        /* ---------- Presentación del sistema (estado del 1 de diciembre) ---------- */
+        /* ---------- Presentación del sistema (lanzamiento oficial: 4 de diciembre de 2026) ---------- */
         ...V(P, 'Presentación', 'P1', 'presentacion-del-sistema', 'medianoche', 'cine', [
-            frase('Hoy empieza<br>la <em>nueva era</em>', 'Hoy, primero de diciembre, empieza la nueva era digital de DC Tecnology.', '1 de diciembre'),
+            frase('Hoy empieza<br>la <em>nueva era</em>', 'Este cuatro de diciembre empieza la nueva era digital de DC Tecnology.', 'Lanzamiento · 4 de diciembre'),
             movil('Tu nueva <em>tienda</em>', 'inicio', 'Esta es tu nueva tienda: rápida, clara y hecha para tu celular.', 'www.dctecnology.xyz'),
             movil('Precios <em>claros</em>', 'catalogo', 'Ves el catálogo con precios claros y solo lo que está disponible.', 'Solo lo que hay'),
             movil('El regalo <em>perfecto</em>', 'regalos', 'Encuentras el regalo perfecto según la persona y tu presupuesto.', 'Elige persona y presupuesto'),
@@ -40,13 +40,13 @@ export function guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cup
             logo('Bienvenido a la nueva era digital', 'Bienvenido a DC Tecnology.'),
             cta('Entra <em>hoy</em>', 'Entra hoy a dctecnology punto xyz.')]),
         ...V(P, 'Presentación', 'P2', 'asi-pides-por-whatsapp', 'bosque', 'ritmo', [
-            frase('Pedir por <em>WhatsApp</em><br>ahora es así', 'Pedir por WhatsApp ahora es así.'),
+            frase('Pedir por <em>WhatsApp</em><br>ahora es así', 'Desde este cuatro de diciembre, pedir por WhatsApp es así.', 'Lanzamiento · 4 de diciembre'),
             { tipo: 'chat', titulo: 'Escribe <em>menú</em>', dur: 5.6, voz: 'Escribes menú, y eliges con un número lo que necesitas.', mensajes: [['yo', 'Menú'], ['dc', '¿En qué te ayudo? Responde con un número:\n1️⃣ Catálogo y precios\n2️⃣ Promos y regalos 🎁\n3️⃣ Cómo comprar'], ['yo', '1']] },
             { tipo: 'chat', titulo: 'Elige y <em>paga</em>', dur: 5.4, voz: 'Eliges tu plan, pagas desde tu app y envías la captura.', mensajes: [['dc', `Max (HBO)\n1. Pantalla Estándar: ${plan('hbo-max', /est[aá]ndar 1 mes/i)}`], ['yo', '1'], ['dc', '¿Cómo quieres pagar?\n1️⃣ Nequi 2️⃣ Daviplata 3️⃣ Llave Bre-B']] },
             frase('Y te atiende<br>una <em>persona</em>', 'Y si prefieres, te atiende una persona.', 'Escribe asesor'),
             cta('Escríbenos <em>ya</em>', 'Escríbenos ya a DC Tecnology.')], hay('hbo-max')),
         ...V(P, 'Presentación', 'P3', 'que-hacemos-en-dc', 'rojo', 'ritmo', [
-            logo('Mucho más que una tienda', 'DC Tecnology es mucho más que una tienda.'),
+            logo('Lanzamiento · 4 de diciembre', 'Desde este cuatro de diciembre, DC Tecnology es mucho más que una tienda.'),
             cat('Tecnología', 'Relojes y <em>audífonos</em>', [R.gt5, R.cr8, R.m25], `Desde ${minimo(deTipo('tecnologia'))}`, `Tecnología desde ${minimo(deTipo('tecnologia'))}, con envíos a todo el país.`, 'Envíos a todo el país'),
             cat('Plataformas', 'Series, música y <em>estudio</em>', ['hbo-max', 'spotify-premium', 'canva-pro'], `Desde ${minimo([...deTipo('streaming'), ...deTipo('licencias')])}`, `Plataformas desde ${minimo([...deTipo('streaming'), ...deTipo('licencias')])}, que llegan por WhatsApp.`, 'Llegan por WhatsApp'),
             cat('Servicio técnico', 'Tu PC <em>como nuevo</em>', ['servicio-mantenimiento-computadores', 'servicio-reparacion-repuestos'], `Revisión ${rev}`, `Servicio técnico para tu computador: revisión por ${rev}.`),
@@ -54,7 +54,7 @@ export function guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cup
             cta('Cotiza <em>hoy</em>', 'Cotiza hoy con DC Tecnology.')], hay(R.gt5, R.cr8, R.m25, 'hbo-max', 'spotify-premium', 'canva-pro')),
         // 03/12/2026 · Recorrido completo (inmersión): todas las pantallas reales del sistema, de la portada al soporte
         ...V(P, 'Presentación', 'P4', 'recorrido-por-dc-tecnology', 'medianoche', 'cine', [
-            logo('Recorrido por el sistema', 'Te damos un recorrido por el nuevo sistema de DC Tecnology.'),
+            logo('Lanzamiento · 4 de diciembre', 'Este cuatro de diciembre lanzamos el nuevo sistema de DC Tecnology. Te damos un recorrido.'),
             movil('La <em>portada</em>', 'inicio', 'Entras a dctecnology punto xyz desde tu celular, sin instalar nada.', 'www.dctecnology.xyz'),
             movil('El <em>catálogo</em>', 'catalogo', 'En el catálogo ves solo lo que está disponible hoy, con su precio final.', 'Precios finales'),
             movil('Ideas de <em>regalo</em>', 'regalos', '¿No sabes qué regalar? Eliges para quién es y cuánto quieres gastar.', 'Para quién y cuánto'),
@@ -73,7 +73,10 @@ export function guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cup
             frase('Cómo comprar<br><em>paso a paso</em>', 'Te explico cómo comprar paso a paso.'),
             movil('1. <em>Entra</em>', 'catalogo', 'Primero: entra al catálogo y toca el producto que quieres.', 'www.dctecnology.xyz'),
             movil('2. <em>Elige</em>', 'ficha', 'Segundo: elige tu opción y toca continuar con la compra.', 'Tu opción y la cantidad'),
-            pasos('3. <em>Paga</em>', [['💳', 'Desde tu app', 'Nequi, Daviplata o Llave Bre-B'], ['📸', 'Sube el comprobante', 'Ahí mismo, en la tienda'], ['✅', 'Espera la confirmación', 'Te escribimos por WhatsApp']], 'Tercero: paga desde tu app y sube el comprobante ahí mismo. Te confirmamos por WhatsApp.'),
+            movil('3. <em>Revisa</em>', 'carrito', 'Tercero: revisa tu carrito, el total y toca continuar.', 'Resumen, datos y pago'),
+            pasos('4. <em>Paga</em>', [['💳', 'Desde tu app', 'Nequi, Daviplata o Llave Bre-B'], ['📸', 'Sube el comprobante', 'Ahí mismo, en la tienda'], ['✅', 'Espera la confirmación', 'Te escribimos por WhatsApp']], 'Cuarto: paga desde tu app y sube el comprobante ahí mismo. Te confirmamos por WhatsApp.'),
+            movil('5. <em>Sigue</em> tu pedido', 'cuenta', 'Y en pedidos ves tu compra y tu garantía con tu número de WhatsApp.', 'Pedidos y garantía'),
+            movil('¿Algo <em>falla</em>?', 'soporte', 'Si algo falla, entra a soporte: te guía paso a paso o te atiende una persona.', 'Soporte guiado'),
             cta('Así de <em>fácil</em>', 'Así de fácil es comprar en DC Tecnology.')]),
         ...V(E, 'Aprende', 'E2', 'pantalla-o-cuenta-completa', 'gamer', 'ritmo', [
             frase('¿Pantalla o<br><em>cuenta completa</em>?', '¿Pantalla o cuenta completa? Te lo explico.'),
@@ -175,7 +178,9 @@ export function guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cup
         ...V(Q, 'Promoción', 'Q3', 'la-revision-se-descuenta', 'bosque', 'ritmo', [
             frase('Tu revisión<br><em>se descuenta</em>', 'En DC Tecnology tu revisión se descuenta.'),
             { tipo: 'cuenta', etiqueta: 'Revisión', grande: rev, linea: 'y si reparas, se descuenta', dur: 3.6, voz: `Pagas ${rev} por la revisión, y si reparas, se descuentan.` },
-            cta('Tráelo <em>hoy</em>', 'Trae tu equipo hoy.')], Boolean(rev)),
+            pasos('Así <em>funciona</em>', [['🔍', 'Revisamos tu equipo', 'Escritorio o portátil'], ['🧾', 'Te decimos qué tiene', 'Y cuánto cuesta repararlo'], ['🤝', 'Tú decides', `Si reparas, los ${rev} se descuentan`]], 'Revisamos tu equipo, te decimos qué tiene y cuánto cuesta, y tú decides. Si reparas, la revisión se descuenta.'),
+            movil('Agenda <em>fácil</em>', 'servicios', `Agenda por WhatsApp. Y si es mantenimiento, desde ${man}.`, 'Servicio técnico'),
+            cta('Agenda <em>hoy</em>', 'Agenda hoy con DC Tecnology.')], Boolean(rev && man)),
         ...V(Q, 'Promoción', 'Q4', 'pocas-unidades', 'dorado', 'cine', [
             frase('Pocas <em>unidades</em>', 'Quedan pocas unidades.'),
             cat(`Quedan ${por(R.gt5)?.quedan}`, 'GT5 Pro en <em>acero</em>', [R.gt5], desde(R.gt5), `Del reloj GT5 Pro quedan ${por(R.gt5)?.quedan}, a ${desde(R.gt5)}.`),

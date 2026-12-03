@@ -19,7 +19,8 @@ export const SR = 24000;
 const ESTILO = 'Say in a warm, upbeat and natural Colombian Spanish radio-announcer voice, clear diction, every word fully pronounced';
 
 // La marca y los precios como se dicen (el texto en pantalla no cambia)
-const pronunciar = (t) => t.replace(/\$\s?([\d.]+)/g, (m, n) => `${Number(n.replace(/\./g, '')).toLocaleString('es-CO')} pesos`);
+// 03/12/2026, pedido del director: la marca se dice «Di Si Tecnoloyi» (como en inglés), en todas las locuciones nuevas
+const pronunciar = (t) => t.replace(/DC\s+Tecnology/gi, 'Di Si Tecnoloyi').replace(/\$\s?([\d.]+)/g, (m, n) => `${Number(n.replace(/\./g, '')).toLocaleString('es-CO')} pesos`);
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function recortar(pcm) {
@@ -34,7 +35,7 @@ function recortar(pcm) {
 export async function hablar(texto, { voz = 'Charon', estilo = ESTILO } = {}) {
     if (!env.IA_RESPALDO_KEY) throw new Error('Falta IA_RESPALDO_KEY (clave de Gemini) en .env');
     fs.mkdirSync(CACHE, { recursive: true });
-    const clave = crypto.createHash('sha1').update(`v3|${voz}|${estilo}|${texto}`).digest('hex').slice(0, 20);
+    const clave = crypto.createHash('sha1').update(`v4|${voz}|${estilo}|${texto}`).digest('hex').slice(0, 20);
     const archivo = path.join(CACHE, `${clave}.pcm`);
     if (fs.existsSync(archivo)) { const b = fs.readFileSync(archivo); const pcm = new Int16Array(b.buffer, b.byteOffset, b.length / 2); return { pcm, segundos: pcm.length / SR }; }
     let ultimo = '';
