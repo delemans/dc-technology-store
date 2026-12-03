@@ -169,7 +169,7 @@ export function guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cup
             { tipo: 'cuenta', etiqueta: '2 plataformas', grande: `${combo2}%`, linea: 'de descuento', dur: 3.2, voz: `Llevas dos plataformas, ${combo2} por ciento de descuento.` },
             { tipo: 'cuenta', etiqueta: '3 o más', grande: `${combo3}%`, linea: 'de descuento', dur: 3.2, voz: `Llevas tres o más, ${combo3} por ciento.` },
             cat('Combínalas', 'Tú <em>eliges</em>', ['hbo-max', 'prime-video', 'crunchyroll'], `Desde ${minimo(deTipo('streaming'))} c/u`, 'Tú eliges cuáles.', 'El combo no se suma con el cupón'),
-            cta('Arma <em>el tuyo</em>', 'Arma el tuyo en DC Tecnology.')], Boolean(combo2 && combo3) && hay('hbo-max', 'prime-video', 'crunchyroll')),
+            cta('Arma <em>el tuyo</em>', 'Arma el tuyo en DC Tecnology.')], false && Boolean(combo2 && combo3) && hay('hbo-max', 'prime-video', 'crunchyroll')), // 03/12/2026: sin combos (wo-061)
         ...V(Q, 'Promoción', 'Q2', 'regalos-de-menos-de-20-mil', 'fiesta', 'ritmo', [
             frase('Regalos de menos<br>de <em>$20.000</em>', 'Regalos de menos de $20.000.'),
             cat('Para ver', 'Max, Vix y <em>Prime</em>', ['hbo-max', 'vix-premium', 'prime-video'], `Desde ${minimo(datos.filter((x) => ['hbo-max', 'vix-premium', 'prime-video'].includes(x.id)))}`, `Para ver: desde ${minimo(datos.filter((x) => ['hbo-max', 'vix-premium', 'prime-video'].includes(x.id)))}.`),

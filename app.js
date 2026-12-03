@@ -1013,7 +1013,7 @@ async function aplicarCupon(e) {
 async function pintarBannerPromo() {
     const r = await consultarCupon(CUPON_PROMO);
     if (!r.valido) return;
-    const texto = `🔥 ${r.porcentaje}% OFF en tu primera compra con el código: ${CUPON_PROMO}`;
+    const texto = `🔥 ${r.porcentaje}% OFF en tecnología y servicio técnico (primera compra) con el código: ${CUPON_PROMO}`;
     const item = `<span class="px-8">${escaparHTML(texto)}</span><span class="px-8">⚡ Entrega inmediata · máximo 15 minutos</span>`;
     $('banner-promo-pista').innerHTML = item.repeat(4);
     $('banner-promo').hidden = false;

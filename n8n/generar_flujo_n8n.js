@@ -864,7 +864,8 @@ function revisarRespuesta() {
             // promoción está activa. El precio con descuento lo calcula el sistema, nunca la IA.
             const promo = (kb.promociones ?? []).find((x) => x.activa && x.codigo && normalizar(x.codigo) === normalizar(p.cupon ?? ''));
             const escritos = [msg.texto, ...((memoria.chatsIa?.[msg.numero]?.m ?? []).filter((x) => x.role === 'user').map((x) => x.content))].join(' ');
-            if (digital && promo && normalizar(escritos).includes(normalizar(promo.codigo))) {
+            // 03/12/2026: lo digital se vende al precio de ANC; el cupón ya no aplica aquí (wo-061)
+            if (false && digital && promo && normalizar(escritos).includes(normalizar(promo.codigo))) {
                 digital.precio_lista = digital.precio;
                 digital.precio = Math.round(digital.precio * (1 - Number(promo.porcentaje || 0) / 100));
                 digital.cupon = promo.codigo;
@@ -2613,12 +2614,11 @@ function resultadoPanel() {
 /* ---------- J) Precios de ANC cada 6 h (WO-042 → 24/11/2026): precio de venta = costo de ANC con margen garantizado (precios-margen.mjs) ---------- */
 async function leerPreciosAnc() {
     const cfg = $('Config bot').first().json;
-    // Regla de margen (herramientas/precios-margen.mjs, 24/11/2026): margen NETO mínimo aun con el mayor descuento
-    // (cupón de primera compra). Nunca menos de 12 % ni de $2.000 aunque Config bot diga 0 (antes se vendía a costo).
-    const margen = Math.max(12, Number(cfg.anc_margen) || 0);
-    const descMax = Math.min(50, Math.max(10, Number(cfg.anc_descuento_max) || 0));
-    const minimo = Math.max(2000, Number(cfg.anc_margen_minimo) || 0);
-    const precioVenta = (c) => { const d = 1 - descMax / 100; const b = Math.max((c * (1 + margen / 100)) / d, (c + minimo) / d); const paso = b >= 100000 ? 5000 : 1000; return Math.ceil(b / paso) * paso; };
+    // 03/12/2026, decisión del director: se vende AL MISMO PRECIO de la tienda pública de ANC («tal cual», transparente).
+    // Su ganancia ($1.000–$2.000 por pantalla) es el descuento que le da el proveedor al comprar. Por eso en plataformas
+    // no hay combos ni cupón (supabase/wo-061). Igual que herramientas/precios-margen.mjs. cfg.anc_margen* ya no se usa.
+    void cfg;
+    const precioVenta = (c) => Number(c);
     const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
     const base = 'https://allnecessarycolombia.com/productos/';
     const productos = [];

@@ -17,33 +17,33 @@ Precios en pesos colombianos. Son los de productos.json: en la tienda manda el p
 
 ## Tecnología (7)
 
-- Auriculares Inalámbricos M25 (Con Powerbank) · desde $ 50.000 · id `auriculares-inalambricos-m25-con-powerbank` · https://www.dctecnology.xyz/p/auriculares-inalambricos-m25-con-powerbank.html
-- Auriculares Inalámbricos de Gancho SP16 · desde $ 94.000 · id `auriculares-inalambricos-de-gancho-sp16` · https://www.dctecnology.xyz/p/auriculares-inalambricos-de-gancho-sp16.html
-- Diademas Gamer A3S Alámbrico · desde $ 100.000 · id `diademas-gamer-a3s-alambrico` · https://www.dctecnology.xyz/p/diademas-gamer-a3s-alambrico.html
-- Diademas Inalámbricas CR-8 con Luces LED · desde $ 125.000 · id `diademas-inalambricas-cr-8-con-luces-r9s7x` · https://www.dctecnology.xyz/p/diademas-inalambricas-cr-8-con-luces-r9s7x.html
-- Reloj Inteligente Smartwatch P13 de Lujo en Acero Inoxidable · desde $ 165.000 · id `reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable.html
-- Reloj Inteligente Smartwatch GT5 Pro En Acero Inoxidable · desde $ 175.000 · id `reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable.html
-- Reloj Inteligente Smartwatch D16 con Auriculares Inalámbricos incorporados · desde $ 225.000 · id `reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados.html
+- Auriculares Inalámbricos M25 (Con Powerbank) · desde $ 40.000 · id `auriculares-inalambricos-m25-con-powerbank` · https://www.dctecnology.xyz/p/auriculares-inalambricos-m25-con-powerbank.html
+- Auriculares Inalámbricos de Gancho SP16 · desde $ 75.000 · id `auriculares-inalambricos-de-gancho-sp16` · https://www.dctecnology.xyz/p/auriculares-inalambricos-de-gancho-sp16.html
+- Diademas Gamer A3S Alámbrico · desde $ 80.000 · id `diademas-gamer-a3s-alambrico` · https://www.dctecnology.xyz/p/diademas-gamer-a3s-alambrico.html
+- Diademas Inalámbricas CR-8 con Luces LED · desde $ 100.000 · id `diademas-inalambricas-cr-8-con-luces-r9s7x` · https://www.dctecnology.xyz/p/diademas-inalambricas-cr-8-con-luces-r9s7x.html
+- Reloj Inteligente Smartwatch P13 de Lujo en Acero Inoxidable · desde $ 130.000 · id `reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable.html
+- Reloj Inteligente Smartwatch GT5 Pro En Acero Inoxidable · desde $ 140.000 · id `reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable.html
+- Reloj Inteligente Smartwatch D16 con Auriculares Inalámbricos incorporados · desde $ 180.000 · id `reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados.html
 
 ## Streaming (14)
 
-- Max (HBO) · desde $ 12.000 · 3 planes · id `hbo-max` · https://www.dctecnology.xyz/p/hbo-max.html
-- Vix Premium · desde $ 12.000 · id `vix-premium` · https://www.dctecnology.xyz/p/vix-premium.html
-- Prime Video Ultra HD · desde $ 14.000 · id `prime-video` · https://www.dctecnology.xyz/p/prime-video.html
-- Crunchyroll Mega Fan · desde $ 14.000 · id `crunchyroll` · https://www.dctecnology.xyz/p/crunchyroll.html
-- Paramount Plus · desde $ 14.000 · id `paramount-plus` · https://www.dctecnology.xyz/p/paramount-plus.html
-- Universal Plus · desde $ 14.000 · id `universal-plus` · https://www.dctecnology.xyz/p/universal-plus.html
-- Viki Rakuten Pass · desde $ 14.000 · id `viki-rakuten` · https://www.dctecnology.xyz/p/viki-rakuten.html
-- Mubi Cinema · desde $ 14.000 · id `mubi` · https://www.dctecnology.xyz/p/mubi.html
-- Deezer Premium · desde $ 14.000 · id `deezer-premium` · https://www.dctecnology.xyz/p/deezer-premium.html
-- Apple TV Plus · desde $ 16.000 · id `apple-tv` · https://www.dctecnology.xyz/p/apple-tv.html
-- Spotify Premium · desde $ 18.000 · 2 planes · id `spotify-premium` · https://www.dctecnology.xyz/p/spotify-premium.html
-- Disney Plus Premium · desde $ 19.000 · id `disney-plus` · https://www.dctecnology.xyz/p/disney-plus.html
-- Netflix Premium 4K · desde $ 22.000 · id `netflix` · https://www.dctecnology.xyz/p/netflix.html
-- DirecTV Go · desde $ 44.000 · id `directv-go` · https://www.dctecnology.xyz/p/directv-go.html
+- Max (HBO) · desde $ 8.000 · 3 planes · id `hbo-max` · https://www.dctecnology.xyz/p/hbo-max.html
+- Vix Premium · desde $ 8.000 · id `vix-premium` · https://www.dctecnology.xyz/p/vix-premium.html
+- Prime Video Ultra HD · desde $ 10.000 · id `prime-video` · https://www.dctecnology.xyz/p/prime-video.html
+- Crunchyroll Mega Fan · desde $ 10.000 · id `crunchyroll` · https://www.dctecnology.xyz/p/crunchyroll.html
+- Paramount Plus · desde $ 10.000 · id `paramount-plus` · https://www.dctecnology.xyz/p/paramount-plus.html
+- Universal Plus · desde $ 10.000 · id `universal-plus` · https://www.dctecnology.xyz/p/universal-plus.html
+- Viki Rakuten Pass · desde $ 10.000 · id `viki-rakuten` · https://www.dctecnology.xyz/p/viki-rakuten.html
+- Mubi Cinema · desde $ 10.000 · id `mubi` · https://www.dctecnology.xyz/p/mubi.html
+- Deezer Premium · desde $ 10.000 · id `deezer-premium` · https://www.dctecnology.xyz/p/deezer-premium.html
+- Apple TV Plus · desde $ 12.000 · id `apple-tv` · https://www.dctecnology.xyz/p/apple-tv.html
+- Spotify Premium · desde $ 14.000 · 2 planes · id `spotify-premium` · https://www.dctecnology.xyz/p/spotify-premium.html
+- Disney Plus Premium · desde $ 15.000 · id `disney-plus` · https://www.dctecnology.xyz/p/disney-plus.html
+- Netflix Premium 4K · desde $ 17.000 · id `netflix` · https://www.dctecnology.xyz/p/netflix.html
+- DirecTV Go · desde $ 35.000 · id `directv-go` · https://www.dctecnology.xyz/p/directv-go.html
 
 ## Licencias (3)
 
-- Canva Pro · desde $ 14.000 · 2 planes · id `canva-pro` · https://www.dctecnology.xyz/p/canva-pro.html
-- Duolingo Super · desde $ 14.000 · id `duolingo-super` · https://www.dctecnology.xyz/p/duolingo-super.html
-- McAfee Antivirus Total Protection · desde $ 57.000 · 2 planes · id `mcafee-antivirus` · https://www.dctecnology.xyz/p/mcafee-antivirus.html
+- Canva Pro · desde $ 10.000 · 2 planes · id `canva-pro` · https://www.dctecnology.xyz/p/canva-pro.html
+- Duolingo Super · desde $ 10.000 · id `duolingo-super` · https://www.dctecnology.xyz/p/duolingo-super.html
+- McAfee Antivirus Total Protection · desde $ 45.000 · 2 planes · id `mcafee-antivirus` · https://www.dctecnology.xyz/p/mcafee-antivirus.html

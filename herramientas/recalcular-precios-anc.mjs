@@ -2,7 +2,7 @@
 // margen (precios-margen.mjs) a partir del costo real leído hoy en ANC (comparar_ancpagos.mjs).
 //   node --use-system-ca herramientas/recalcular-precios-anc.mjs           → informe + SQL (no cambia nada)
 //   node --use-system-ca herramientas/recalcular-precios-anc.mjs --aplicar → además actualiza productos.json
-// Salidas: herramientas/salida/precios-con-margen.md · supabase/wo-059-precios-con-margen.sql (lo aplica el director en
+// Salidas: herramientas/salida/precios-con-margen.md · supabase/wo-061-precios-anc.sql (lo aplica el director en
 // Supabase: la base manda sobre productos.json). Los servicios propios no se tocan. Emprende Red: nada (en pausa).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,14 +48,15 @@ fs.mkdirSync(path.join(RAIZ, 'herramientas', 'salida'), { recursive: true });
 fs.writeFileSync(path.join(RAIZ, 'herramientas', 'salida', 'precios-con-margen.md'), md);
 fs.writeFileSync(path.join(RAIZ, 'herramientas', 'salida', 'precios-con-margen.json'), JSON.stringify({ leido: comp.leido_at, regla: REGLA, filas: filas.map((f) => ({ ...f, tipo: productos.find((p) => p.id === f.id)?.tipo })) }, null, 1));
 
-// 4) SQL para la base (la base manda: lo que se cobra en la web, el bot y la publicidad)
+// 4) SQL para la base (la base manda: lo que se cobra en la web, el bot y la publicidad) → wo-061
 const cuerpo = filas.map((f) => `    (${sql(f.id)}, ${sql(f.variante)}, ${f.nuevo}, ${f.costo})`).join(',\n');
-fs.writeFileSync(path.join(RAIZ, 'supabase', 'wo-059-precios-con-margen.sql'), `-- =====================================================================
--- WO-059 · Precios de ANC CON MARGEN (24/11/2026, decisión delegada por el director: «guardarme siempre mi margen»).
---   Hasta hoy el precio de venta era IGUAL al costo de ANC (anc_margen = 0 en n8n): margen $0 y, con el cupón de
---   primera compra (10 %), pérdida. Regla (herramientas/precios-margen.mjs): margen neto mínimo ${REGLA.margen} % y $${REGLA.minimo}
---   aun con el ${REGLA.descuentoMax} % de descuento; redondeo a $1.000 ($5.000 desde $100.000). Costo = ANC hoy.
---   Generado por herramientas/recalcular-precios-anc.mjs · ${filas.length} planes · idempotente.
+fs.writeFileSync(path.join(RAIZ, 'supabase', 'wo-061-precios-anc.sql'), `-- =====================================================================
+-- WO-061 · Precios IGUALES a la tienda de ANC (03/12/2026, decisión del director: «tal cual, transparente»).
+--   La ganancia ($1.000–$2.000 por pantalla) es el descuento que el proveedor le da al director al comprar; por eso:
+--   1) cada plan de ANC se cobra al precio de la tienda pública de ANC (plataformas, licencias y tecnología);
+--   2) combos APAGADOS (reglas_combo.activa = false): un descuento se comería la ganancia;
+--   3) el cupón (DCTECH2026 y cualquiera) ya NO aplica a plataformas, licencias ni pines: solo a tecnología y servicio técnico.
+--   Generado por herramientas/recalcular-precios-anc.mjs · ${filas.length} planes · idempotente. Pegar en Supabase → SQL Editor → Run.
 -- =====================================================================
 do $$ begin
     if to_regclass('public.catalogo_precios') is null then raise exception 'Nada se aplicó. Falta public.catalogo_precios (wo-032).'; end if;
@@ -67,27 +68,29 @@ update public.catalogo_precios c
   from nuevos n
  where c.producto_id = n.producto_id and c.variante = n.variante
    and (c.precio <> n.precio or c.costo_proveedor is distinct from n.costo);
--- Promociones que no hacen perder: ningún descuento supera el ${REGLA.descuentoMax}% que cubre el margen.
---   Combos (wo-029): 2 plataformas 5 %, 3 o más 10 % (antes 10 % y 15 %). Cupones (wo-012): máximo ${REGLA.descuentoMax} %.
---   Además queda un TOPE en la base: ni desde el panel se puede crear un descuento mayor.
+-- 2) Combos apagados (se pueden volver a activar desde el panel si algún día hay margen)
 do $$ begin
-    if to_regclass('public.reglas_combo') is not null then
-        update public.reglas_combo set descuento_pct = case when min_plataformas <= 2 then 5 else ${REGLA.descuentoMax} end, updated_at = now()
-         where descuento_pct > case when min_plataformas <= 2 then 5 else ${REGLA.descuentoMax} end;
-        if not exists (select 1 from pg_constraint where conname = 'reglas_combo_tope_margen') then
-            alter table public.reglas_combo add constraint reglas_combo_tope_margen check (descuento_pct <= ${REGLA.descuentoMax});
-        end if;
-    end if;
-    if to_regclass('public.cupones') is not null then
-        update public.cupones set porcentaje = ${REGLA.descuentoMax} where porcentaje > ${REGLA.descuentoMax};
-        if not exists (select 1 from pg_constraint where conname = 'cupones_tope_margen') then
-            alter table public.cupones add constraint cupones_tope_margen check (porcentaje <= ${REGLA.descuentoMax});
-        end if;
-    end if;
+    if to_regclass('public.reglas_combo') is not null then update public.reglas_combo set activa = false, updated_at = now() where activa; end if;
 end $$;
--- Verificación: ningún plan de ANC activo queda sin margen
-select count(*) filter (where costo_proveedor is not null and precio <= costo_proveedor) as planes_sin_margen,
-       count(*) filter (where costo_proveedor is not null and round(precio * 0.9) <= costo_proveedor) as planes_en_perdida_con_cupon
+-- 3) Cupón solo fuera de plataformas: se ajusta crear_orden_web (wo-032) sin reescribirla. Lo «sin combo» que recibe
+--    cupón pasa a ser «sin combo Y no digital». Si la función no tiene el texto esperado, no se toca y se avisa.
+do $$
+declare d text; n text; f oid; c int := 0;
+begin
+    for f in select p.oid from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname = 'crear_orden_web' loop
+        d := pg_get_functiondef(f);
+        if position('not in (''streaming'', ''licencias'', ''pines'')' in d) > 0 then c := c + 1; continue; end if;
+        n := replace(d, 'l->>''combo'' = ''''', '(l->>''combo'' = '''' and coalesce(l->>''tipo'', '''') not in (''streaming'', ''licencias'', ''pines''))');
+        n := replace(n, 'a->>''combo'' = ''''', '(a->>''combo'' = '''' and coalesce(a->>''tipo'', '''') not in (''streaming'', ''licencias'', ''pines''))');
+        n := replace(n, 'El cupón no se acumula con el combo: aplica a productos fuera del combo.', 'El cupón aplica a tecnología y servicio técnico; las plataformas ya tienen el precio más bajo.');
+        if n = d then raise notice 'crear_orden_web (%) no tiene el texto esperado: no se cambió', f::regprocedure; continue; end if;
+        execute n; c := c + 1;
+    end loop;
+    if c = 0 then raise exception 'Nada del cupón se aplicó: no se encontró crear_orden_web (wo-032).'; end if;
+end $$;
+-- Verificación: precios = ANC, combos apagados
+select count(*) filter (where costo_proveedor is not null and precio <> costo_proveedor) as planes_distintos_a_anc,
+       (select count(*) from public.reglas_combo where activa) as combos_activos
   from public.catalogo_precios where activo and coalesce(proveedor, '') <> 'emprendered';
 `);
 
@@ -107,6 +110,6 @@ if (process.argv.includes('--aplicar')) {
     fs.writeFileSync(path.join(RAIZ, 'productos.json'), t);
     console.log(`productos.json: ${n} planes actualizados`);
 }
-const enPerdida = filas.filter((f) => f.m.con < REGLA.minimo);
+const enPerdida = filas.filter((f) => f.nuevo < f.costo);
 console.log(`Recalculados ${filas.length} planes · sin costo ${sinCosto.length} · Emprende Red visible ${er.length} · en pérdida con cupón: ${enPerdida.length}`);
-console.log('Informe: herramientas/salida/precios-con-margen.md · SQL: supabase/wo-059-precios-con-margen.sql');
+console.log('Informe: herramientas/salida/precios-con-margen.md · SQL: supabase/wo-061-precios-anc.sql');

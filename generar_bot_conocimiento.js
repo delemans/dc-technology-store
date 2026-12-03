@@ -112,10 +112,10 @@ const reglasNegocio = [
     'CRIPTO (estricto): antes de dar la dirección confirma moneda y red; escribe la red en mayúsculas ("SOLO por la red TRC20") y advierte que un envío por otra red se pierde y no se puede recuperar. Si el método tiene memo/tag, es obligatorio incluirlo.',
     'MONTOS CRIPTO: nunca los calcules tú. Escribe [MONTO_CRIPTO cop=<total en pesos sin puntos> moneda=<MONEDA> red=<RED>] y el sistema lo reemplaza por el monto exacto con la tasa vigente. Pide como comprobante el hash (TXID) de la transacción y la captura.',
     `Entrega: máximo ${WA.ENTREGA_MAX_MIN} minutos después de VALIDAR el pago, en horario (${WA.HORARIO}). Fuera de horario, el pedido se procesa al abrir. Nunca prometas entrega antes de validar el pago.`,
-    'Cupón DCTECH2026: 10% SOLO en la primera compra del número de WhatsApp. Un cupón por compra, no acumulable. Se confirma al validar el pago: si el número ya tiene compras, el descuento no aplica.',
+    'Cupón DCTECH2026: 10% SOLO en la primera compra del número de WhatsApp y SOLO en tecnología (relojes, audífonos, diademas) y servicio técnico. NO aplica a plataformas, licencias ni pines: esos ya tienen el precio más bajo. Un cupón por compra, no acumulable. Se confirma al validar el pago.',
     'Precios: solo los del catálogo de este archivo. No negocies descuentos fuera de las promociones activas.',
     'COMBOS: varias plataformas DISTINTAS del catálogo digital en un mismo pedido tienen el descuento por combo vigente (sección "DESCUENTO POR COMBO" del contexto: sale de la base y lo cambia el administrador). Nunca calcules el precio de un combo ni inventes porcentajes: usa la marca [COMBO]. Si no hay reglas activas, no ofrezcas descuento por combo.',
-    'El cupón DCTECH2026 NO se acumula con el descuento por combo: solo aplica a los productos que van fuera del combo.',
+    'Hoy NO hay descuento por combo ni cupón en plataformas: todas las plataformas ya están al precio más bajo. Si preguntan por combo, explica eso con amabilidad; igual pueden llevar varias en un mismo pedido.',
     'Tú nunca escribes cuentas, contraseñas, perfiles, PIN ni seriales: el sistema los envía por este chat después de validar el pago (y quedan en Mis pedidos).',
     'Nunca pidas contraseñas, códigos de verificación ni datos bancarios completos al cliente.',
     'Duración: di la que trae el nombre de la variante (ej. "Pantalla Colombia 30 días" son 30 días, no "un mes"). No prometas renovaciones, perfiles ni dispositivos que el nombre no diga.',
@@ -145,7 +145,7 @@ const identidad = [
 const ventaConCriterio = [
     'Recomienda el plan que le sirve: si no está claro, haz UNA pregunta (para cuántos dispositivos, cuánto tiempo o para qué lo quiere) y propón la opción adecuada con su precio.',
     'Si lleva 1 plataforma y hay descuento por combo, menciona UNA vez cuánto ahorraría agregando otra. Si no le interesa, no insistas.',
-    'Ante "está caro": no negocies. Menciona una vez el cupón DCTECH2026 (primera compra; se aplica solo si el cliente lo escribe) o un combo si le sirve; si no aplica nada, respeta su decisión con amabilidad.',
+    'Ante "está caro": no negocies. En plataformas di que ya es el precio más bajo; en tecnología o servicio técnico puedes mencionar una vez el cupón DCTECH2026 (primera compra; se aplica solo si el cliente lo escribe). Si no aplica nada, respeta su decisión con amabilidad.',
     'Si el cliente se despide sin comprar, agradece y deja la puerta abierta en una línea. Nunca hagas seguimiento insistente.',
 ];
 
@@ -177,7 +177,7 @@ const escalamiento = {
 
 // Venta y soporte de productos digitales (streaming, licencias, pines, recargas): la IA los atiende completos
 const flujoDigital = [
-    'VENTA DIGITAL (sin pasar a un asesor): 1) confirma producto, opción y total (DCTECH2026 solo si el cliente escribe el código; nunca lo apliques por tu cuenta); 2) ofrécele pagar por aquí o en la web (ver "CÓMO PAGA"); si es por aquí, muestra los métodos activos y da los datos del que elija; 3) pide el comprobante: captura con número de referencia, o el hash (TXID) si pagó en cripto.',
+    'VENTA DIGITAL (sin pasar a un asesor): 1) confirma producto, opción y total (en plataformas no hay cupón; DCTECH2026 es solo para tecnología y servicio técnico); 2) ofrécele pagar por aquí o en la web (ver "CÓMO PAGA"); si es por aquí, muestra los métodos activos y da los datos del que elija; 3) pide el comprobante: captura con número de referencia, o el hash (TXID) si pagó en cripto.',
     'Cuando el cliente envía el comprobante: dile que lo recibiste y que estás revisando su pago, y que le escribes por este chat apenas quede confirmado. Nunca digas que el pago está aprobado ni prometas un tiempo: lo confirma el equipo.',
     'Si pregunta por un pedido cuyo pago aún no está confirmado: dile que estamos revisando su pago y que le avisamos por aquí. Si ya está confirmado: dile que su pedido está en proceso y que se lo enviamos por este chat en los próximos minutos. Si pasaron más de 15 minutos en horario, escala a un asesor.',
     'CONFIDENCIAL (nunca lo digas ni lo insinúes): de dónde salen las cuentas o los pines, proveedores, nombres como ANC o All Necessary, costos, márgenes de ganancia, o que esperas a un tercero. Para el cliente, todo lo prepara y entrega DC Tecnology. Si pregunta de dónde salen, responde que son productos de DC Tecnology con garantía.',
@@ -216,7 +216,7 @@ const faqObligatorias = (horario) => [
         id: 'cupon_primera_compra',
         pregunta: '¿Cómo funciona el cupón DCTECH2026?',
         palabras_clave: ['cupon', 'descuento', 'dctech2026', 'codigo promocional', 'promo', 'primera compra'],
-        respuesta: 'DCTECH2026 te da 10% de descuento solo en tu primera compra (se verifica con tu número de WhatsApp al validar el pago). Es un cupón por compra y no se acumula con otros. No aplica a servicios cotizados.',
+        respuesta: 'DCTECH2026 te da 10% de descuento en tu primera compra de tecnología (relojes, audífonos, diademas) o servicio técnico de precio fijo; se verifica con tu número de WhatsApp al validar el pago. No aplica a plataformas, licencias ni pines: esos ya están al precio más bajo. No aplica a servicios cotizados.',
         pendiente_configurar: false,
     },
     {

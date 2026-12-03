@@ -65,11 +65,11 @@ const marca = '[PEDIDO_DIGITAL] {"producto":"Netflix Premium 4K","variante":"Pan
 let rc = revisar('confirmo la pantalla colombia', `Listo ✅\n${marca}`);
 ok(rc[0].json.pedido?.precio === 15000 && !rc[0].json.pedido.cupon, 'la IA pone el cupón pero el cliente NO lo escribió → precio normal ($15.000)');
 rc = revisar('confirmo, con el cupon DCTECH2026', `Listo ✅\n${marca}`, '573001117001');
-ok(rc[0].json.pedido?.precio === 13500 && rc[0].json.pedido.cupon === 'DCTECH2026', 'el cliente escribió DCTECH2026 → $13.500, calculado por el sistema');
+ok(rc[0].json.pedido?.precio === 15000 && !rc[0].json.pedido.cupon, 'aunque el cliente escriba DCTECH2026, las plataformas no tienen cupón (precio de ANC, 03/12/2026)');
 datos = { 'Config bot': [cfg], 'Normalizar mensaje': [{ numero: '573001117001', nombre: 'Leo' }] };
 ejecutar('Crear triangulación', [{ numero: '573001117001', pedido: rc[0].json.pedido }]);
 datos = { 'Config bot': [cfg] };
-ok(/llegaron \*\$13\.500\* \(con cupón DCTECH2026: confirma que sea su primera compra\)/.test(ejecutar('Comprobante recibido', [{ numero: '573001117001' }])[1].json.texto), 'tu aviso del comprobante: $13.500 con cupón y que confirmes que es su primera compra');
+ok((t => /llegaron \*\$15\.000\*/.test(t) && !/cupón/.test(t))(ejecutar('Comprobante recibido', [{ numero: '573001117001' }])[1].json.texto), 'tu aviso del comprobante: $15.000, sin cupón en plataformas');
 // 7) La IA copia la categoría del catálogo en el nombre → el pedido se reconoce igual (antes se perdía)
 rc = revisar('confirmo', 'Listo ✅\n[PEDIDO_DIGITAL] {"producto":"Disney Plus Premium [streaming]","variante":"Pantalla Premium"}', '573001117002');
 ok(rc[0].json.pedido?.producto === 'Disney Plus Premium' && rc[0].json.pedido.precio > 0 && !/PEDIDO_DIGITAL/.test(rc[0].json.texto), 'pedido con "[streaming]" pegado al nombre → se registra y la marca no le llega al cliente');

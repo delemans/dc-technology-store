@@ -98,11 +98,11 @@ const enrutar = (msg, abiertas) => { datos = { 'Config bot': [cfg], 'Normalizar 
     datos = { 'Config bot': [cfg] };
     const p = (await correr('Leer precios ANC', [], real))[0].json;
     const net = p.items.find((i) => i.producto_id === 'netflix');
-    const pv = (c) => { const b = Math.max((c * 1.12) / 0.9, (c + 2000) / 0.9); const paso = b >= 100000 ? 5000 : 1000; return Math.ceil(b / paso) * paso; };
-    ok(p.items.length >= 12 && net && net.precio === pv(net.costo) && net.precio > net.costo, `precios de ANC con margen: ${p.items.length} planes (Netflix ${net?.variante}: costo ${net?.costo} → ${net?.precio})`);
+    const pv = (c) => c; // 03/12/2026: precio = el de la tienda de ANC
+    ok(p.items.length >= 12 && net && net.precio === pv(net.costo), `precios = tienda de ANC: ${p.items.length} planes (Netflix ${net?.variante}: costo ${net?.costo} → ${net?.precio})`);
     datos = { 'Config bot': [{ ...cfg, anc_margen: '0' }] };
     const p2 = (await correr('Leer precios ANC', [], real))[0].json;
-    ok(p2.items.find((i) => i.producto_id === 'netflix').precio === pv(net.costo), 'con anc_margen = 0 igual se guarda el margen mínimo (nunca se vende a costo)');
+    ok(p2.items.find((i) => i.producto_id === 'netflix').precio === pv(net.costo), 'el precio es el de ANC sin importar anc_margen en Config bot');
     datos = { 'Config bot': [cfg], 'Leer precios ANC': [p] };
     const correrPreciosAnc = ([sync]) => { datos['Sincronizar precios ANC'] = [sync]; return correr('Resultado precios ANC', [{}]); };
     const rp = await correrPreciosAnc([{ actualizados: 1, sin_cambio: 10, omitidos: 1, cambios: [{ producto_id: 'netflix', variante: 'Pantalla', antes: 15000, ahora: 16000, aplicado: true }, { producto_id: 'hbo-max', variante: 'X', antes: 8000, ahora: 30000, aplicado: false }] }]);

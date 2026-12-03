@@ -43,7 +43,8 @@
     }
     const descuentoCombos = () => combos().reduce((s, c) => s + c.descuento, 0);
     // El cupón no se acumula con el combo: aplica solo a lo que va fuera de combos
-    const baseCupon = () => sumar(lineas.filter((l) => !l.combo));
+    // 03/12/2026 (wo-061): tampoco aplica a plataformas, licencias ni pines (se venden al precio de ANC)
+    const baseCupon = () => sumar(lineas.filter((l) => !l.combo && !['streaming', 'licencias', 'pines'].includes(l.tipo)));
     const descuento = () => (cupon ? Math.round((baseCupon() * cupon.porcentaje) / 100) : 0);
     const aPagar = () => total() - descuentoCombos() - descuento();
     function guardar() {
@@ -136,6 +137,7 @@
                 return;
             }
             cupon = { codigo, porcentaje: Number(data.porcentaje) || 0 };
+            if (!baseCupon()) { cupon = null; msg.textContent = 'El cupón aplica a tecnología y servicio técnico; las plataformas ya tienen el precio más bajo.'; return; }
             abrirCarrito();
             mostrarToast(`${data.mensaje ?? 'Cupón aplicado.'} Se confirma al validar tu pago.`, 'ok', 4000);
         });

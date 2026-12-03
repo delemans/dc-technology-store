@@ -1,4 +1,5 @@
-// 24/11/2026 · Precios de ANC con margen garantizado: nunca a costo, nunca en pérdida con el cupón (10 %)
+// 03/12/2026 · Precios de ANC «tal cual» (decisión del director): mismo precio de la tienda de ANC, sin combos ni cupón en
+// plataformas (la ganancia es el descuento que da el proveedor al comprar, $1.000–$2.000 por pantalla).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { precioVenta, REGLA } from '../../herramientas/precios-margen.mjs';
@@ -8,15 +9,15 @@ const RAIZ = new URL('../../', import.meta.url);
 const ruta = (f) => new URL(f, RAIZ).pathname.replace(/^\/([A-Za-z]:)/, '$1').replace(/%20/g, ' ');
 
 // La regla
-const casos = [5000, 8000, 10000, 17000, 25900, 45000, 64000, 99000, 130000, 189900];
-ok(casos.every((c) => { const p = precioVenta(c); const neto = p * (1 - REGLA.descuentoMax / 100) - c; return neto >= c * REGLA.margen / 100 - 1 && neto >= REGLA.minimo - 1; }), `con el cupón del ${REGLA.descuentoMax} % siempre queda ≥ ${REGLA.margen} % y ≥ $${REGLA.minimo}`);
-ok(casos.every((c) => precioVenta(c) % 1000 === 0), 'precios redondos (a $1.000; a $5.000 desde $100.000)');
+ok([8000, 10000, 17000, 45000, 140000].every((c) => precioVenta(c) === c) && precioVenta(0) === null, 'el precio de venta es el mismo de ANC');
+ok(REGLA.descuentoMax === 0, 'la regla no deja espacio para descuentos en lo de ANC');
 
-// El flujo de n8n usa la misma fórmula y no deja vender a costo aunque Config bot diga 0
+// n8n usa la misma regla al leer ANC
 const flujo = fs.readFileSync(ruta('n8n/generar_flujo_n8n.js'), 'utf8');
-ok(/Math\.max\(12, Number\(cfg\.anc_margen\)/.test(flujo) && /precio: precioVenta\(v\.precio\)/.test(flujo), 'n8n: margen mínimo 12 % fijo y la misma fórmula al leer ANC');
+ok(/const precioVenta = \(c\) => Number\(c\);/.test(flujo) && /precio: precioVenta\(v\.precio\)/.test(flujo), 'n8n: precio = ANC al leer la tienda');
+ok(/if \(false && digital && promo/.test(flujo), 'el bot no aplica el cupón a lo digital');
 
-// El catálogo: cada plan de ANC visible cobra al menos lo que pide la regla sobre el último costo leído
+// El catálogo: cada plan de ANC visible tiene el precio de ANC del último costo leído
 const comp = ruta('herramientas/salida/comparacion-ancpagos.json');
 if (fs.existsSync(comp)) {
     const { filtrar } = require(ruta('herramientas/disponibilidad.js'));
@@ -26,9 +27,11 @@ if (fs.existsSync(comp)) {
     const malos = [];
     for (const p of prod) for (const v of p.variantes) {
         const f = c.filas.find((x) => x.producto_id === p.id && x.variante === v.nombre && x.costo > 0) ?? (eq[p.id].variantes?.[v.nombre] === '' ? (c.faltan ?? []).find((x) => x.producto === eq[p.id].proveedor && !x.variante && x.costo > 0) : null);
-        if (f && Number(v.precio) < precioVenta(f.costo)) malos.push(`${p.id} · ${v.nombre}: ${v.precio} < ${precioVenta(f.costo)}`);
+        if (f && Number(v.precio) !== f.costo) malos.push(`${p.id} · ${v.nombre}: ${v.precio} ≠ ${f.costo}`);
     }
-    ok(!malos.length, `ningún plan de ANC por debajo del precio con margen ${malos.slice(0, 4).join(' | ')}`);
+    ok(!malos.length, `productos.json con el precio de ANC ${malos.slice(0, 4).join(' | ')}`);
 }
-const sql = fs.readFileSync(ruta('supabase/wo-059-precios-con-margen.sql'), 'utf8');
-ok(/planes_en_perdida_con_cupon/.test(sql) && !/emprendered'\)/.test(sql.split('with nuevos')[1] ?? ''), 'wo-059 actualiza la base y verifica que nada quede en pérdida');
+const sql = fs.readFileSync(ruta('supabase/wo-061-precios-anc.sql'), 'utf8');
+ok(/activa = false/.test(sql) && /crear_orden_web/.test(sql), 'wo-061 apaga combos y saca el cupón de las plataformas');
+const carrito = fs.readFileSync(ruta('carrito.js'), 'utf8');
+ok(/!\['streaming', 'licencias', 'pines'\]\.includes\(l\.tipo\)/.test(carrito), 'el carrito muestra lo mismo que cobra la base (sin cupón en plataformas)');

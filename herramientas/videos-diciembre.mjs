@@ -198,7 +198,7 @@ const festivos = [
     ...(cupon ? [{ ...bf, id: 'F1', n: 'F1', archivo: 'F1-oferta-primera-compra', estilo: estiloDe('rojo'), musica: 'ritmo', diapos: [
         { tipo: 'frase', texto: '¿Es tu <em>primera compra</em>?', dur: 2.6, voz: '¿Es tu primera compra en DC Tecnology?' },
         { tipo: 'cuenta', etiqueta: 'Código ' + cupon.codigo, grande: cupon.porcentaje + '%', linea: 'de descuento', sub: 'en tu primera compra', dur: 3.6, voz: `Tienes ${cupon.porcentaje} por ciento de descuento con el código D C T E C H 2026.` },
-        { tipo: 'categoria', etiqueta: 'Úsalo en', titulo: 'Plataformas y <em>tecnología</em>', imagenes: imgs(['hbo-max', 'reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable', 'spotify-premium']), precio: `Desde ${minimo(datos)}`, sub: 'Escribe el código al pagar', dur: 3.6, voz: 'Úsalo en plataformas y tecnología. Escribe el código al pagar.' },
+        { tipo: 'categoria', etiqueta: 'Úsalo en', titulo: 'Tecnología y <em>servicio técnico</em>', imagenes: imgs(['reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable', 'diademas-inalambricas-cr-8-con-luces-r9s7x', 'servicio-mantenimiento-computadores']), precio: `Desde ${minimo(datos.filter((x) => x.tipo === 'tecnologia'))}`, sub: 'Escribe el código al pagar', dur: 3.6, voz: 'Úsalo en tecnología y servicio técnico: escribe el código al pagar.' },
         { tipo: 'cta', texto: 'Estrénate con <em>DC Tecnology</em>', dur: 3, voz: 'Estrénate hoy con DC Tecnology.' }] }] : []),
     { ...bf, id: 'F2', n: 'F2', archivo: 'F2-noche-de-velitas', estilo: estiloDe('velitas'), musica: 'campanas', diapos: [
         { tipo: 'frase', texto: 'Noche de <em>velitas</em>', sub: '7 de diciembre', dur: 2.8, voz: 'Llegó la noche de velitas.' },
