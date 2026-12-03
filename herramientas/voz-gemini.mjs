@@ -19,9 +19,9 @@ export const SR = 24000;
 const ESTILO = 'Say in a warm, upbeat and natural Colombian Spanish radio-announcer voice, clear diction, every word fully pronounced';
 
 // La marca y los precios como se dicen (el texto en pantalla no cambia)
-// 03/12/2026, pedido del director: la marca se dice «Dici Tecnoloyi» SIEMPRE: «DC Tecnology», «dctecnology punto xyz»
+// 03/12/2026, pedido del director: la marca se dice «Di Si Tecnoloyi» SIEMPRE (letras separadas: «Dici» junto lo leía «Digi»): «DC Tecnology», «dctecnology punto xyz»
 // (antes la web pegada sonaba «Dece Tecnology») y «DC» solo
-const pronunciar = (t) => t.replace(/\bdc\s*tecnology\b/gi, 'Dici Tecnoloyi').replace(/\bDC\b/g, 'Dici').replace(/\$\s?([\d.]+)/g, (m, n) => `${Number(n.replace(/\./g, '')).toLocaleString('es-CO')} pesos`);
+const pronunciar = (t) => t.replace(/\bdc\s*tecnology\b/gi, 'Di Si Tecnoloyi').replace(/\bDC\b/g, 'Dici').replace(/\$\s?([\d.]+)/g, (m, n) => `${Number(n.replace(/\./g, '')).toLocaleString('es-CO')} pesos`);
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function recortar(pcm) {
@@ -36,7 +36,7 @@ function recortar(pcm) {
 export async function hablar(texto, { voz = 'Charon', estilo = ESTILO } = {}) {
     if (!env.IA_RESPALDO_KEY) throw new Error('Falta IA_RESPALDO_KEY (clave de Gemini) en .env');
     fs.mkdirSync(CACHE, { recursive: true });
-    const clave = crypto.createHash('sha1').update(`v5|${voz}|${estilo}|${texto}`).digest('hex').slice(0, 20);
+    const clave = crypto.createHash('sha1').update(`v6|${voz}|${estilo}|${texto}`).digest('hex').slice(0, 20);
     const archivo = path.join(CACHE, `${clave}.pcm`);
     if (fs.existsSync(archivo)) { const b = fs.readFileSync(archivo); const pcm = new Int16Array(b.buffer, b.byteOffset, b.length / 2); return { pcm, segundos: pcm.length / SR }; }
     let ultimo = '';

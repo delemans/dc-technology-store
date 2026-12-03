@@ -377,9 +377,10 @@ try {
             const textoTodo = g.map((p) => p.texto).join(' ');
             // UNA grabación por video (cuida el cupo de Gemini) y se corta en frases por las pausas naturales
             let pcm = null, partes = null, aprobado = SIN_CONTROL;
-            for (let intento = 0; intento < 2 && !aprobado; intento++) {
+            for (let intento = 0; intento < 2 && !(aprobado && pcm); intento++) {
                 pcm = (await hablar(textoTodo, { voz, estilo: intento ? 'r2' : undefined })).pcm;
                 partes = partir(pcm, g.map((p) => p.texto));
+                if (SIN_CONTROL) break;
                 const dicho = await transcribir(wav(pcm)).catch((e) => { console.log(`    (control no disponible: ${e.message})`); return null; });
                 if (dicho == null) { aprobado = true; break; }
                 const q = revisarVoz(textoTodo, dicho);
@@ -387,7 +388,8 @@ try {
                 console.log(`    ⚠ ${x.n}: ${q.motivo} → se vuelve a grabar`);
                 if (intento) { problemas.push(`${x.archivo}: ${q.motivo} (no se publica)`); }
             }
-            if (!aprobado) { const viejo = path.join(x.carpeta ?? CARPETA, `${x.archivo}.mp4`); if (fs.existsSync(viejo)) fs.rmSync(viejo); console.log(`  ✖ ${x.n} · ${x.nombre}: la voz no pasó el control; se repite en la próxima corrida`); continue; }
+            // Al REHACER, si la versión nueva no pasa se conserva la anterior (03/12/2026: se perdió el Recorrido P4 así)
+            if (!aprobado) { const viejo = path.join(x.carpeta ?? CARPETA, `${x.archivo}.mp4`); if (fs.existsSync(viejo) && !REHACER) fs.rmSync(viejo); console.log(`  ✖ ${x.n} · ${x.nombre}: la voz no pasó el control; se repite en la próxima corrida`); continue; }
             const segs = partes ? g.map((p, k) => ({ ...p, pcm: partes[k], seg: partes[k].length / SR_VOZ })) : [{ ...g[0], pcm, seg: pcm.length / SR_VOZ, sola: true }];
             const pausas = [];
             segs.forEach((p, k) => {
