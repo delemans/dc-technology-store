@@ -21,7 +21,7 @@ const ESTILO = 'Say in a warm, upbeat and natural Colombian Spanish radio-announ
 // La marca y los precios como se dicen (el texto en pantalla no cambia)
 // 03/12/2026, pedido del director: la marca se dice «Di Si Tecnoloyi» SIEMPRE (letras separadas: «Dici» junto lo leía «Digi»): «DC Tecnology», «dctecnology punto xyz»
 // (antes la web pegada sonaba «Dece Tecnology») y «DC» solo
-const pronunciar = (t) => t.replace(/\bdc\s*tecnology\b/gi, 'Di Si Tecnoloyi').replace(/\bDC\b/g, 'Dici').replace(/\$\s?([\d.]+)/g, (m, n) => `${Number(n.replace(/\./g, '')).toLocaleString('es-CO')} pesos`);
+const pronunciar = (t) => t.replace(/\bdc\s*tecnology\b/gi, 'Di Si Tecnoloyi').replace(/\bDC\b/g, 'Di Si').replace(/\$\s?([\d.]+)/g, (m, n) => `${Number(n.replace(/\./g, '')).toLocaleString('es-CO')} pesos`);
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function recortar(pcm) {
