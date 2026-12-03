@@ -52,6 +52,21 @@ export function guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cup
             cat('Servicio técnico', 'Tu PC <em>como nuevo</em>', ['servicio-mantenimiento-computadores', 'servicio-reparacion-repuestos'], `Revisión ${rev}`, `Servicio técnico para tu computador: revisión por ${rev}.`),
             pasos('Y tu <em>negocio</em>', [['🌐', 'Catálogo virtual', 'Con pedidos por WhatsApp'], ['🤖', 'Automatizaciones', 'Menos tareas a mano'], ['📊', 'Tableros', 'Tus números claros']], 'Y para tu negocio: catálogo virtual, automatizaciones y tableros con tus números.'),
             cta('Cotiza <em>hoy</em>', 'Cotiza hoy con DC Tecnology.')], hay(R.gt5, R.cr8, R.m25, 'hbo-max', 'spotify-premium', 'canva-pro')),
+        // 03/12/2026 · Recorrido completo (inmersión): todas las pantallas reales del sistema, de la portada al soporte
+        ...V(P, 'Presentación', 'P4', 'recorrido-por-dc-tecnology', 'medianoche', 'cine', [
+            logo('Recorrido por el sistema', 'Te damos un recorrido por el nuevo sistema de DC Tecnology.'),
+            movil('La <em>portada</em>', 'inicio', 'Entras a dctecnology punto xyz desde tu celular, sin instalar nada.', 'www.dctecnology.xyz'),
+            movil('El <em>catálogo</em>', 'catalogo', 'En el catálogo ves solo lo que está disponible hoy, con su precio final.', 'Precios finales'),
+            movil('Ideas de <em>regalo</em>', 'regalos', '¿No sabes qué regalar? Eliges para quién es y cuánto quieres gastar.', 'Para quién y cuánto'),
+            movil('Cada <em>detalle</em>', 'ficha', 'Cada producto te muestra qué incluye, su garantía y las unidades que quedan.', 'Garantía y unidades'),
+            movil('Tu <em>carrito</em>', 'carrito', 'Juntas varias cosas en el carrito y ves el total antes de pagar.', 'Resumen, datos y pago'),
+            pasos('Pagas desde <em>tu app</em>', [['💳', 'Nequi, Daviplata o Llave Bre-B', 'Sin tarjeta de crédito'], ['📸', 'Subes el comprobante', 'Ahí mismo, en la tienda'], ['💬', 'Te confirmamos', 'Por WhatsApp']], 'Pagas desde tu app con Nequi, Daviplata o Llave Bre-B, subes el comprobante y te confirmamos por WhatsApp.'),
+            movil('Tus <em>pedidos</em>', 'cuenta', 'En pedidos revisas tus compras y tu garantía, solo con tu número de WhatsApp.', 'Sin contraseñas'),
+            movil('Soporte <em>guiado</em>', 'soporte', 'Si algo falla, el soporte te guía paso a paso, y si no se arregla, te atiende una persona.', 'Producto, problema y solución'),
+            movil('Servicio <em>técnico</em>', 'servicios', `Y para tu computador: revisión por ${rev}, que se descuenta si lo reparas.`, `Mantenimiento desde ${man}`),
+            { tipo: 'chat', titulo: 'También por <em>WhatsApp</em>', dur: 5.4, voz: 'Y si prefieres WhatsApp, escribes menú y eliges con un número.', mensajes: [['yo', 'Menú'], ['dc', '¿En qué te ayudo? Responde con un número:\n1️⃣ Catálogo y precios\n2️⃣ Promos y regalos 🎁\n3️⃣ Cómo comprar'], ['yo', '2']] },
+            frase('Todo en <em>un solo lugar</em>', 'Tecnología, plataformas y servicio técnico, todo en un solo lugar.', 'Tecnología · Plataformas · Servicio técnico'),
+            cta('Entra <em>hoy</em>', 'Entra hoy a dctecnology punto xyz. Bienvenido a DC Tecnology.')], Boolean(rev && man)),
 
         /* ---------- Instructivos y educativos ---------- */
         ...V(E, 'Aprende', 'E1', 'como-comprar-paso-a-paso', 'bosque', 'campanas', [

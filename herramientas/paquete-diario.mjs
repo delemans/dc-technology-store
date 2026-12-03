@@ -19,6 +19,7 @@ import http from 'node:http';
 import { spawn, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { leerRanking, ordenRotacion, productosDelDia, pesoDe } from './rotacion-diciembre.mjs';
 
 const require = createRequire(import.meta.url);
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -57,10 +58,13 @@ const corto = (n) => n.replace(/Reloj Inteligente /i, '').replace(/ con Auricula
     .replace(/ Alámbrico/i, '').replace(/Mantenimiento Preventivo y Correctivo de Equipos/i, 'Mantenimiento de PC').replace(/Reparación de Computadores y Venta de Repuestos/i, 'Revisión y reparación de PC')
     .replace(/McAfee Antivirus Total Protection/i, 'McAfee Antivirus').replace(/ con Luces LED/i, ' con luces LED').replace(/ de Lujo/i, ' de lujo');
 
-/* ---------- Orden de rotación: se intercalan tecnología, plataformas, pines y servicios ---------- */
-const grupos = ['tecnologia', 'streaming', 'pines', 'licencias', 'servicios'].map((t) => datos.filter((x) => x.tipo === t));
-const orden = [];
-for (let i = 0; orden.length < datos.length; i++) for (const g of grupos) if (g[i]) orden.push(g[i]);
+/* ---------- Orden de rotación (03/12/2026): pesa lo que más vende el proveedor (rotacion-diciembre.mjs) ---------- */
+// Al armar el paquete se refresca el ranking (si el proveedor no responde, queda el último guardado). --probar no lo toca.
+if (!args.some((a) => ['--probar', '--publicar'].includes(a))) {
+    try { execFileSync(process.execPath, ['--use-system-ca', path.join(RAIZ, 'herramientas', 'mas-vendidos.mjs')], { stdio: 'ignore', timeout: 120000 }); } catch { /* sigue con el ranking guardado */ }
+}
+const RANKING = leerRanking(RAIZ);
+const orden = ordenRotacion(datos, RANKING);
 
 /* ---------- Guías de regalos y tarjetas de compra (precios reales) ---------- */
 const sel = (ids) => ids.map((i) => porId[i]).filter(Boolean);
@@ -112,12 +116,9 @@ const plan = dias.map((d) => {
     if (d.getTime() < LANZ) { const n = Math.round((LANZ - d.getTime()) / 864e5); return { d, fecha: iso(d), fase: 'expectativa', faltan: n, video: n === 1 ? 'L2-falta-1-dia' : 'L1-faltan-2-dias' }; }
     if (d.getTime() === LANZ) return { d, fecha: iso(d), fase: 'lanzamiento' };
     const i = Math.round((d.getTime() - LANZ) / 864e5) - 1;
-    const pick = (k) => orden[((i + k) % N + N) % N];
-    // regalo del día: distinto de los demás productos del día; desde el 18/12, digital
-    const usados = new Set([pick(0).id, pick(13).id, pick(7).id]);
-    let prodDia = pick(26);
-    for (let k = 26; k < 26 + N && (usados.has(prodDia.id) || (d.getTime() >= Date.UTC(2026, 11, 18) && !digital(prodDia))); k++) prodDia = pick(k);
-    return { d, fase: 'productos', fecha: iso(d), video1: i === 0 ? 'resumen' : pick(0), video2: pick(13), cuenta: { ...cuenta(d), x: prodDia }, feed: pick(7), promo: PROMO[i % PROMO.length], i };
+    // Productos del día sin repetir; desde el 18/12 el regalo del día es digital
+    const h = productosDelDia(orden, i, { soloDigital: d.getTime() >= Date.UTC(2026, 11, 18), digital });
+    return { d, fase: 'productos', fecha: iso(d), video1: i === 0 ? 'resumen' : h.video1, video2: h.video2, cuenta: { ...cuenta(d), x: h.regalo }, feed: h.feed, promo: PROMO[i % PROMO.length], i };
 });
 
 /* ---------- Diseño de las imágenes nuevas ---------- */
@@ -239,7 +240,7 @@ const FESTIVOS = {
     '2026-12-31': { hora: '19:30', archivo: 'F8-feliz-2027', nombre: 'Feliz 2027', t: '🎆 ¡Feliz año nuevo! Arranca el 2027 con todo.' },
 };
 const ESPECIALES = [
-    ['Presentación 1080x1920', { P1: ['Presentación del sistema', '🚀 Hoy empieza la nueva era digital de DC Tecnology. Entra, elige, paga y recibe desde tu celular.'], P3: ['Qué hacemos en DC', '✨ Mucho más que una tienda: tecnología, plataformas, servicio técnico y soluciones para tu negocio.'], P2: ['Así pides por WhatsApp', '💬 Escribe «menú», elige con un número y listo.'] }],
+    ['Presentación 1080x1920', { P4: ['Recorrido por DC Tecnology', '🧭 Te damos un recorrido completo por el nuevo sistema de DC Tecnology: catálogo, regalos, carrito, pago desde tu app, pedidos, soporte y servicio técnico.'], P1: ['Presentación del sistema', '🚀 Hoy empieza la nueva era digital de DC Tecnology. Entra, elige, paga y recibe desde tu celular.'], P3: ['Qué hacemos en DC', '✨ Mucho más que una tienda: tecnología, plataformas, servicio técnico y soluciones para tu negocio.'], P2: ['Así pides por WhatsApp', '💬 Escribe «menú», elige con un número y listo.'] }],
     ['Educativos 1080x1920', { E1: ['Cómo comprar', '📲 Cómo comprar paso a paso.'], E7: ['Qué incluye la revisión', '🔍 Esto incluye la revisión de tu equipo. Si reparas, se descuenta.'], E4: ['Señales de mantenimiento', '🐢 ¿Tu PC está lento o se calienta? Te está pidiendo ayuda.'], E2: ['Pantalla o cuenta completa', '📺 ¿Pantalla o cuenta completa? Te lo explicamos.'], E6: ['Cómo elegir tu reloj', '⌚ ¿Qué reloj inteligente elegir?'], E5: ['Compra segura', '🔐 En diciembre compra seguro: 3 consejos.'], E10: ['Qué ver según tu gusto', '🍿 ¿Qué plataforma es para ti?'], E3: ['Cuida tu pantalla', '👤 3 consejos para cuidar tu pantalla.'], E8: ['Cuida tu batería', '🔋 Cuida la batería de tu portátil.'], E9: ['Por qué un antivirus', '🛡️ Protege tu equipo en diciembre.'] }],
     ['Navidad 1080x1920', { N1: ['Llegó diciembre', '🎄 ¡Llegó diciembre! Empieza tus compras.'], N2: ['Regalo para papá', '👨 ¿No sabes qué regalarle a papá?'], N3: ['Regalo para mamá', '💐 Consiente a mamá este diciembre.'], N4: ['Regalo para el gamer', '🎮 Para el gamer de la casa.'], N5: ['Maratón navideña', '🍫 Cobija, chocolate y maratón de películas.'], N6: ['Tu música en las fiestas', '🎶 Diciembre suena mejor con tu música.'], N7: ['Regalo de última hora', '⏰ ¿Te cogió la noche? Lo digital llega por WhatsApp al validar tu pago.'] }],
     ['Promociones video 1080x1920', { Q1: ['Combo de plataformas', '🧩 Arma tu combo: entre más plataformas, mejor precio.'], Q2: ['Regalos de menos de 20 mil', '🎁 Regalos de menos de $20.000.'], Q3: ['La revisión se descuenta', '🛠 Si reparas, la revisión se descuenta.'], Q4: ['Pocas unidades', '⏳ Quedan pocas unidades.'] }],
@@ -248,7 +249,7 @@ const ESPECIALES = [
 // Solo los que ya existen. «Así pides por WhatsApp» (P2) sale únicamente con --con-bot (cuando el bot esté encendido)
 const archivoDe = (e) => { try { const a = fs.readdirSync(e.dir).find((x) => x.startsWith(`${e.id}-`) && x.endsWith('.mp4')); return a ? path.join(e.dir, a) : null; } catch { return null; } };
 const LISTOS = ESPECIALES.map((e) => ({ ...e, f: archivoDe(e) })).filter((e) => e.f && (e.id !== 'P2' || args.includes('--con-bot')));
-const TURNOS = ['P1', 'E1', 'N1', 'Q1', 'E7', 'N2', 'P3', 'E4', 'N3', 'Q2', 'E2', 'N4', 'E6', 'Q3', 'N5', 'E5', 'P2', 'N6', 'E10', 'Q4', 'E3', 'N7', 'E9', 'N5', 'Q2', 'Y1', 'Y2', 'E8', 'Y4', 'P3', 'Y3'];
+const TURNOS = ['P1', 'E1', 'N1', 'P4', 'E7', 'N2', 'P3', 'E4', 'N3', 'Q1', 'E2', 'N4', 'E6', 'Q3', 'N5', 'E5', 'P2', 'N6', 'E10', 'Q4', 'E3', 'N7', 'E9', 'N5', 'Q2', 'Y1', 'Y2', 'E8', 'Y4', 'P4', 'Y3'];
 function especialDelDia(fecha, salto = 0) {
     const n = Math.round((Date.parse(fecha) - Date.parse('2026-12-01')) / 864e5); if (n < 0 || !LISTOS.length) return null;
     const pref = LISTOS.find((e) => e.id === TURNOS[n]); if (pref && !salto) return pref;
@@ -434,6 +435,31 @@ for (const p of plan.filter((x) => x.fecha >= HOY)) {
     fs.writeFileSync(path.join(dir, 'TEXTOS DEL DIA.txt'), txt.join('\r\n'));
 }
 fs.writeFileSync(path.join(PAQUETE, 'CALENDARIO.txt'), cal.join('\r\n'));
+// 03/12/2026 · «00 PRESENTACIÓN DEL SISTEMA»: todo lo de presentación junto, para fijar y reenviar (no depende del día)
+{
+    const dir = path.join(PAQUETE, '00 PRESENTACION DEL SISTEMA');
+    fs.mkdirSync(dir, { recursive: true });
+    const esp = (id) => LISTOS.find((e) => e.id === id) ?? (id === 'P2' ? ESPECIALES.map((e) => ({ ...e, f: archivoDe(e) })).find((e) => e.id === 'P2' && e.f) : null);
+    const piezasP = [
+        ['P4', 'Recorrido completo (inmersión): el video principal. Fíjalo en tu estado y en Instagram/Facebook, y envíalo a quien pregunte «¿cómo funciona?».'],
+        ['P1', 'Presentación corta del sistema nuevo (estado y Reels).'],
+        ['P3', 'Qué hacemos en DC: tecnología, plataformas, servicio técnico y soluciones para negocios.'],
+        ['E1', 'Cómo comprar paso a paso (para quien compra por primera vez).'],
+        ['P2', 'Así pides por WhatsApp. ⚠ Publícalo SOLO cuando el bot esté encendido.'],
+    ].map(([id, uso]) => ({ e: esp(id), uso })).filter((x) => x.e);
+    const lan = [['L3-bienvenida-nueva-era.mp4', 'Bienvenida a la nueva era digital'], ['L5-asi-de-facil-compras.mp4', 'Así de fácil compras']].map(([a, n]) => ({ f: path.join(LAN, a), nombre: n })).filter((x) => fs.existsSync(x.f));
+    const imgs = [['como-comprar', 'Cómo comprar en 3 pasos'], ['por-que', 'Por qué DC Tecnology'], ['tu-negocio-2027', 'Tu negocio en internet']].map(([id, n]) => ({ f: path.join(PROMOS, `${id}.jpg`), nombre: n, p: PROMO.find((x) => x.id === id) })).filter((x) => fs.existsSync(x.f));
+    const txt = ['PRESENTACIÓN DEL SISTEMA · DC Tecnology', 'Todo lo necesario para presentar el sistema nuevo. No depende del día: úsalo cuando quieras y reenvíalo a cada cliente nuevo.', ''];
+    let k = 0; const enlaza = (f, nombre) => { const destino = path.join(dir, `${String(++k).padStart(2, '0')} - ${limpio(nombre)}${path.extname(f)}`); try { fs.linkSync(f, destino); } catch { fs.copyFileSync(f, destino); } return path.basename(destino); };
+    for (const x of piezasP) txt.push(`==== ${enlaza(x.e.f, x.e.nombre)} ====`, `Uso: ${x.uso}`, '', `${x.e.t}\n\n🛒 ${WEB}\n💬 WhatsApp ${WA}`, '');
+    for (const x of lan) txt.push(`==== ${enlaza(x.f, x.nombre)} ====`, '', `🎉 ${x.nombre} · DC Tecnology\n\n🛒 ${WEB}\n💬 WhatsApp ${WA}`, '');
+    for (const x of imgs) txt.push(`==== ${enlaza(x.f, x.nombre)} ====`, '', textoPromo(x.p), '');
+    txt.push('==== Descripción para el perfil de WhatsApp Business, Instagram y Facebook ====', '',
+        `DC Tecnology · Tecnología, plataformas y servicio técnico 🇨🇴\nCompra en ${WEB.replace('https://', '')} o por WhatsApp ${WA}.\nPagas desde tu app (Nequi, Daviplata o Llave Bre-B). Envíos a todo el país; lo digital llega por WhatsApp.`, '',
+        '==== Mensaje para tu lista de difusión (con el video 01) ====', '',
+        `👋 ¡Hola! Te presentamos el nuevo sistema de DC Tecnology.\nEn este video te mostramos cómo comprar desde tu celular: eliges, pagas desde tu app y recibes.\n🛒 ${WEB}\n💬 Cualquier duda, escríbenos aquí mismo.`, '', TAGS);
+    fs.writeFileSync(path.join(dir, 'LEEME Y TEXTOS.txt'), txt.join('\r\n'));
+}
 // Plan de publicidad (HTML para leer en el celular o el computador): estrategia + calendario día a día
 {
     const fila = (p) => { const ps = piezas(p); const etq = p.fase === 'expectativa' ? `Expectativa · faltan ${p.faltan}` : p.fase === 'lanzamiento' ? 'LANZAMIENTO' : FESTIVOS[p.fecha] ? `Especial: ${FESTIVOS[p.fecha].nombre}` : `${p.cuenta.grande} ${p.cuenta.linea}`;
@@ -448,6 +474,18 @@ fs.writeFileSync(path.join(PAQUETE, 'CALENDARIO.txt'), cal.join('\r\n'));
 time{flex:none;width:46px;font-weight:800;color:#9FB0D9}i{font-style:normal}small{display:block;color:#9AA6C4}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #232B45;text-align:left;vertical-align:top}</style></head><body><main>
 <p style="color:#9AA6C4;margin:0">DC Tecnology · Plan de publicidad</p><h1>Diciembre <em>2026</em></h1>
 <div class="tarj"><b>Objetivo:</b> vender más en la temporada navideña mostrando SOLO lo que hay: ${datos.length} productos y servicios (tecnología, plataformas, licencias y servicio técnico), con precios vigentes y la marca en cada pieza.</div>
+${RANKING ? (() => {
+        const vendo = RANKING.ranking.filter((r) => r.id && porId[r.id]);
+        const agot = RANKING.ranking.filter((r) => !r.disponible_en_anc).map((r) => r.nombre);
+        const u = Object.entries(RANKING.historial?.unidades ?? {}).filter(([id]) => porId[id]);
+        const rot = Object.entries(RANKING.historial?.rotacion ?? {}).sort((a, b) => b[1].agotado - a[1].agotado).slice(0, 4).filter(([, r]) => r.agotado > 1);
+        return `<h2>Qué se mueve (análisis del ${esc(new Date(RANKING.leido).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'America/Bogota' }))})</h2><div class="tarj"><ul>
+<li><b>Más vendidos del proveedor, entre lo que vendemos:</b> ${vendo.slice(0, 8).map((r, i) => `${i + 1}. ${esc(corto(porId[r.id].nombre))}`).join(' · ')}.</li>
+<li><b>Más días de publicidad</b> para los 5 primeros (3 turnos por rotación) y los puestos 6 a 12 (2); servicio técnico propio también 2.</li>
+${rot.length ? `<li><b>Lo que más rota:</b> ${rot.map(([id, r]) => `${esc(porId[id] ? corto(porId[id].nombre) : id)} (se agotó ${r.agotado} veces desde ${esc(RANKING.historial.desde)})`).join(' · ')}. Se publicita mientras haya: si se agota, sale solo del paquete.</li>` : ''}
+${u.length ? `<li><b>Tecnología:</b> ${u.every(([, x]) => x.bajaron === 0) ? `en ${RANKING.historial.lecturas} lecturas las unidades no han bajado` : 'unidades que bajaron: ' + u.filter(([, x]) => x.bajaron).map(([id, x]) => `${esc(corto(porId[id].nombre))} (${x.bajaron})`).join(', ')}. Pocas unidades (${u.map(([, x]) => x.hoy).reduce((a, b) => a + b, 0)} en total): se muestra con «Solo quedan N» real, sin presionar de más.</li>` : ''}
+${agot.length ? `<li><b>Agotado hoy (no se publicita):</b> ${agot.slice(0, 8).map(esc).join(', ')}${agot.length > 8 ? '…' : ''}.</li>` : ''}
+</ul></div>`; })() : ''}
 <h2>Cómo funciona</h2><div class="tarj"><ul>
 <li><b>Fases:</b> 1 dic presentación del sistema · 2 al 15 Navidad, consejos y promociones · 16 al 24 novena y última hora · 26 al 31 fin de año y propósitos 2027.</li>
 <li><b>Cada día:</b> 3 videos con voz + 3 imágenes · 07:30 cuenta regresiva · 10:00 video especial (presentación, consejo, Navidad, promoción o fin de año) · 12:30 video · 15:00 producto · 19:30 video · 21:00 guía de regalos o «cómo comprar».</li>

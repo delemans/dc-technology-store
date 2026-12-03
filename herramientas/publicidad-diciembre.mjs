@@ -121,7 +121,7 @@ const piezas = visibles.filter((p) => eq[p.id] || GANCHOS[p.id]?.tema && p.id.st
     const g = GANCHOS[p.id];
     if (!g) return { p, falta: true };
     const ps = planes(p).filter(g.soloPrecios ?? (() => true));
-    return { p, g, estilo: ESTILOS.find((e) => e.id === g.estilo) ?? ESTILOS[i % ESTILOS.length], planes: ps, quedan: unidades(p.id), n: String(i + 1).padStart(2, '0') };
+    return { p, g, estilo: ESTILOS.find((e) => e.id === g.estilo) ?? ESTILOS[i % ESTILOS.length], planes: ps, quedan: unidades(p.id), n: String(Object.keys(GANCHOS).indexOf(p.id) + 1).padStart(2, '0') };
 });
 const faltan = piezas.filter((x) => x.falta).map((x) => x.p.id);
 if (faltan.length) { console.log(`⚠ Productos sin gancho de diciembre (agrégalos en GANCHOS): ${faltan.join(', ')}`); }
@@ -134,6 +134,7 @@ if (pendientesPrecio.length && !args.includes('--forzar-precios')) {
     console.log(`⛔ La base todavía tiene ${pendientesPrecio.length} precios sin el margen nuevo (p. ej. ${pendientesPrecio[0]}).\n   Aplica supabase/APLICAR-PENDIENTES.sql (wo-059) o espera la sincronización de n8n, y vuelve a correr. No se generó nada.`);
     process.exit(2);
 }
+// Número FIJO por producto (orden de GANCHOS, 03/12/2026): si algo se agota o vuelve, los archivos de los demás no cambian de nombre
 const archivo = (x) => `${x.n}-${x.p.id}`.slice(0, 80);
 
 /* ---------- Pieza HTML ---------- */

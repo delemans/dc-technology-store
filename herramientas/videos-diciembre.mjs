@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { hablar, wav, SR as SR_VOZ } from './voz-gemini.mjs';
 import { transcribir, parecido } from './transcribir.mjs';
 import { guionesNuevos } from './videos-diciembre-nuevos.mjs';
+import { leerRanking, ordenRotacion, productosDelDia } from './rotacion-diciembre.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DESTINO = path.join(process.env.USERPROFILE ?? 'C:/Users/dise12', 'Desktop', 'Anuncios DC Tecnology', 'Diciembre 2026');
@@ -170,11 +171,15 @@ const lanzamiento = [
 ];
 // Orden de urgencia = orden del calendario (paquete-diario.mjs): lanzamiento, y desde el 28/11 el video de las 12:30
 // (v1) y el de las 19:30 (v2) de cada día; al final lo que no está en el calendario.
+// Mismo calendario que paquete-diario.mjs (rotacion-diciembre.mjs): primero lo que se publica antes, desde HOY
 const ordenCal = (() => {
-    const grupos = ['tecnologia', 'streaming', 'pines', 'licencias', 'servicios'].map((t) => datos.filter((x) => x.tipo === t));
-    const orden = []; for (let i = 0; orden.length < datos.length; i++) for (const g of grupos) if (g[i]) orden.push(g[i]);
-    const N = orden.length, lista = [];
-    for (let i = 0; i < 34; i++) { lista.push(i === 0 ? resumen : orden[i % N]); lista.push(v2.find((y) => y.id === `${orden[(i + 13) % N].id}--v2`)); }
+    const orden = ordenRotacion(datos, leerRanking(RAIZ)), lista = [];
+    const hoy = Math.round((Date.parse(new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' })) - Date.UTC(2026, 10, 28)) / 864e5);
+    const digital = (x) => x.tipo !== 'tecnologia' && x.tipo !== 'servicios';
+    for (let i = Math.max(0, hoy); i < 34; i++) {
+        const h = productosDelDia(orden, i, { soloDigital: i >= 20, digital });
+        lista.push(i === 0 ? resumen : h.video1, v2.find((y) => y.id === `${h.video2.id}--v2`));
+    }
     for (const y of [resumen, ...datos, ...v2]) if (!lista.includes(y)) lista.push(y);
     return lista;
 })();
@@ -244,7 +249,7 @@ const HOY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' 
 const VENCE = { F2: '2026-12-07', F3: '2026-12-20', F5: '2026-12-24', F6: '2026-12-24', F7: '2026-12-25' };
 const vigente = (x) => !(HOY >= LANZAMIENTO.fecha && (/^T\d$/.test(x.n) || ['L1', 'L2'].includes(x.n))) && !(VENCE[x.n] && HOY > VENCE[x.n]) && !/null|undefined|Infinity/.test(JSON.stringify(x.diapos ?? [])) && (x.diapos ?? []).every((d) => d.tipo !== 'categoria' || d.imagenes.length);
 for (const l of [lanzamiento, festivos]) for (let i = l.length - 1; i >= 0; i--) if (!vigente(l[i])) l.splice(i, 1);
-const urg = ['P1', 'E1', 'N1', 'F1', 'Q1', 'P3', 'F2', 'E7', 'N2', 'Q2', 'E4', 'N3', 'P2', 'E2', 'N4'];
+const urg = ['P4', 'P1', 'E1', 'N1', 'F1', 'Q1', 'P3', 'F2', 'E7', 'N2', 'Q2', 'E4', 'N3', 'P2', 'E2', 'N4'];
 const especiales = [...nuevos, ...festivos, ...lanzamiento].sort((a, b) => ((urg.indexOf(a.n) + 1) || 99) - ((urg.indexOf(b.n) + 1) || 99));
 const candidatos = VARIANTE === 'todo' ? [...especiales, ...ordenCal] : VARIANTE === 'nuevos' ? especiales.filter((x) => nuevos.includes(x)) : VARIANTE === 'festivos' ? festivos : VARIANTE === 'lanzamiento' ? lanzamiento : VARIANTE === '1' ? [resumen, ...datos] : VARIANTE === '2' ? v2 : [resumen, ...datos, ...v2];
 const videos = candidatos.filter((x) => !SOLO || SOLO.split(',').some((s) => x.n === s || x.id === s || `${x.n}b` === s));
