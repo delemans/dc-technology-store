@@ -306,8 +306,8 @@ function revisarVoz(guionTxt, dicho) {
     const q = parecido(guionTxt, dicho); const pct = Math.round(q.cubiertas * 100);
     if (q.cubiertas < 0.88) return { ok: false, pct, motivo: `faltan palabras (${pct} %: ${q.faltan.slice(0, 5).join(', ')})` };
     if (q.sobrantes >= 0.25) return { ok: false, pct, motivo: 'dijo palabras de más' };
-    const marcas = guionTxt.match(/DC Tecnology/gi)?.length ?? 0;
-    if (marcas && (/\b(dick|dicks|dizzy|desi|deece)\b/i.test(dicho) || (dicho.match(/\b(D\.?\s?C\.?|di\s?si|dici|disi)\s+te[ck]h?no/gi)?.length ?? 0) < marcas)) return { ok: false, pct, motivo: 'la marca no se entendió como «DC Tecnology»' };
+    const marcas = guionTxt.match(/\bdc\s*tecnology/gi)?.length ?? 0;
+    if (marcas && (/\b(dick|dicks|dizzy|desi|deece|dece|dese|de ce)\b/i.test(dicho) || (dicho.match(/\b(D\.?\s?C\.?|di\s?si|dici|disi)\s*te[ck]h?no/gi)?.length ?? 0) < marcas)) return { ok: false, pct, motivo: 'la marca no se entendió como «DC Tecnology»' };
     const digitos = dicho.replace(/[.,\s$]/g, '');
     for (const p of guionTxt.match(/\$[\d.]+/g) ?? []) { const d = p.replace(/[$.]/g, ''); if (!digitos.includes(d)) return { ok: false, pct, motivo: `no se oyó el precio ${p}` }; }
     return { ok: true, pct };
