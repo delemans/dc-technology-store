@@ -29,9 +29,9 @@ export function guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cup
     const combo2 = combos?.find((c) => c.min === 2)?.pct, combo3 = combos?.find((c) => c.min === 3)?.pct;
     const rev = desde('servicio-reparacion-repuestos'), man = desde('servicio-mantenimiento-computadores');
     return [
-        /* ---------- Presentación del sistema (lanzamiento oficial: 4 de diciembre de 2026) ---------- */
+        /* ---------- Presentación del sistema (lanzamiento oficial: lunes 7 de diciembre de 2026) ---------- */
         ...V(P, 'Presentación', 'P1', 'presentacion-del-sistema', 'medianoche', 'cine', [
-            frase('Hoy empieza<br>la <em>nueva era</em>', 'Este cuatro de diciembre empieza la nueva era digital de DC Tecnology.', 'Lanzamiento · 4 de diciembre'),
+            frase('Llega<br>la <em>nueva era</em>', 'Este lunes siete de diciembre llega la nueva era digital de DC Tecnology.', 'Lanzamiento · lunes 7 de diciembre'),
             movil('Tu nueva <em>tienda</em>', 'inicio', 'Esta es tu nueva tienda: rápida, clara y hecha para tu celular.', 'www.dctecnology.xyz'),
             movil('Precios <em>claros</em>', 'catalogo', 'Ves el catálogo con precios claros y solo lo que está disponible.', 'Solo lo que hay'),
             movil('El regalo <em>perfecto</em>', 'regalos', 'Encuentras el regalo perfecto según la persona y tu presupuesto.', 'Elige persona y presupuesto'),
@@ -40,13 +40,13 @@ export function guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cup
             logo('Bienvenido a la nueva era digital', 'Bienvenido a DC Tecnology.'),
             cta('Entra <em>hoy</em>', 'Entra hoy a dctecnology punto xyz.')]),
         ...V(P, 'Presentación', 'P2', 'asi-pides-por-whatsapp', 'bosque', 'ritmo', [
-            frase('Pedir por <em>WhatsApp</em><br>ahora es así', 'Desde este cuatro de diciembre, pedir por WhatsApp es así.', 'Lanzamiento · 4 de diciembre'),
+            frase('Pedir por <em>WhatsApp</em><br>ahora es así', 'Desde este lunes siete de diciembre, pedir por WhatsApp es así.', 'Lanzamiento · lunes 7 de diciembre'),
             { tipo: 'chat', titulo: 'Escribe <em>menú</em>', dur: 5.6, voz: 'Escribes menú, y eliges con un número lo que necesitas.', mensajes: [['yo', 'Menú'], ['dc', '¿En qué te ayudo? Responde con un número:\n1️⃣ Catálogo y precios\n2️⃣ Promos y regalos 🎁\n3️⃣ Cómo comprar'], ['yo', '1']] },
             { tipo: 'chat', titulo: 'Elige y <em>paga</em>', dur: 5.4, voz: 'Eliges tu plan, pagas desde tu app y envías la captura.', mensajes: [['dc', `Max (HBO)\n1. Pantalla Estándar: ${plan('hbo-max', /est[aá]ndar 1 mes/i)}`], ['yo', '1'], ['dc', '¿Cómo quieres pagar?\n1️⃣ Nequi 2️⃣ Daviplata 3️⃣ Llave Bre-B']] },
             frase('Y te atiende<br>una <em>persona</em>', 'Y si prefieres, te atiende una persona.', 'Escribe asesor'),
             cta('Escríbenos <em>ya</em>', 'Escríbenos ya a DC Tecnology.')], hay('hbo-max')),
         ...V(P, 'Presentación', 'P3', 'que-hacemos-en-dc', 'rojo', 'ritmo', [
-            logo('Lanzamiento · 4 de diciembre', 'Desde este cuatro de diciembre, DC Tecnology es mucho más que una tienda.'),
+            logo('Lanzamiento · lunes 7 de diciembre', 'Desde este lunes siete de diciembre, DC Tecnology es mucho más que una tienda.'),
             cat('Tecnología', 'Relojes y <em>audífonos</em>', [R.gt5, R.cr8, R.m25], `Desde ${minimo(deTipo('tecnologia'))}`, `Tecnología desde ${minimo(deTipo('tecnologia'))}, con envíos a todo el país.`, 'Envíos a todo el país'),
             cat('Plataformas', 'Series, música y <em>estudio</em>', ['hbo-max', 'spotify-premium', 'canva-pro'], `Desde ${minimo([...deTipo('streaming'), ...deTipo('licencias')])}`, `Plataformas desde ${minimo([...deTipo('streaming'), ...deTipo('licencias')])}, que llegan por WhatsApp.`, 'Llegan por WhatsApp'),
             cat('Servicio técnico', 'Tu PC <em>como nuevo</em>', ['servicio-mantenimiento-computadores', 'servicio-reparacion-repuestos'], `Revisión ${rev}`, `Servicio técnico para tu computador: revisión por ${rev}.`),
@@ -54,7 +54,7 @@ export function guionesNuevos({ base, datos, estiloDe, imgs, minimo, deTipo, cup
             cta('Cotiza <em>hoy</em>', 'Cotiza hoy con DC Tecnology.')], hay(R.gt5, R.cr8, R.m25, 'hbo-max', 'spotify-premium', 'canva-pro')),
         // 03/12/2026 · Recorrido completo (inmersión): todas las pantallas reales del sistema, de la portada al soporte
         ...V(P, 'Presentación', 'P4', 'recorrido-por-dc-tecnology', 'medianoche', 'cine', [
-            logo('Lanzamiento · 4 de diciembre', 'Este cuatro de diciembre lanzamos el nuevo sistema de DC Tecnology. Te damos un recorrido.'),
+            logo('Lanzamiento · lunes 7 de diciembre', 'Este lunes siete de diciembre lanzamos el nuevo sistema de DC Tecnology. Te damos un recorrido.'),
             movil('La <em>portada</em>', 'inicio', 'Entras a dctecnology punto xyz desde tu celular, sin instalar nada.', 'www.dctecnology.xyz'),
             movil('El <em>catálogo</em>', 'catalogo', 'En el catálogo ves solo lo que está disponible hoy, con su precio final.', 'Precios finales'),
             movil('Ideas de <em>regalo</em>', 'regalos', '¿No sabes qué regalar? Eliges para quién es y cuánto quieres gastar.', 'Para quién y cuánto'),
