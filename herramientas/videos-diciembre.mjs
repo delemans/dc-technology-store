@@ -7,6 +7,7 @@
 //
 //   node --use-system-ca herramientas/videos-diciembre.mjs            → todos los videos
 //   node --use-system-ca herramientas/videos-diciembre.mjs --solo 08  → solo la pieza 08 (o «todos» para el resumen)
+//   node --use-system-ca herramientas/videos-diciembre.mjs --excepto P1,E1 → todo menos esas piezas
 //   node --use-system-ca herramientas/videos-diciembre.mjs --vistas   → además guarda 4 fotogramas de control por video
 // Salida: Escritorio «Anuncios DC Tecnology/Diciembre 2026/Videos 1080x1920» + VIDEOS.txt (formato y texto de cada uno)
 import fs from 'node:fs';
@@ -26,6 +27,7 @@ const TMP = path.join(RAIZ, 'herramientas', 'salida', `diciembre-video-${process
 const FPS = 30;
 const args = process.argv.slice(2);
 const SOLO = args.includes('--solo') ? args[args.indexOf('--solo') + 1] : null;
+const EXCEPTO = args.includes('--excepto') ? args[args.indexOf('--excepto') + 1].split(',') : []; // piezas que no se tocan (ya están bien)
 const VISTAS = args.includes('--vistas');
 const SIN_VOZ = args.includes('--sin-voz');
 const SIN_CONTROL = args.includes('--sin-control');
@@ -252,7 +254,7 @@ for (const l of [lanzamiento, festivos]) for (let i = l.length - 1; i >= 0; i--)
 const urg = ['P4', 'P1', 'E1', 'N1', 'F1', 'Q1', 'P3', 'F2', 'E7', 'N2', 'Q2', 'E4', 'N3', 'P2', 'E2', 'N4'];
 const especiales = [...nuevos, ...festivos, ...lanzamiento].sort((a, b) => ((urg.indexOf(a.n) + 1) || 99) - ((urg.indexOf(b.n) + 1) || 99));
 const candidatos = VARIANTE === 'todo' ? [...especiales, ...ordenCal] : VARIANTE === 'nuevos' ? especiales.filter((x) => nuevos.includes(x)) : VARIANTE === 'festivos' ? festivos : VARIANTE === 'lanzamiento' ? lanzamiento : VARIANTE === '1' ? [resumen, ...datos] : VARIANTE === '2' ? v2 : [resumen, ...datos, ...v2];
-const videos = candidatos.filter((x) => !SOLO || SOLO.split(',').some((s) => x.n === s || x.id === s || `${x.n}b` === s));
+const videos = candidatos.filter((x) => !EXCEPTO.some((s) => x.n === s || x.id === s)).filter((x) => !SOLO || SOLO.split(',').some((s) => x.n === s || x.id === s || `${x.n}b` === s));
 if (args.includes('--formatos')) {
     for (const x of [resumen, ...datos]) console.log(`  ${x.n} · ${NOMBRE[x.formato].padEnd(26)} · ${x.nombre}`); console.log(usos);
     for (const x of v2) console.log(`  ${x.n}b · ${NOMBRE[x.formato].padEnd(26)} · ${x.t.replace(/<\/?em>/g, '')}`); console.log(usos2);
