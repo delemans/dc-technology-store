@@ -115,6 +115,9 @@ function utilidades() {
     // Números de WhatsApp: solo dígitos y, si es un celular colombiano de 10 dígitos (3XXXXXXXXX), con el 57 adelante:
     // "312 513 2325" en Config bot no rompe tus avisos ni tus comandos #pago / #aprobar / #cancelar
     const soloDigitos = (v) => { const d = String(v ?? '').replace(/\D/g, ''); return /^3\d{9}$/.test(d) ? `57${d}` : d; };
+    // 04/12/2026 · Reseña en Google tras cada entrega (pedido del director). Sin enlace en Config bot → resena_google, no se envía.
+    const pedirResena = (numero) => { let u = ''; try { u = String($('Config bot').first().json.resena_google ?? '').trim(); } catch (e) { u = ''; }
+        return /^https?:\/\//.test(u) && numero ? [{ json: { accion: 'avisar', numero, texto: ['⭐ ¿Cómo te fue con tu compra?', 'Si te gustó, nos ayudas muchísimo con una reseña en Google (toma 1 minuto):', u, '¡Gracias por confiar en DC Tecnology! 💙'].join('\n') } }] : []; };
     const montoCripto = __MONTO_CRIPTO__;
     // Base de conocimiento leída de la web: si el nodo HTTP quedó con "respuesta completa" (headers + body), viene en body
     const baseViva = (j) => (j && !j.plantillas && j.body && typeof j.body === 'object' ? j.body : j);
@@ -1279,7 +1282,8 @@ function mensajeEntrega() {
     }).filter((l) => l !== null).join('\n').replace(/\n{3,}/g, '\n\n').trim();
     // clave_panel: lo que queda en compras_proveedor.clave_serial (lo que ve el panel para garantías)
     const clavePanel = [c.usuario, c.clave].filter(Boolean).join(' / ') + (c.perfil ? ` · perfil ${c.perfil}` : '') + (c.pin ? ` · PIN ${c.pin}` : '');
-    return [{ json: { numero: t.cliente, texto, clave_final: String(c.clave).slice(-4), confianza: c.confianza, clave_panel: clavePanel } }];
+    const r = pedirResena(t.cliente)[0];
+    return [{ json: { numero: t.cliente, texto: r ? `${texto}\n\n${r.json.texto}` : texto, clave_final: String(c.clave).slice(-4), confianza: c.confianza, clave_panel: clavePanel } }];
 }
 
 // C9 · Aviso al administrador tras entregar
@@ -2519,6 +2523,7 @@ async function entregaManual() {
             { json: { accion: 'avisar', numero: t.cliente, texto: mensajePin } },
             { json: { accion: 'panel', rpc: 'entregar_manual', args: { p_referencia: t.referencia, p_estado: 'ENTREGADO', p_clave: `PIN ${pin}` }, referencia: t.referencia } },
             { json: { accion: 'avisar', numero: admin, texto: `✅ *#${t.referencia} entregado* a +${t.cliente}${t.cliente_nombre ? ` (${t.cliente_nombre})` : ''} · ${t.producto}.` } },
+            ...pedirResena(t.cliente),
         ];
     }
     const prompt = ['Extrae los datos de acceso del siguiente mensaje de un proveedor de cuentas digitales.',
@@ -2551,6 +2556,7 @@ async function entregaManual() {
         { json: { accion: 'avisar', numero: t.cliente, texto: mensaje } },
         { json: { accion: 'panel', rpc: 'entregar_manual', args: { p_referencia: t.referencia, p_estado: 'ENTREGADO', p_clave: clavePanel }, referencia: t.referencia } },
         { json: { accion: 'avisar', numero: admin, texto: `✅ *#${t.referencia} entregado* a +${t.cliente}${t.cliente_nombre ? ` (${t.cliente_nombre})` : ''} · ${t.producto}. Garantía activa.` } },
+        ...pedirResena(t.cliente),
     ];
 }
 
@@ -2876,6 +2882,7 @@ nodo('Config bot', 'n8n-nodes-base.set', 3.4, [220, 0], set({
     anc_descuento_max: '10',
     anc_margen_minimo: '2000',
     bot_responde: 'si',
+    resena_google: '',    // enlace «Pedir reseñas» del Perfil de Empresa en Google (g.page/r/…); vacío = no se pide reseña
     entrega_cuentas: 'manual', // 'manual' (por defecto): las cuentas las entregas tú con #entregar · 'automatica': el bot entrega lo que mande ANC (confianza ≥ 0,9)
     consultar_proveedor: 'si',   // 'no' = no le pregunta a ANC por los productos de cada pedido nuevo          // 'no' = el bot no le contesta a nadie (tus comandos #ok/#no/#entregar y el proveedor siguen)
     leer_medios: 'no',           // 'si' = transcribe audios y lee capturas con IA de modelos abiertos (encender tras probar)
