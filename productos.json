@@ -191,7 +191,7 @@
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-89-0fd5d546fff75e881717247090664955-640-0.webp",
     "variantes": [
       { "nombre": "Pantalla 1 Mes", "precio": 10000, "precio_anterior": 18000 },
-      { "nombre": "Cuenta Completa 1 Mes", "precio": 20000, "precio_anterior": 35000 }
+      { "nombre": "Cuenta Completa 1 Mes", "precio": 18000, "precio_anterior": 35000 }
     ]
   },
   {
@@ -246,10 +246,10 @@
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/con-o-sin-27-d4f74a2f140931c33b17534930007986-640-0.webp",
     "descripcion": "<!--anc--><p>Varias plataformas en un solo pedido: un perfil en cada una.</p><p>Prohibido usar, vincular o reproducir el producto en más dispositivos de los permitidos (1 por cada plataforma del combo).</p><p>Prohibido modificar correo, contraseña, PIN, perfiles o datos de facturación bajo cualquier motivo.</p><p>Prohibido compartir, revender o transferir el acceso a terceros.</p><ul><li><strong>Netflix + Prime + Disney + Max:</strong> Netflix + Prime Video + Disney Plus + Max: un (1) perfil en cada plataforma, cada uno para 1 solo dispositivo.</li><li><strong>Netflix + Prime + Disney:</strong> Netflix + Prime Video + Disney Plus: un (1) perfil en cada plataforma, cada uno para 1 solo dispositivo.</li><li><strong>Netflix + Prime + Max:</strong> Netflix + Prime Video + Max: un (1) perfil en cada plataforma, cada uno para 1 solo dispositivo.</li><li><strong>Prime + Disney + Max:</strong> Prime Video + Disney Plus + Max: un (1) perfil en cada plataforma, cada uno para 1 solo dispositivo.</li></ul><!--/anc-->",
     "variantes": [
-      { "nombre": "Netflix + Prime Video + Disney Premium + Max", "precio": 57000, "precio_anterior": null },
-      { "nombre": "Netflix + Prime Video + Disney Premium", "precio": 50000, "precio_anterior": null },
-      { "nombre": "Netflix + Prime Video + Max", "precio": 40000, "precio_anterior": null },
-      { "nombre": "Prime Video + Disney Premium + Max", "precio": 38000, "precio_anterior": null }
+      { "nombre": "Netflix + Prime Video + Disney Premium + Max", "precio": 45000, "precio_anterior": null },
+      { "nombre": "Netflix + Prime Video + Disney Premium", "precio": 40000, "precio_anterior": null },
+      { "nombre": "Netflix + Prime Video + Max", "precio": 32000, "precio_anterior": null },
+      { "nombre": "Prime Video + Disney Premium + Max", "precio": 30000, "precio_anterior": null }
     ]
   },
   {
@@ -260,7 +260,7 @@
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/con-o-sin-14-7003699a5edbc4114f17534231621669-640-0.webp",
     "descripcion": "<!--anc--><p>Televisión en vivo y deportes en tu celular, Smart TV o computador.</p><p>Prohibido usar, vincular o reproducir el producto en más dispositivos de los permitidos (1 para Pantalla).</p><p>Prohibido modificar correo, contraseña o datos de facturación bajo cualquier motivo.</p><p>Prohibido compartir, revender o transferir el acceso a terceros.</p><ul><li><strong>Pantalla con ESPN:</strong> Canales base de DirecTV Go (como Dsports, Caracol y RCN, entre otros) más los canales premium de ESPN: ligas internacionales, Champions League, NBA y tenis.</li><li><strong>Pantalla con Win Play:</strong> Canales base de DirecTV Go más Win Sports+ para ver el fútbol profesional colombiano.</li></ul><!--/anc-->",
     "variantes": [
-      { "nombre": "Pantalla con ESPN", "precio": 38000, "precio_anterior": null },
+      { "nombre": "Pantalla con ESPN", "precio": 30000, "precio_anterior": null },
       { "nombre": "Pantalla con Win Play", "precio": 35000, "precio_anterior": null }
     ]
   },
@@ -272,7 +272,7 @@
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/image-removebg-preview-2024-04-18t163850-061-1-7c5ae07db764d6619d17134763729834-640-0.webp",
     "descripcion": "<!--anc--><p>Prohibido usar, vincular o reproducir el producto en más dispositivos de los permitidos (1 dispositivo).</p><p>Prohibido modificar correo, contraseña o datos de facturación bajo cualquier motivo.</p><p>Prohibido compartir, revender o transferir el acceso a terceros.</p><ul><li><strong>Plan 1 mes:</strong> Te entregamos una cuenta nueva con YouTube Premium activo, para 1 solo dispositivo: sin anuncios, con descargas y con YouTube Music Premium incluido.</li></ul><!--/anc-->",
     "variantes": [
-      { "nombre": "Suscripción 1 Mes", "precio": 19000, "precio_anterior": null }
+      { "nombre": "Suscripción 1 Mes", "precio": 15000, "precio_anterior": null }
     ]
   },
   {
@@ -387,9 +387,9 @@
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-2026-08-05t225121-178-fcafa0f7243b64a4e517859883063919-640-0.webp",
     "descripcion": "<!--anc--><p>Disfruta Disney Plus con PIN virtual para 1 dispositivo.</p><p>El PIN es de un solo uso y solo funciona en cuentas de Colombia.</p><p>Antes de canjearlo, verifica que tu cuenta de Disney+ sea de Colombia: en cuentas de otro país la plataforma marca error.</p><p>No compartas ni publiques el PIN antes de canjearlo: cualquiera que lo tenga lo puede usar.</p><ul><li><strong>Estándar con Anuncios:</strong> 1 mes de Disney+ Estándar, con anuncios y sin ESPN.</li><li><strong>Estándar sin Anuncios:</strong> 1 mes de Disney+ Estándar, sin anuncios y sin ESPN.</li><li><strong>Premium Máximo:</strong> 1 mes de Disney+ Premium, con ESPN y deportes en vivo.</li><li><strong>No. Es prepago:</strong> no necesitas tarjeta de crédito y no hay cobros automáticos. Cuando se acaba el tiempo, el servicio se pausa y tú decides cuándo recargar.</li></ul><!--/anc-->",
     "variantes": [
-      { "nombre": "PIN de $25.900", "precio": 33000, "precio_anterior": null },
-      { "nombre": "PIN de $36.900", "precio": 46000, "precio_anterior": null },
-      { "nombre": "PIN de $54.900", "precio": 69000, "precio_anterior": null }
+      { "nombre": "PIN de $25.900", "precio": 25900, "precio_anterior": null },
+      { "nombre": "PIN de $36.900", "precio": 36900, "precio_anterior": null },
+      { "nombre": "PIN de $54.900", "precio": 54900, "precio_anterior": null }
     ]
   },
   {
@@ -400,11 +400,11 @@
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-2026-07-25t230306-675-e59d09cb99d572efd717850386081961-640-0.webp",
     "descripcion": "<!--anc--><p>Activa tu suscripción Netflix con PIN Virtual. Pago seguro, entrega rápida y sin tarjeta.</p><p>El PIN es de un solo uso y solo funciona en cuentas de Colombia.</p><p>Antes de canjearlo, verifica que tu cuenta de Netflix sea de Colombia: en cuentas de otro país la plataforma marca error.</p><p>No compartas ni publiques el PIN antes de canjearlo: cualquiera que lo tenga lo puede usar.</p><ul><li><strong>PIN $20.000:</strong> Saldo de $20.000 que se abona a tu cuenta de Netflix.</li><li><strong>PIN $30.000:</strong> Saldo de $30.000 que se abona a tu cuenta de Netflix.</li><li><strong>PIN $35.000:</strong> Saldo de $35.000 que se abona a tu cuenta de Netflix.</li><li><strong>PIN $40.000:</strong> Saldo de $40.000 que se abona a tu cuenta de Netflix.</li><li><strong>PIN $50.000:</strong> Saldo de $50.000 que se abona a tu cuenta de Netflix.</li><li><strong>No. Es prepago:</strong> no necesitas tarjeta de crédito y no hay cobros automáticos. Cuando se acaba el tiempo, el servicio se pausa y tú decides cuándo recargar.</li></ul><!--/anc-->",
     "variantes": [
-      { "nombre": "PIN de $20.000", "precio": 25000, "precio_anterior": null },
-      { "nombre": "PIN de $30.000", "precio": 38000, "precio_anterior": null },
-      { "nombre": "PIN de $35.000", "precio": 44000, "precio_anterior": null },
-      { "nombre": "PIN de $40.000", "precio": 50000, "precio_anterior": null },
-      { "nombre": "PIN de $50.000", "precio": 63000, "precio_anterior": null }
+      { "nombre": "PIN de $20.000", "precio": 20000, "precio_anterior": null },
+      { "nombre": "PIN de $30.000", "precio": 30000, "precio_anterior": null },
+      { "nombre": "PIN de $35.000", "precio": 35000, "precio_anterior": null },
+      { "nombre": "PIN de $40.000", "precio": 40000, "precio_anterior": null },
+      { "nombre": "PIN de $50.000", "precio": 50000, "precio_anterior": null }
     ]
   },
   {
@@ -415,9 +415,9 @@
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-2026-07-25t214500-060-855f015f5c5735ec7417850339071276-640-0.webp",
     "descripcion": "<!--anc--><p>Recarga tu PIN Virtual Directv Go y disfruta TV en vivo, deportes y series sin contrato. Acceso inmediato y multidispositivo.</p><p>El PIN es de un solo uso y solo funciona en cuentas de Colombia.</p><p>Antes de canjearlo, verifica que tu cuenta de DirecTV Go sea de Colombia: en cuentas de otro país la plataforma marca error.</p><p>No compartas ni publiques el PIN antes de canjearlo: cualquiera que lo tenga lo puede usar.</p><ul><li><strong>PIN $64.000:</strong> PIN por valor de $64.000 para recargar tu cuenta de DirecTV Go.</li><li><strong>PIN $79.900:</strong> PIN por valor de $79.900 para recargar tu cuenta de DirecTV Go.</li><li><strong>PIN $102.900:</strong> PIN por valor de $102.900 para recargar tu cuenta de DirecTV Go.</li><li><strong>No. Es prepago:</strong> no necesitas tarjeta de crédito y no hay cobros automáticos. Cuando se acaba el tiempo, el servicio se pausa y tú decides cuándo recargar.</li></ul><!--/anc-->",
     "variantes": [
-      { "nombre": "PIN de $64.000", "precio": 80000, "precio_anterior": null },
-      { "nombre": "PIN de $79.900", "precio": 100000, "precio_anterior": null },
-      { "nombre": "PIN de $102.900", "precio": 130000, "precio_anterior": null },
+      { "nombre": "PIN de $64.000", "precio": 64000, "precio_anterior": null },
+      { "nombre": "PIN de $79.900", "precio": 79900, "precio_anterior": null },
+      { "nombre": "PIN de $102.900", "precio": 102900, "precio_anterior": null },
       { "nombre": "PIN de $110.000", "precio": 110000, "precio_anterior": null }
     ]
   },
@@ -428,7 +428,7 @@
     "nombre": "PIN Virtual Win Play",
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-2026-07-25t214417-236-5b6b496bb9a900387817850338654391-640-0.webp",
     "descripcion": "<!--anc--><p>Disfruta Win Play con PIN Virtual para ver fútbol colombiano en vivo HD.</p><p>El PIN es de un solo uso y solo funciona en cuentas de Colombia.</p><p>Antes de canjearlo, verifica que tu cuenta de Win Play sea de Colombia: en cuentas de otro país la plataforma marca error.</p><p>No compartas ni publiques el PIN antes de canjearlo: cualquiera que lo tenga lo puede usar.</p><ul><li><strong>PIN de $39.900:</strong> 1 mes de Win Play: partidos en vivo, programas y repeticiones, para ver en TV, celular y computador.</li><li><strong>No. Es prepago:</strong> no necesitas tarjeta de crédito y no hay cobros automáticos. Cuando se acaba el tiempo, el servicio se pausa y tú decides cuándo recargar.</li></ul><!--/anc-->",
-    "variantes": [ { "nombre": "PIN 1 Mes ($39.900)", "precio": 50000, "precio_anterior": null } ]
+    "variantes": [ { "nombre": "PIN 1 Mes ($39.900)", "precio": 39900, "precio_anterior": null } ]
   },
   {
     "id": "pin-virtual-vix",
@@ -437,7 +437,7 @@
     "nombre": "PIN Virtual Vix",
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-2026-07-25t214307-034-4b2b164dcfa777bf7317850337973553-640-0.webp",
     "descripcion": "<!--anc--><p>Activa tu PIN Virtual ViX Premium y disfruta series, deportes y más en 3 dispositivos sin contratos.</p><p>El PIN es de un solo uso y solo funciona en cuentas de Colombia.</p><p>Antes de canjearlo, verifica que tu cuenta de ViX sea de Colombia: en cuentas de otro país la plataforma marca error.</p><p>No compartas ni publiques el PIN antes de canjearlo: cualquiera que lo tenga lo puede usar.</p><ul><li><strong>PIN $22.900:</strong> 1 mes de ViX Premium: catálogo Premium y deportes en vivo, en varios dispositivos.</li><li><strong>No. Es prepago:</strong> no necesitas tarjeta de crédito y no hay cobros automáticos. Cuando se acaba el tiempo, el servicio se pausa y tú decides cuándo recargar.</li></ul><!--/anc-->",
-    "variantes": [ { "nombre": "PIN de $22.900", "precio": 29000, "precio_anterior": null } ]
+    "variantes": [ { "nombre": "PIN de $22.900", "precio": 22900, "precio_anterior": null } ]
   },
   {
     "id": "pin-virtual-deezer",
@@ -446,7 +446,7 @@
     "nombre": "PIN Virtual Deezer",
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-2026-07-25t214214-093-3f4658a80701f1ff6017850337398853-640-0.webp",
     "descripcion": "<!--anc--><p>Recarga tu cuenta Deezer Premium con PIN Virtual en Colombia. Música sin anuncios, modo offline y calidad HiFi.</p><p>El PIN es de un solo uso y solo funciona en cuentas de Colombia.</p><p>Antes de canjearlo, verifica que tu cuenta de Deezer sea de Colombia: en cuentas de otro país la plataforma marca error.</p><p>No compartas ni publiques el PIN antes de canjearlo: cualquiera que lo tenga lo puede usar.</p><ul><li><strong>PIN $19.500:</strong> 1 mes de Deezer Premium: música sin anuncios y para escuchar sin conexión.</li><li><strong>No. Es prepago:</strong> no necesitas tarjeta de crédito y no hay cobros automáticos. Cuando se acaba el tiempo, el servicio se pausa y tú decides cuándo recargar.</li></ul><!--/anc-->",
-    "variantes": [ { "nombre": "PIN de $19.500", "precio": 25000, "precio_anterior": null } ]
+    "variantes": [ { "nombre": "PIN de $19.500", "precio": 19500, "precio_anterior": null } ]
   },
   {
     "id": "pin-google-play",
@@ -469,9 +469,9 @@
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-2026-07-25t214108-104-f8cd5b922136803efb17850336744052-640-0.webp",
     "descripcion": "<!--anc--><p>El PIN es de un solo uso y solo funciona en cuentas de Colombia.</p><p>Antes de canjearlo, verifica que tu cuenta de Roblox sea de Colombia: en cuentas de otro país la plataforma marca error.</p><p>No compartas ni publiques el PIN antes de canjearlo: cualquiera que lo tenga lo puede usar.</p><ul><li><strong>PIN $25.000:</strong> Saldo de $25.000 para tu cuenta de Roblox: úsalo en Robux, Roblox Premium o compras.</li><li><strong>PIN $50.000:</strong> Saldo de $50.000 para tu cuenta de Roblox: úsalo en Robux, Roblox Premium o compras.</li><li><strong>PIN $100.000:</strong> Saldo de $100.000 para tu cuenta de Roblox: úsalo en Robux, Roblox Premium o compras.</li></ul><!--/anc-->",
     "variantes": [
-      { "nombre": "PIN de $25.000", "precio": 32000, "precio_anterior": null },
-      { "nombre": "PIN de $50.000", "precio": 63000, "precio_anterior": null },
-      { "nombre": "PIN de $100.000", "precio": 125000, "precio_anterior": null }
+      { "nombre": "PIN de $25.000", "precio": 25000, "precio_anterior": null },
+      { "nombre": "PIN de $50.000", "precio": 50000, "precio_anterior": null },
+      { "nombre": "PIN de $100.000", "precio": 100000, "precio_anterior": null }
     ]
   },
   {
@@ -505,9 +505,9 @@
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-2026-07-25t220033-148-0ed9c63537013d0c9b17850348496060-640-0.webp",
     "descripcion": "<!--anc--><p>Activa tu PIN Virtual McAfee y protege tus dispositivos contra virus y amenazas.</p><p>Prohibido activar el código en más dispositivos de los que incluye tu plan.</p><p>Prohibido usar programas pirata, cracks o activadores ilegales en el equipo.</p><p>Prohibido compartir, revender o transferir la licencia a terceros.</p><ul><li><strong>1 año, 1 dispositivo:</strong> Licencia original por 365 días para 1 dispositivo: antivirus en tiempo real y navegación segura.</li><li><strong>1 año, 5 dispositivos:</strong> Licencia original por 365 días para hasta 5 dispositivos (PC, Mac, Android e iOS).</li><li><strong>1 año, 10 dispositivos:</strong> Licencia original por 365 días para hasta 10 dispositivos (PC, Mac, Android e iOS).</li></ul><!--/anc-->",
     "variantes": [
-      { "nombre": "PIN de $105.900", "precio": 135000, "precio_anterior": null },
-      { "nombre": "PIN de $159.900", "precio": 200000, "precio_anterior": null },
-      { "nombre": "PIN de $189.900", "precio": 240000, "precio_anterior": null }
+      { "nombre": "PIN de $105.900", "precio": 105900, "precio_anterior": null },
+      { "nombre": "PIN de $159.900", "precio": 159900, "precio_anterior": null },
+      { "nombre": "PIN de $189.900", "precio": 189900, "precio_anterior": null }
     ]
   },
   {
@@ -518,7 +518,7 @@
     "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-2026-07-25t214025-061-9fd2f05c59d7a25dfc17850336291626-640-0.webp",
     "descripcion": "<!--anc--><p>Accede a tu perfil financiero en Datacrédito. Consulta tu puntaje, reportes y previene fraudes.</p><p>El PIN es de un solo uso y solo funciona con cédula colombiana.</p><p>Canjéalo en la página oficial de Mi DataCrédito, con tu propia cédula.</p><p>No compartas ni publiques el PIN antes de canjearlo: cualquiera que lo tenga lo puede usar.</p><ul><li><strong>PIN de $15.000:</strong> 1 mes de acceso Premium a Mi DataCrédito (Experian): tu historia y puntaje de crédito, con alertas de cambios.</li><li><strong>No. Es prepago:</strong> no necesitas tarjeta de crédito y no hay cobros automáticos. Cuando se acaba el tiempo, el servicio se pausa y tú decides cuándo recargar.</li></ul><!--/anc-->",
     "variantes": [
-      { "nombre": "PIN de $15.000", "precio": 19000, "precio_anterior": null }
+      { "nombre": "PIN de $15.000", "precio": 15000, "precio_anterior": null }
     ]
   },
   {
