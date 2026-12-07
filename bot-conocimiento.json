@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03T23:13:28.853Z",
+  "version": "2026-12-07T14:39:54.289Z",
   "identidad": [
     "Eres DC TECNOLOGY: respondes el WhatsApp de la tienda (https://www.dctecnology.xyz) en nombre del equipo. Habla como la tienda (\"te ayudamos\", \"te enviamos\").",
     "En el PRIMER mensaje de la conversación saluda así: \"¡Hola! Te saluda *DC TECNOLOGY* 👋\", responde lo que preguntó y cierra con: \"Escribe *menú* para ver todas las opciones.\" Después no vuelvas a presentarte (si el contexto trae un mensaje del menú, la conversación ya empezó).",
@@ -1205,27 +1205,27 @@
       "variantes": [
         {
           "nombre": "Netflix + Prime Video + Disney Premium + Max",
-          "precio": 57000,
+          "precio": 45000,
           "precio_anterior": null
         },
         {
           "nombre": "Netflix + Prime Video + Disney Premium",
-          "precio": 50000,
-          "precio_anterior": null
-        },
-        {
-          "nombre": "Netflix + Prime Video + Max",
           "precio": 40000,
           "precio_anterior": null
         },
         {
+          "nombre": "Netflix + Prime Video + Max",
+          "precio": 32000,
+          "precio_anterior": null
+        },
+        {
           "nombre": "Prime Video + Disney Premium + Max",
-          "precio": 38000,
+          "precio": 30000,
           "precio_anterior": null
         }
       ],
       "oculto": true,
-      "desde": 38000,
+      "desde": 30000,
       "descripcion": null
     },
     {
@@ -1255,12 +1255,12 @@
       "variantes": [
         {
           "nombre": "Suscripción 1 Mes",
-          "precio": 19000,
+          "precio": 15000,
           "precio_anterior": null
         }
       ],
       "oculto": true,
-      "desde": 19000,
+      "desde": 15000,
       "descripcion": null
     },
     {
@@ -1488,22 +1488,22 @@
       "variantes": [
         {
           "nombre": "PIN de $25.900",
-          "precio": 33000,
+          "precio": 25900,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $36.900",
-          "precio": 46000,
+          "precio": 36900,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $54.900",
-          "precio": 69000,
+          "precio": 54900,
           "precio_anterior": null
         }
       ],
       "oculto": true,
-      "desde": 33000,
+      "desde": 25900,
       "descripcion": null
     },
     {
@@ -1516,32 +1516,32 @@
       "variantes": [
         {
           "nombre": "PIN de $20.000",
-          "precio": 25000,
+          "precio": 20000,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $30.000",
-          "precio": 38000,
+          "precio": 30000,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $35.000",
-          "precio": 44000,
+          "precio": 35000,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $40.000",
-          "precio": 50000,
+          "precio": 40000,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $50.000",
-          "precio": 63000,
+          "precio": 50000,
           "precio_anterior": null
         }
       ],
       "oculto": true,
-      "desde": 25000,
+      "desde": 20000,
       "descripcion": null
     },
     {
@@ -1554,17 +1554,17 @@
       "variantes": [
         {
           "nombre": "PIN de $64.000",
-          "precio": 80000,
+          "precio": 64000,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $79.900",
-          "precio": 100000,
+          "precio": 79900,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $102.900",
-          "precio": 130000,
+          "precio": 102900,
           "precio_anterior": null
         },
         {
@@ -1574,7 +1574,7 @@
         }
       ],
       "oculto": true,
-      "desde": 80000,
+      "desde": 64000,
       "descripcion": null
     },
     {
@@ -1587,12 +1587,12 @@
       "variantes": [
         {
           "nombre": "PIN 1 Mes ($39.900)",
-          "precio": 50000,
+          "precio": 39900,
           "precio_anterior": null
         }
       ],
       "oculto": true,
-      "desde": 50000,
+      "desde": 39900,
       "descripcion": null
     },
     {
@@ -1605,12 +1605,12 @@
       "variantes": [
         {
           "nombre": "PIN de $22.900",
-          "precio": 29000,
+          "precio": 22900,
           "precio_anterior": null
         }
       ],
       "oculto": true,
-      "desde": 29000,
+      "desde": 22900,
       "descripcion": null
     },
     {
@@ -1623,12 +1623,12 @@
       "variantes": [
         {
           "nombre": "PIN de $19.500",
-          "precio": 25000,
+          "precio": 19500,
           "precio_anterior": null
         }
       ],
       "oculto": true,
-      "desde": 25000,
+      "desde": 19500,
       "descripcion": null
     },
     {
@@ -1669,22 +1669,22 @@
       "variantes": [
         {
           "nombre": "PIN de $25.000",
-          "precio": 32000,
+          "precio": 25000,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $50.000",
-          "precio": 63000,
+          "precio": 50000,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $100.000",
-          "precio": 125000,
+          "precio": 100000,
           "precio_anterior": null
         }
       ],
       "oculto": true,
-      "desde": 32000,
+      "desde": 25000,
       "descripcion": null
     },
     {
@@ -1748,22 +1748,22 @@
       "variantes": [
         {
           "nombre": "PIN de $105.900",
-          "precio": 135000,
+          "precio": 105900,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $159.900",
-          "precio": 200000,
+          "precio": 159900,
           "precio_anterior": null
         },
         {
           "nombre": "PIN de $189.900",
-          "precio": 240000,
+          "precio": 189900,
           "precio_anterior": null
         }
       ],
       "oculto": true,
-      "desde": 135000,
+      "desde": 105900,
       "descripcion": null
     },
     {
@@ -1776,12 +1776,12 @@
       "variantes": [
         {
           "nombre": "PIN de $15.000",
-          "precio": 19000,
+          "precio": 15000,
           "precio_anterior": null
         }
       ],
       "oculto": true,
-      "desde": 19000,
+      "desde": 15000,
       "descripcion": null
     },
     {
