@@ -353,7 +353,7 @@ if (args.includes('--publicar')) {
         for (const x of toca) {
             const k = piezas(p).findIndex((y) => y.f === x.f);
             if (!fs.existsSync(x.f)) { console.log(`⚠ falta ${x.f}: genera primero el paquete`); continue; }
-            await evo(`/message/sendStatus/${INST}`, { type: x.tipo, content: `http://127.0.0.1:${servidor.address().port}/${encodeURIComponent(x.f)}`, caption: x.t, statusJidList: lista });
+            await evo(`/message/sendStatus/${INST}`, { type: x.tipo === 'imagen' ? 'image' : x.tipo === 'video' ? 'video' : x.tipo, content: `http://127.0.0.1:${servidor.address().port}/${encodeURIComponent(x.f)}`, caption: x.t, statusJidList: lista });
             hechas.push({ fecha: p.fecha, k, hora: x.hora, pieza: x.nombre, publicado: new Date().toISOString() });
             fs.mkdirSync(path.dirname(REGISTRO), { recursive: true }); fs.writeFileSync(REGISTRO, JSON.stringify(hechas, null, 1) + '\n');
             console.log(`✔ ${x.hora} ${x.tipo}: ${x.nombre} → estados (${lista.length} contactos)`);
