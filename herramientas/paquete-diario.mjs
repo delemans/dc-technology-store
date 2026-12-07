@@ -36,7 +36,7 @@ const WEB = 'https://www.dctecnology.xyz';
 
 if (args.includes('--instalar')) {
     const tarea = 'DC Tecnology - paquete diario';
-    const ps = `$a = New-ScheduledTaskAction -Execute '${process.execPath}' -Argument '--use-system-ca "${path.join(RAIZ, 'herramientas', 'paquete-diario.mjs')}" --publicar' -WorkingDirectory '${RAIZ}';
+    const ps = `$a = New-ScheduledTaskAction -Execute '${process.execPath}' -Argument '--use-system-ca "${path.join(RAIZ, 'herramientas', 'paquete-diario.mjs')}" --publicar --con-bot' -WorkingDirectory '${RAIZ}';
 $d = New-ScheduledTaskTrigger -Daily -At '07:00';
 $d.Repetition = (New-ScheduledTaskTrigger -Once -At '07:00' -RepetitionInterval (New-TimeSpan -Minutes 30) -RepetitionDuration (New-TimeSpan -Hours 15)).Repetition;
 $s = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 20);
@@ -240,7 +240,7 @@ const FESTIVOS = {
     '2026-12-31': { hora: '19:30', archivo: 'F8-feliz-2027', nombre: 'Feliz 2027', t: '🎆 ¡Feliz año nuevo! Arranca el 2027 con todo.' },
 };
 const ESPECIALES = [
-    ['Presentación 1080x1920', { P4: ['Recorrido por DC Tecnology', '🚀 Lanzamiento oficial · lunes 7 de diciembre.\n🧭 Te damos un recorrido completo por el nuevo sistema de DC Tecnology: catálogo, regalos, carrito, pago desde tu app, pedidos, soporte y servicio técnico.'], P1: ['Presentación del sistema', '🚀 Este lunes 7 de diciembre lanzamos la nueva era digital de DC Tecnology. Entra, elige, paga y recibe desde tu celular.'], P3: ['Qué hacemos en DC', '✨ Mucho más que una tienda: tecnología, plataformas, servicio técnico y soluciones para tu negocio.'], P2: ['Así pides por WhatsApp', '💬 Escribe «menú», elige con un número y listo.'] }],
+    ['Presentación 1080x1920', { P4: ['Recorrido por DC Tecnology', '🚀 Lanzamiento oficial · miércoles 9 de diciembre.\n🧭 Te damos un recorrido completo por el nuevo sistema de DC Tecnology: catálogo, regalos, carrito, pago desde tu app, pedidos, soporte y servicio técnico.'], P1: ['Presentación del sistema', '🚀 Este miércoles 9 de diciembre lanzamos la nueva era digital de DC Tecnology. Entra, elige, paga y recibe desde tu celular.'], P3: ['Qué hacemos en DC', '✨ Mucho más que una tienda: tecnología, plataformas, servicio técnico y soluciones para tu negocio.'], P2: ['Así pides por WhatsApp', '💬 Escribe «menú», elige con un número y listo.'] }],
     ['Educativos 1080x1920', { E1: ['Cómo comprar', '📲 Cómo comprar paso a paso.'], E7: ['Qué incluye la revisión', '🔍 Esto incluye la revisión de tu equipo. Si reparas, se descuenta.'], E4: ['Señales de mantenimiento', '🐢 ¿Tu PC está lento o se calienta? Te está pidiendo ayuda.'], E2: ['Pantalla o cuenta completa', '📺 ¿Pantalla o cuenta completa? Te lo explicamos.'], E6: ['Cómo elegir tu reloj', '⌚ ¿Qué reloj inteligente elegir?'], E5: ['Compra segura', '🔐 En diciembre compra seguro: 3 consejos.'], E10: ['Qué ver según tu gusto', '🍿 ¿Qué plataforma es para ti?'], E3: ['Cuida tu pantalla', '👤 3 consejos para cuidar tu pantalla.'], E8: ['Cuida tu batería', '🔋 Cuida la batería de tu portátil.'], E9: ['Por qué un antivirus', '🛡️ Protege tu equipo en diciembre.'] }],
     ['Navidad 1080x1920', { N1: ['Llegó diciembre', '🎄 ¡Llegó diciembre! Empieza tus compras.'], N2: ['Regalo para papá', '👨 ¿No sabes qué regalarle a papá?'], N3: ['Regalo para mamá', '💐 Consiente a mamá este diciembre.'], N4: ['Regalo para el gamer', '🎮 Para el gamer de la casa.'], N5: ['Maratón navideña', '🍫 Cobija, chocolate y maratón de películas.'], N6: ['Tu música en las fiestas', '🎶 Diciembre suena mejor con tu música.'], N7: ['Regalo de última hora', '⏰ ¿Te cogió la noche? Lo digital llega por WhatsApp al validar tu pago.'] }],
     ['Promociones video 1080x1920', { Q2: ['Regalos de menos de 20 mil', '🎁 Regalos de menos de $20.000.'], Q3: ['La revisión se descuenta', '🛠 Si reparas, la revisión se descuenta.'], Q4: ['Pocas unidades', '⏳ Quedan pocas unidades.'] }],
@@ -249,7 +249,7 @@ const ESPECIALES = [
 // Solo los que ya existen. «Así pides por WhatsApp» (P2) sale únicamente con --con-bot (cuando el bot esté encendido)
 const archivoDe = (e) => { try { const a = fs.readdirSync(e.dir).find((x) => x.startsWith(`${e.id}-`) && x.endsWith('.mp4')); return a ? path.join(e.dir, a) : null; } catch { return null; } };
 const LISTOS = ESPECIALES.map((e) => ({ ...e, f: archivoDe(e) })).filter((e) => e.f && (e.id !== 'P2' || args.includes('--con-bot')));
-const TURNOS = ['P1', 'E1', 'N1', 'P4', 'E7', 'N2', 'P3', 'E4', 'N3', 'Q3', 'E2', 'N4', 'E6', 'Q3', 'N5', 'E5', 'P2', 'N6', 'E10', 'Q4', 'E3', 'N7', 'E9', 'N5', 'Q2', 'Y1', 'Y2', 'E8', 'Y4', 'P4', 'Y3'];
+const TURNOS = ['P1', 'E1', 'N1', 'N3', 'E7', 'N2', 'P3', 'P1', 'P4', 'Q3', 'E2', 'N4', 'E6', 'Q3', 'N5', 'E5', 'P2', 'N6', 'E10', 'Q4', 'E3', 'N7', 'E9', 'N5', 'Q2', 'Y1', 'Y2', 'E8', 'Y4', 'E4', 'Y3'];
 function especialDelDia(fecha, salto = 0) {
     const n = Math.round((Date.parse(fecha) - Date.parse('2026-12-01')) / 864e5); if (n < 0 || !LISTOS.length) return null;
     const pref = LISTOS.find((e) => e.id === TURNOS[n]); if (pref && !salto) return pref;
