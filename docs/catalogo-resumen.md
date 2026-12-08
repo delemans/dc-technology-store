@@ -1,5 +1,5 @@
 # Catálogo resumido de DC Tecnology (para las IA)
-_Generado por herramientas/resumen-catalogo.js el 4/12/2026 a partir de productos.json y disponibilidad.json. No editar a mano._
+_Generado por herramientas/resumen-catalogo.js el 8/12/2026 a partir de productos.json y disponibilidad.json. No editar a mano._
 
 Precios en pesos colombianos. Son los de productos.json: en la tienda manda el precio de la base (precios_publicos), que puede cambiar.
 **Antes de publicar un precio, confírmalo en la página del producto.** Para el detalle de un producto: busca su id en productos.json (no lo leas entero).
@@ -25,7 +25,7 @@ Precios en pesos colombianos. Son los de productos.json: en la tienda manda el p
 - Reloj Inteligente Smartwatch GT5 Pro En Acero Inoxidable · desde $ 140.000 · id `reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable.html
 - Reloj Inteligente Smartwatch D16 con Auriculares Inalámbricos incorporados · desde $ 180.000 · id `reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados.html
 
-## Streaming (14)
+## Streaming (12)
 
 - Max (HBO) · desde $ 8.000 · 3 planes · id `hbo-max` · https://www.dctecnology.xyz/p/hbo-max.html
 - Vix Premium · desde $ 8.000 · id `vix-premium` · https://www.dctecnology.xyz/p/vix-premium.html
@@ -38,9 +38,7 @@ Precios en pesos colombianos. Son los de productos.json: en la tienda manda el p
 - Deezer Premium · desde $ 10.000 · id `deezer-premium` · https://www.dctecnology.xyz/p/deezer-premium.html
 - Apple TV Plus · desde $ 12.000 · id `apple-tv` · https://www.dctecnology.xyz/p/apple-tv.html
 - Spotify Premium · desde $ 14.000 · 2 planes · id `spotify-premium` · https://www.dctecnology.xyz/p/spotify-premium.html
-- Disney Plus Premium · desde $ 15.000 · id `disney-plus` · https://www.dctecnology.xyz/p/disney-plus.html
 - Netflix Premium 4K · desde $ 17.000 · id `netflix` · https://www.dctecnology.xyz/p/netflix.html
-- DirecTV Go · desde $ 35.000 · id `directv-go` · https://www.dctecnology.xyz/p/directv-go.html
 
 ## Licencias (3)
 

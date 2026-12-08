@@ -7,8 +7,10 @@
   "reloj-inteligente-smartwatch-h19": "ANC ya no ofrece este producto",
   "reloj-inteligente-smartwatch-z90": "ANC ya no ofrece este producto",
   "reloj-inteligente-smartwatch-m9": "ANC ya no ofrece este producto",
+  "disney-plus": "Agotado o retirado en ANC",
   "iptv-smarters": "ANC ya no ofrece este producto",
   "combo-3-o-4-plataformas": "Agotado o retirado en ANC",
+  "directv-go": "Agotado o retirado en ANC",
   "youtube-premium": "Agotado o retirado en ANC",
   "capcut-pro": "Agotado o retirado en ANC",
   "office-365": "Agotado o retirado en ANC",
@@ -943,9 +945,6 @@
   },
   "mubi": {
    "Cuenta Completa 1 Mes": "ANC ya no ofrece este plan"
-  },
-  "directv-go": {
-   "Pantalla con ESPN": "Agotado en ANC"
   }
  },
  "existencias": {
@@ -971,5 +970,5 @@
    "Acero de Lujo P13": 3
   }
  },
- "actualizado": "2026-12-03T13:42:31.374Z"
+ "actualizado": "2026-12-08T20:28:42.848Z"
 }
