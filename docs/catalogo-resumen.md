@@ -38,10 +38,9 @@ Precios en pesos colombianos. Son los de productos.json: en la tienda manda el p
 - Deezer Premium · desde $ 10.000 · id `deezer-premium` · https://www.dctecnology.xyz/p/deezer-premium.html
 - Apple TV Plus · desde $ 12.000 · id `apple-tv` · https://www.dctecnology.xyz/p/apple-tv.html
 - Spotify Premium · desde $ 14.000 · 2 planes · id `spotify-premium` · https://www.dctecnology.xyz/p/spotify-premium.html
-- Netflix Premium 4K · desde $ 17.000 · id `netflix` · https://www.dctecnology.xyz/p/netflix.html
+- Disney Plus Premium · desde $ 15.000 · id `disney-plus` · https://www.dctecnology.xyz/p/disney-plus.html
 
-## Licencias (3)
+## Licencias (2)
 
 - Canva Pro · desde $ 10.000 · 2 planes · id `canva-pro` · https://www.dctecnology.xyz/p/canva-pro.html
-- Duolingo Super · desde $ 10.000 · id `duolingo-super` · https://www.dctecnology.xyz/p/duolingo-super.html
 - McAfee Antivirus Total Protection · desde $ 45.000 · 2 planes · id `mcafee-antivirus` · https://www.dctecnology.xyz/p/mcafee-antivirus.html
