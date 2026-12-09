@@ -91,11 +91,16 @@ function datosDe(p) {
 const precioEsRevision = (p) => { const d = datosDe(p).desde;
     return Boolean(d) && (p.variantes ?? []).some((v) => /^revisi[oó]n/i.test(String(v.nombre ?? '')) && Number(v.precio) === d); };
 const textoDesde = (p, d) => (precioEsRevision(p) ? ` · revisión ${cop(d)}` : ` desde ${cop(d)}`);
+// 09/12/2026 (director): la gente busca «netflix pantalla»: los planes de streaming que se venden por pantalla llevan
+// en el título y la descripción «Pantalla · 1 dispositivo · N días · precio» (como los primeros resultados de Google)
+const porPantalla = (p) => p.tipo === 'streaming' && (p.variantes ?? []).some((v) => /^pantalla/i.test(String(v.nombre ?? '')));
+const diasDe = (p) => { const m = (p.variantes ?? []).map((v) => String(v.nombre ?? '').match(/(\d+)\s*d[ií]as/i)).find(Boolean); return m ? `${m[1]} días` : ''; };
 
 function descripcionMeta(p) {
     const { desde, cotizable } = datosDe(p);
     const partes = [
-        `${p.nombre}${desde ? textoDesde(p, desde) : ''} en DC Tecnology Colombia.`,
+        porPantalla(p) ? `${p.nombre}: pantalla para 1 dispositivo${diasDe(p) ? ` por ${diasDe(p)}` : ''}${desde ? ` desde ${cop(desde)}` : ''} en DC Tecnology Colombia.`
+            : `${p.nombre}${desde ? textoDesde(p, desde) : ''} en DC Tecnology Colombia.`,
         precioEsRevision(p) ? 'Reparación y repuestos se cotizan; si reparas, la revisión se descuenta.' : '',
         DIGITALES.includes(p.tipo) ? `Entrega en máximo ${WA.ENTREGA_MAX_MIN} min tras validar tu pago.` : cotizable ? 'Cotización sin compromiso.' : 'Envíos a todo el país.',
         CON_GARANTIA.includes(p.tipo) ? `Garantía de ${GARANTIA_DIAS} días.` : '',
@@ -167,7 +172,9 @@ footer{margin-top:40px;padding:24px 0;border-top:1px solid var(--b);color:var(--
 
 function pagina(p) {
     const { desde, desc, cotizable, categoria } = datosDe(p);
-    const titulo = `${p.nombre}${desde ? textoDesde(p, desde) : ''} | ${categoria} en Colombia | DC Tecnology`;
+    const titulo = porPantalla(p)
+        ? `${p.nombre}: Pantalla 1 dispositivo${diasDe(p) ? ` · ${diasDe(p)}` : ''}${desde ? ` · ${cop(desde)}` : ''} | DC Tecnology`
+        : `${p.nombre}${desde ? textoDesde(p, desde) : ''} | ${categoria} en Colombia | DC Tecnology`;
     const descripcion = descripcionMeta(p);
     const pasos = (cotizable ? PASOS.servicio : ['tecnologia', 'variedades'].includes(p.tipo) ? PASOS.tecnologia : PASOS.digital)
         .map((x) => x.replace('el método que elijas', PAGO.texto));
