@@ -349,7 +349,7 @@ if (args.includes('--publicar')) {
     const { cargarEntorno, requerir } = require('./entorno.js');
     const env = cargarEntorno(); requerir(env, ['EVOLUTION_URL', 'EVOLUTION_API_KEY', 'EVOLUTION_INSTANCIA']);
     const EVO = env.EVOLUTION_URL.replace(/\/+$/, ''), INST = env.EVOLUTION_INSTANCIA;
-    const evo = async (ruta, cuerpo, metodo = 'POST') => { const r = await fetch(`${EVO}${ruta}`, { method: metodo, headers: { apikey: env.EVOLUTION_API_KEY, 'Content-Type': 'application/json' }, body: metodo === 'GET' ? undefined : JSON.stringify(cuerpo ?? {}), signal: AbortSignal.timeout(180000) }); const t = await r.text(); if (!r.ok) throw new Error(`Evolution ${r.status}: ${t.slice(0, 200)}`); return t ? JSON.parse(t) : {}; };
+    const evo = async (ruta, cuerpo, metodo = 'POST') => { const r = await fetch(`${EVO}${ruta}`, { method: metodo, headers: { apikey: env.EVOLUTION_API_KEY, 'Content-Type': 'application/json' }, body: metodo === 'GET' ? undefined : JSON.stringify(cuerpo ?? {}), signal: AbortSignal.timeout(900000) }); const t = await r.text(); if (!r.ok) throw new Error(`Evolution ${r.status}: ${t.slice(0, 200)}`); return t ? JSON.parse(t) : {}; };
     const ahora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Bogota' }));
     const hoy = `${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, '0')}-${String(ahora.getDate()).padStart(2, '0')}`;
     const hhmm = `${String(ahora.getHours()).padStart(2, '0')}:${String(ahora.getMinutes()).padStart(2, '0')}`;
@@ -381,12 +381,15 @@ if (args.includes('--publicar')) {
             const guardar = () => { fs.mkdirSync(path.dirname(REGISTRO), { recursive: true }); fs.writeFileSync(REGISTRO, JSON.stringify(hechas, null, 1) + '\n'); };
             const registro = { fecha: p.fecha, k, hora: x.hora, pieza: x.nombre, inicio: new Date().toISOString(), tandas: 0, cortadas: 0 };
             hechas.push(registro); guardar();
-            for (let i = 0; i < lista.length; i += 200) {
+            // Un solo envío con todos los contactos: Evolution lo reparte por dentro con el MISMO id, así es UN estado (en tandas
+            // de 200 se veían 7 copias). Si la conexión se corta a los 5 min, Evolution sigue y se da por enviado.
+            const TANDA = lista.length;
+            for (let i = 0; i < lista.length; i += TANDA) {
                 try {
-                    await evo(`/message/sendStatus/${INST}`, { type: x.tipo === 'imagen' ? 'image' : x.tipo === 'video' ? 'video' : x.tipo, content: `http://127.0.0.1:${servidor.address().port}/${encodeURIComponent(x.f)}`, caption: x.t, statusJidList: lista.slice(i, i + 200) });
+                    await evo(`/message/sendStatus/${INST}`, { type: x.tipo === 'imagen' ? 'image' : x.tipo === 'video' ? 'video' : x.tipo, content: `http://127.0.0.1:${servidor.address().port}/${encodeURIComponent(x.f)}`, caption: x.t, statusJidList: lista.slice(i, i + TANDA) });
                 } catch (e) {
                     if (/Connection Closed|401|403/.test(String(e.message))) throw e; // WhatsApp caído: se ve en el registro y no se repite
-                    registro.cortadas++; console.log(`  ⚠ tanda ${i / 200 + 1} cortada (${String(e.cause?.code ?? e.message).slice(0, 60)}): se da por enviada`);
+                    registro.cortadas++; console.log(`  ⚠ tanda ${i / TANDA + 1} cortada (${String(e.cause?.code ?? e.message).slice(0, 60)}): se da por enviada`);
                 }
                 registro.tandas++; guardar();
             }
