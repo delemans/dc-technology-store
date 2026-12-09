@@ -20,7 +20,8 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { filtrar } = require('./disponibilidad.js');
-const DESTINO = path.join(process.env.USERPROFILE ?? 'C:/Users/dise12', 'Desktop', 'Anuncios DC Tecnology', 'Diciembre 2026');
+const { ANUNCIOS } = await import('./carpeta-anuncios.mjs'); // Escritorio, Escritorio\Desktop u OneDrive (09/12/2026)
+const DESTINO = path.join(ANUNCIOS, 'Diciembre 2026');
 const REGISTRO = path.join(RAIZ, 'herramientas', 'salida', 'diciembre-publicadas.json');
 const args = process.argv.slice(2);
 const PROBAR = args.includes('--probar');

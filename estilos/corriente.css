@@ -496,6 +496,45 @@ html.app-instalada [data-instalar], html.app-instalada #ayuda-ios { display: non
 .humano-card:focus-visible { outline: 3px solid #E03445; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .humano-card img { transition: none; } }
 
+/* v2 (09/12/2026, pedido del director): tarjetas más grandes y la de negocios muestra QUÉ se automatiza
+   (capturas reales del portafolio como pantallas + lista). Celular: una columna; PC: negocios a lo ancho + 2 fotos */
+.humano-grid--v2 { grid-template-columns: 1fr; gap: 18px; }
+.humano-grid--v2 .humano-card { aspect-ratio: 1 / 1; }
+.humano-grid--v2 .humano-txt { padding: 22px; gap: 8px; }
+.humano-grid--v2 .humano-txt b { font-size: clamp(21px, 2.3vw, 27px); }
+.humano-grid--v2 .humano-txt > span { font-size: 14.5px; }
+.humano-grid--v2 .humano-txt em { font-size: 14px; padding: 9px 15px; }
+@media (min-width: 640px) { .humano-grid--v2 { grid-template-columns: 1fr 1fr; } .humano-grid--v2 .humano-card { aspect-ratio: 16 / 11; } }
+
+.humano-card--sistemas { grid-column: 1 / -1; display: grid; aspect-ratio: auto !important; background: linear-gradient(140deg, #0F131B 0%, #18202D 60%, #2A1118 100%); }
+.humano-card--sistemas::after { display: none; }
+.humano-card--sistemas .humano-txt { position: relative; padding: 4px 22px 24px; }
+.sistemas-eyebrow { font: 800 11px/1 Inter, system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #FF8A96; }
+.sistemas-pantallas { position: relative; display: block; height: 240px; }
+.sistemas-pantalla { position: absolute; display: block; overflow: hidden; border-radius: 12px; background: #0B0E14;
+    box-shadow: 0 22px 44px -12px rgb(0 0 0 / .6), 0 0 0 1px rgb(255 255 255 / .1); transition: transform .6s cubic-bezier(.2, .7, .1, 1); }
+.sistemas-pantalla i { display: block; height: 16px; background: #1E2531;
+    background-image: radial-gradient(circle at 10px 8px, #E03445 3px, transparent 3.5px), radial-gradient(circle at 21px 8px, #F2B33D 3px, transparent 3.5px), radial-gradient(circle at 32px 8px, #3DBE6E 3px, transparent 3.5px); }
+.humano-card .sistemas-pantalla img { position: static; display: block; width: 100%; height: auto; z-index: auto; transform: none; }
+.sistemas-pantalla--a { left: 5%; top: 22px; width: 76%; transform: rotate(-2deg); }
+.sistemas-pantalla--b { right: 4%; top: 118px; width: 62%; transform: rotate(2.5deg); }
+.humano-card--sistemas:hover .sistemas-pantalla--a, .humano-card--sistemas:focus-visible .sistemas-pantalla--a { transform: rotate(-1deg) translateY(-4px); }
+.humano-card--sistemas:hover .sistemas-pantalla--b, .humano-card--sistemas:focus-visible .sistemas-pantalla--b { transform: rotate(1.5deg) translateY(-4px); }
+.sistemas-lista { display: grid; gap: 8px; margin: 4px 0 2px; }
+.sistemas-lista > span { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #fff; }
+.sistemas-lista i { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; font-size: 13px; background: rgb(255 255 255 / .08); color: #FF8A96; }
+@media (min-width: 640px) {
+    .sistemas-lista { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+}
+@media (min-width: 900px) {
+    .humano-card--sistemas { grid-template-columns: 1fr 1.1fr; min-height: 400px; align-items: center; }
+    .humano-card--sistemas .humano-txt { padding: 34px; order: -1; }
+    .sistemas-pantallas { height: 100%; min-height: 400px; }
+    .sistemas-pantalla--a { top: 36px; width: 72%; }
+    .sistemas-pantalla--b { top: auto; bottom: 32px; width: 60%; }
+}
+@media (prefers-reduced-motion: reduce) { .sistemas-pantalla { transition: none; } }
+
 /* ---------- Movimiento con propósito (25/10/2026): en vivo, titular, botones y títulos. Respeta «reducir movimiento» ---------- */
 .en-vivo { display: inline-flex; align-items: center; gap: 8px; margin-right: 8px; padding: 6px 12px; border-radius: 999px; font: 700 11px/1 Inter, system-ui, sans-serif;
     color: #047857; background: rgb(16 185 129 / .1); box-shadow: inset 0 0 0 1px rgb(16 185 129 / .3); white-space: nowrap; }

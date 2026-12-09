@@ -7,9 +7,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REGLA } from './precios-margen.mjs';
+import { ANUNCIOS } from './carpeta-anuncios.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DESTINO = path.join(process.env.USERPROFILE ?? 'C:/Users/dise12', 'Desktop', 'Anuncios DC Tecnology', 'Diciembre 2026', 'PLAN FINANCIERO DICIEMBRE 2026.html');
+const DESTINO = path.join(ANUNCIOS, 'Diciembre 2026', 'PLAN FINANCIERO DICIEMBRE 2026.html');
 const d = JSON.parse(fs.readFileSync(path.join(RAIZ, 'herramientas', 'salida', 'precios-con-margen.json'), 'utf8'));
 const cop = (v) => `$${Math.round(v).toLocaleString('es-CO')}`;
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');

@@ -124,6 +124,12 @@ const $ = (id) => document.getElementById(id);
 // Orden del catálogo (se recuerda en este navegador)
 function leerOrden() { try { return localStorage.getItem('dc_orden') || 'relevancia'; } catch { return 'relevancia'; } }
 const precioDesde = (p) => { const v = (p.variantes ?? []).map((x) => Number(x.precio)).filter((n) => n > 0); return v.length ? Math.min(...v) : 0; };
+// 09/12/2026 (director): en reparación SOLO la revisión tiene precio fijo; la reparación y los repuestos se cotizan
+// según cada orden. Si el precio que se muestra (el más bajo) es el de una «Revisión…», se dice «Revisión $25.000»,
+// nunca «Desde $25.000» (parecía que reparar costaba eso). Ojo: las opciones a cotizar no vienen de la base
+// (aplicarPreciosBase las quita), así que no se exige que estén.
+const esRevision = (v) => /^revisi[oó]n/i.test(String(v?.nombre ?? '')) && Number(v?.precio) > 0;
+const precioEsRevision = (p) => { const d = precioDesde(p ?? {}); return d > 0 && (p?.variantes ?? []).some((v) => esRevision(v) && Number(v.precio) === d); };
 function ordenar(lista, orden) {
     if (orden === 'relevancia') return lista;
     const copia = [...lista];
@@ -583,7 +589,8 @@ function pintarServicioHumano() {
     document.querySelectorAll('[data-precio-servicio]').forEach((el) => {
         const p = estado.productos.find((x) => x.id === el.dataset.precioServicio);
         const precios = (p?.variantes ?? []).map((v) => Number(v.precio)).filter((n) => n > 0);
-        el.textContent = precios.length ? `Desde ${formatearPrecio(Math.min(...precios))}` : 'Cotización por WhatsApp';
+        el.textContent = !precios.length ? 'Cotización por WhatsApp'
+            : `${precioEsRevision(p) ? 'Revisión' : 'Desde'} ${formatearPrecio(Math.min(...precios))}`;
     });
 }
 
@@ -612,6 +619,7 @@ function crearTarjeta(prod) {
     const descuento = anterior > Number(base.precio) && Number(base.precio) > 0
         ? Math.round(((anterior - base.precio) / anterior) * 100) : 0;
     const cotizacion = desde === 0;
+    const revision = !cotizacion && precioEsRevision(prod);
 
     const tarjeta = document.createElement('article');
     // Digitales = logos de marca (marco compacto); tecnología y servicios = fotos (marco más alto)
@@ -619,7 +627,7 @@ function crearTarjeta(prod) {
 
     tarjeta.className = `tarjeta-3d group relative overflow-hidden rounded-3xl p-4 flex flex-col cursor-pointer${prod.agotado ? ' agotada' : ''}`;
     tarjeta.tabIndex = 0;
-    tarjeta.setAttribute('aria-label', `${prod.nombre}, ${cotizacion ? 'a cotizar' : `desde ${formatearPrecio(desde)}`}`);
+    tarjeta.setAttribute('aria-label', `${prod.nombre}, ${cotizacion ? 'a cotizar' : revision ? `revisión ${formatearPrecio(desde)}; reparación y repuestos a cotizar` : `desde ${formatearPrecio(desde)}`}`);
     tarjeta.innerHTML = `
         <div class="brillo pointer-events-none absolute inset-0"></div>
         ${descuento ? `<span class="insignia-desc absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-gradient-to-br from-dcNeon to-dcNeonDark text-[10px] font-black shadow-[0_0_14px_rgba(255,42,95,.6)]">-${descuento}%</span>` : ''}
@@ -632,7 +640,7 @@ function crearTarjeta(prod) {
         <div class="mt-2.5 flex flex-wrap gap-1.5">${insignias(prod).slice(0, 2).map(htmlInsignia).join('')}</div>
         <div class="mt-auto pt-4 border-t border-white/[0.06] flex items-end justify-between gap-3">
             <div class="min-w-0">
-                <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-neutral-500">${cotizacion ? 'Precio' : precios.length > 1 ? 'Desde' : 'Precio'}</p>
+                <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-neutral-500">${cotizacion ? 'Precio' : revision ? 'Revisión' : precios.length > 1 ? 'Desde' : 'Precio'}</p>
                 <p class="mt-1 font-tech text-[22px] font-black text-white leading-none tracking-tight">${cotizacion ? 'A cotizar' : formatearPrecio(desde)}</p>
                 ${descuento && Number(base.precio) === desde ? `<p class="mt-1 text-[11px] text-neutral-500"><span class="line-through">${formatearPrecio(anterior)}</span> <span class="ml-1 font-bold text-emerald-300">Ahorras ${formatearPrecio(anterior - base.precio)}</span></p>` : ''}
             </div>
@@ -931,7 +939,7 @@ function actualizarTotal() {
 
     const cotizable = esCotizable(producto);
     $('modal-price').innerHTML = t.unitario === 0 ? 'A cotizar'
-        : `${cotizable ? '<span class="text-sm text-neutral-400 font-semibold mr-1">Desde</span>' : ''}${formatearPrecio(t.total)}`;
+        : `${cotizable && !esRevision(estado.seleccion.variante) ? '<span class="text-sm text-neutral-400 font-semibold mr-1">Desde</span>' : ''}${formatearPrecio(t.total)}`;
 
     const ahorroLista = t.anterior > t.unitario && t.unitario > 0 ? (t.anterior - t.unitario) * cantidad : 0;
     $('modal-old-price').hidden = !(ahorroLista || t.descuentoCupon);

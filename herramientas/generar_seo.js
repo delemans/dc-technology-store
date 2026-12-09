@@ -86,10 +86,17 @@ function datosDe(p) {
     return { precios, desde, desc, cotizable: COTIZABLES.includes(p.tipo), categoria: CATEGORIAS[p.tipo] ?? 'Productos' };
 }
 
+// 09/12/2026 (director): en reparación SOLO la revisión tiene precio fijo; reparación y repuestos se cotizan según
+// cada orden → «revisión $25.000», nunca «desde $25.000» (mismo criterio que app.js → precioEsRevision)
+const precioEsRevision = (p) => { const d = datosDe(p).desde;
+    return Boolean(d) && (p.variantes ?? []).some((v) => /^revisi[oó]n/i.test(String(v.nombre ?? '')) && Number(v.precio) === d); };
+const textoDesde = (p, d) => (precioEsRevision(p) ? ` · revisión ${cop(d)}` : ` desde ${cop(d)}`);
+
 function descripcionMeta(p) {
     const { desde, cotizable } = datosDe(p);
     const partes = [
-        `${p.nombre}${desde ? ` desde ${cop(desde)}` : ''} en DC Tecnology Colombia.`,
+        `${p.nombre}${desde ? textoDesde(p, desde) : ''} en DC Tecnology Colombia.`,
+        precioEsRevision(p) ? 'La reparación y los repuestos se cotizan según cada equipo.' : '',
         DIGITALES.includes(p.tipo) ? `Entrega en máximo ${WA.ENTREGA_MAX_MIN} min tras validar tu pago.` : cotizable ? 'Cotización sin compromiso.' : 'Envíos a todo el país.',
         CON_GARANTIA.includes(p.tipo) ? `Garantía de ${GARANTIA_DIAS} días.` : '',
         `Paga con ${PAGO.texto}.`,
@@ -160,7 +167,7 @@ footer{margin-top:40px;padding:24px 0;border-top:1px solid var(--b);color:var(--
 
 function pagina(p) {
     const { desde, desc, cotizable, categoria } = datosDe(p);
-    const titulo = `${p.nombre}${desde ? ` desde ${cop(desde)}` : ''} | ${categoria} en Colombia | DC Tecnology`;
+    const titulo = `${p.nombre}${desde ? textoDesde(p, desde) : ''} | ${categoria} en Colombia | DC Tecnology`;
     const descripcion = descripcionMeta(p);
     const pasos = (cotizable ? PASOS.servicio : ['tecnologia', 'variedades'].includes(p.tipo) ? PASOS.tecnologia : PASOS.digital)
         .map((x) => x.replace('el método que elijas', PAGO.texto));
@@ -308,7 +315,7 @@ ${ld.map((o) => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).
 <h1>${esc(meta.h1)}</h1>
 <p class="intro">${esc(meta.intro)}</p>
 <nav class="cats" aria-label="Categorías">${tipos.map((t) => `<a href="${urlCategoria(t)}"${t === tipo ? ' aria-current="page"' : ''}>${esc(CATEGORIAS[t])}</a>`).join('')}</nav>
-<div class="grilla">${lista.map((p) => { const d = datosDe(p).desde; return `<a href="${urlProducto(p)}"><div class="vitrina"><img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" width="200" height="200" loading="lazy" decoding="async"></div><b>${esc(p.nombre)}</b>${d ? `<span>${COTIZABLES.includes(p.tipo) ? 'Desde ' : (p.variantes ?? []).length > 1 ? 'Desde ' : ''}${cop(d)}</span>` : '<span>A cotizar</span>'}</a>`; }).join('')}</div>
+<div class="grilla">${lista.map((p) => { const d = datosDe(p).desde; return `<a href="${urlProducto(p)}"><div class="vitrina"><img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" width="200" height="200" loading="lazy" decoding="async"></div><b>${esc(p.nombre)}</b>${d ? `<span>${precioEsRevision(p) ? 'Revisión ' : COTIZABLES.includes(p.tipo) ? 'Desde ' : (p.variantes ?? []).length > 1 ? 'Desde ' : ''}${cop(d)}</span>` : '<span>A cotizar</span>'}</a>`; }).join('')}</div>
 <section class="bloque"><h2>Preguntas frecuentes</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 </main>
 <footer><div class="envoltura">© ${new Date().getFullYear()} DC Tecnology · ${esc(WA.HORARIO)} · <a href="${SITIO}/portal.html">Rastrear mi pedido</a> · <a href="${SITIO}/">Tienda</a><br><a href="${SITIO}/legal/terminos.html">Términos</a> · <a href="${SITIO}/legal/privacidad.html">Datos personales</a> · <a href="${SITIO}/legal/garantias.html">Garantías y devoluciones</a> · Las marcas de terceros pertenecen a sus titulares.</div></footer>

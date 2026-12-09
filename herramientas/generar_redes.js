@@ -11,7 +11,12 @@ const fs = require('fs');
 const path = require('path');
 const RAIZ = path.resolve(__dirname, '..');
 const plan = JSON.parse(fs.readFileSync(path.join(RAIZ, 'herramientas', 'estados-plan.json'), 'utf8'));
-const ESCRITORIO = 'C:/Users/dise12/Desktop/Anuncios DC Tecnology';
+// Misma búsqueda que carpeta-anuncios.mjs (este archivo es CommonJS): Escritorio, Escritorio\Desktop u OneDrive (09/12/2026)
+const ESCRITORIO = (() => {
+    const perfil = process.env.USERPROFILE ?? 'C:/Users/dise12';
+    const c = [['Desktop'], ['Desktop', 'Desktop'], ['OneDrive', 'Desktop'], ['OneDrive', 'Escritorio']].map((x) => path.join(perfil, ...x, 'Anuncios DC Tecnology'));
+    return c.find((d) => fs.existsSync(d)) ?? c[0];
+})();
 
 const TITULOS = {
     'srv-mantenimiento': 'Mantenimiento de computadores en Colombia 🛠️',

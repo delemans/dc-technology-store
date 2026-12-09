@@ -19,9 +19,10 @@ import { hablar, wav, SR as SR_VOZ } from './voz-gemini.mjs';
 import { transcribir, parecido } from './transcribir.mjs';
 import { guionesNuevos } from './videos-diciembre-nuevos.mjs';
 import { leerRanking, ordenRotacion, productosDelDia } from './rotacion-diciembre.mjs';
+import { ANUNCIOS } from './carpeta-anuncios.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DESTINO = path.join(process.env.USERPROFILE ?? 'C:/Users/dise12', 'Desktop', 'Anuncios DC Tecnology', 'Diciembre 2026');
+const DESTINO = path.join(ANUNCIOS, 'Diciembre 2026'); // Escritorio, Escritorio\Desktop u OneDrive (09/12/2026)
 const CARPETA = path.join(DESTINO, 'Videos 1080x1920');
 const TMP = path.join(RAIZ, 'herramientas', 'salida', `diciembre-video-${process.pid}`); // una por ejecución: dos corridas a la vez no se pisan
 const FPS = 30;

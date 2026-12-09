@@ -20,10 +20,11 @@ import { spawn, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { leerRanking, ordenRotacion, productosDelDia, pesoDe } from './rotacion-diciembre.mjs';
+import { ANUNCIOS, rutaAnuncio } from './carpeta-anuncios.mjs';
 
 const require = createRequire(import.meta.url);
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DESTINO = path.join(process.env.USERPROFILE ?? 'C:/Users/dise12', 'Desktop', 'Anuncios DC Tecnology', 'Diciembre 2026');
+const DESTINO = path.join(ANUNCIOS, 'Diciembre 2026');
 const PAQUETE = path.join(DESTINO, 'Paquete diario');
 const PROMOS = path.join(DESTINO, 'Promociones 1080x1350');
 const CUENTA = path.join(DESTINO, 'Cuenta regresiva 1080x1920');
@@ -359,7 +360,8 @@ if (args.includes('--publicar')) {
     if (estado?.instance?.state !== 'open') { console.log(`WhatsApp no está conectado (${estado?.instance?.state}): no se publica. Vincúlalo con node herramientas/vincular-whatsapp.mjs`); process.exit(1); }
     const hechas = fs.existsSync(REGISTRO) ? JSON.parse(fs.readFileSync(REGISTRO, 'utf8')) : [];
     const todas = args.includes('--todo');
-    const armado = (() => { try { return JSON.parse(fs.readFileSync(MANIFIESTO, 'utf8'))[p.fecha]; } catch { return null; } })() ?? piezas(p);
+    // rutaAnuncio: el plan pudo armarse con la carpeta del perfil anterior (09/12/2026)
+    const armado = ((() => { try { return JSON.parse(fs.readFileSync(MANIFIESTO, 'utf8'))[p.fecha]; } catch { return null; } })() ?? piezas(p)).map((x) => ({ ...x, f: rutaAnuncio(x.f) }));
     const toca = armado.filter((x, k) => (todas || x.hora <= hhmm) && !hechas.some((h) => h.fecha === p.fecha && h.k === k));
     if (!toca.length) { console.log(`Nada pendiente a las ${hhmm} (${p.fecha}).`); process.exit(0); }
     const contactos = await evo(`/chat/findContacts/${INST}`, {});

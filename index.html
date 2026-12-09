@@ -75,14 +75,14 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://dctecnology.xyz/#sitio","name":"DC Tecnology","url":"https://dctecnology.xyz/","inLanguage":"es-CO","publisher":{"@id":"https://dctecnology.xyz/#organizacion"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://dctecnology.xyz/?buscar={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 
     <!-- Estilos compilados con Tailwind (npm run css): sin CDN de desarrollo -->
-    <link rel="stylesheet" href="estilos/tailwind.css?v=202612091349">
+    <link rel="stylesheet" href="estilos/tailwind.css?v=202612091818">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
     <!-- Tema claro/oscuro (antes de pintar, sin destello) -->
-    <script src="tema.js?v=202612091349"></script>
-    <link rel="stylesheet" href="tema.css?v=202612091349">
+    <script src="tema.js?v=202612091818"></script>
+    <link rel="stylesheet" href="tema.css?v=202612091818">
     <!-- Carrito, combos y pago web: mismos estilos que el portal (carrito.js) -->
-    <link rel="stylesheet" href="estilos/cliente.css?v=202612091349">
+    <link rel="stylesheet" href="estilos/cliente.css?v=202612091818">
     <style>
         html { -webkit-tap-highlight-color: transparent; }
         [hidden] { display: none !important; }
@@ -269,13 +269,13 @@
         }
     </style>
     <!-- Estilo corporativo (va de último: recalibra colores y apaga efectos neón) -->
-    <link rel="stylesheet" href="estilos/profesional.css?v=202612091349">
-    <link rel="stylesheet" href="estilos/corriente.css?v=202612091349">
-    <link rel="stylesheet" href="estilos/navidad.css?v=202612091349">
-    <link rel="stylesheet" href="estilos/nova.css?v=202612091349">
+    <link rel="stylesheet" href="estilos/profesional.css?v=202612091818">
+    <link rel="stylesheet" href="estilos/corriente.css?v=202612091818">
+    <link rel="stylesheet" href="estilos/navidad.css?v=202612091818">
+    <link rel="stylesheet" href="estilos/nova.css?v=202612091818">
 </head>
 <body class="bg-dcDarkBg text-white min-h-screen flex flex-col font-sans antialiased selection:bg-dcRed/40">
-    <script src="intro.js?v=202612091349"></script>
+    <script src="intro.js?v=202612091818"></script>
     <a href="#contenido" class="saltar">Saltar al contenido</a>
     <div class="mesh" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="bg-grid fixed inset-0 pointer-events-none" aria-hidden="true"></div>
@@ -501,18 +501,35 @@
                 </div>
                 <a href="#servicios" class="btn-cyber inline-flex items-center gap-2 min-h-[44px] px-4 rounded-2xl bg-white/[0.04] ring-1 ring-white/10 text-sm font-bold">Ver servicios <i class="fa-solid fa-arrow-right"></i></a>
             </div>
-            <div class="humano-grid">
+            <!-- 09/12/2026 (director): imágenes más grandes y que se vea QUÉ se automatiza y desarrolla: la tarjeta de negocios
+                 usa capturas reales del portafolio (#desarrollos: Gestor Pro y POS para bares) y lista lo que se hace -->
+            <div class="humano-grid humano-grid--v2">
+                <button type="button" class="humano-card humano-card--sistemas" data-servicio="servicio-automatizaciones-negocios">
+                    <span class="sistemas-pantallas" aria-hidden="true">
+                        <span class="sistemas-pantalla sistemas-pantalla--a"><i></i><img src="img/portafolio/finanzas.webp" alt="" width="1200" height="814" loading="lazy" decoding="async"></span>
+                        <span class="sistemas-pantalla sistemas-pantalla--b"><i></i><img src="img/portafolio/pos-bar.webp" alt="" width="1200" height="534" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="humano-txt">
+                        <small class="sistemas-eyebrow">Desarrollo y automatización</small>
+                        <b>Soluciones para tu negocio</b>
+                        <span>Sistemas reales que ya hicimos, como un gestor financiero y un POS para bares. Tú nos cuentas el proceso y lo convertimos en un sistema.</span>
+                        <span class="sistemas-lista" role="list" aria-label="Lo que automatizamos y desarrollamos">
+                            <span role="listitem"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Dashboards de ventas y gastos</span>
+                            <span role="listitem"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Control de inventarios</span>
+                            <span role="listitem"><i class="fa-solid fa-cash-register" aria-hidden="true"></i> Sistemas para bares y supermercados</span>
+                            <span role="listitem"><i class="fa-solid fa-table-cells" aria-hidden="true"></i> Macros y reportes automáticos</span>
+                            <span role="listitem"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Catálogo web con bot de WhatsApp</span>
+                        </span>
+                        <em data-precio-servicio="servicio-automatizaciones-negocios">Cotización por WhatsApp</em>
+                    </span>
+                </button>
                 <button type="button" class="humano-card" data-servicio="servicio-mantenimiento-computadores">
                     <img src="img/servicios/mantenimiento.jpg" alt="Técnico revisando una tarjeta electrónica" width="800" height="560" loading="lazy" decoding="async">
                     <span class="humano-txt"><b>Mantenimiento</b><span>Limpieza interna, revisión del software y cambio de pasta térmica.</span><em data-precio-servicio="servicio-mantenimiento-computadores">Desde —</em></span>
                 </button>
                 <button type="button" class="humano-card" data-servicio="servicio-reparacion-repuestos">
                     <img src="img/servicios/reparacion.jpg" alt="Ingeniera trabajando en un laboratorio de electrónica" width="800" height="560" loading="lazy" decoding="async">
-                    <span class="humano-txt"><b>Reparación y repuestos</b><span>Escritorio y portátiles. Nos cuentas la falla y te cotizamos.</span><em data-precio-servicio="servicio-reparacion-repuestos">Cotización por WhatsApp</em></span>
-                </button>
-                <button type="button" class="humano-card" data-servicio="servicio-automatizaciones-negocios">
-                    <img src="img/servicios/negocios.jpg" alt="Pago en el mostrador de un pequeño negocio" width="800" height="560" loading="lazy" decoding="async">
-                    <span class="humano-txt"><b>Soluciones para tu negocio</b><span>Inventarios, sistemas para bares y supermercados, tableros y catálogo con bot.</span><em data-precio-servicio="servicio-automatizaciones-negocios">Cotización por WhatsApp</em></span>
+                    <span class="humano-txt"><b>Reparación y repuestos</b><span>Escritorio y portátiles. La revisión tiene precio fijo; la reparación y los repuestos se cotizan según cada equipo.</span><em data-precio-servicio="servicio-reparacion-repuestos">Cotización por WhatsApp</em></span>
                 </button>
             </div>
         </section>
@@ -536,7 +553,7 @@
                 <button type="button" class="serv-card" data-servicio="servicio-reparacion-repuestos">
                     <span class="serv-card__icono"><i class="fa-solid fa-screwdriver-wrench"></i></span>
                     <span class="serv-card__titulo">Reparación y repuestos</span>
-                    <span class="serv-card__texto">Diagnóstico y reparación de equipos de escritorio y portátiles, y venta de repuestos.</span>
+                    <span class="serv-card__texto">Revisión del equipo con precio fijo. La reparación y los repuestos se cotizan según lo que tenga cada equipo.</span>
                     <span class="serv-card__ir">Ver detalle <i class="fa-solid fa-arrow-right"></i></span>
                 </button>
                 <button type="button" class="serv-card" data-servicio="servicio-instalacion-so-licenciamiento">
@@ -1032,23 +1049,23 @@
     <div id="toasts" class="fixed z-[60] left-4 right-24 sm:right-auto bottom-[max(1rem,env(safe-area-inset-bottom))] flex flex-col items-start gap-2 pointer-events-none" aria-live="polite"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous"></script>
-    <script src="vistas.js?v=202612091349"></script>
-    <script src="plantillas-whatsapp.js?v=202612091349"></script>
-    <script src="ui.js?v=202612091349"></script>
-    <script src="app.js?v=202612091349"></script>
-    <script src="tienda-carrito.js?v=202612091349"></script>
-    <script src="carrito.js?v=202612091349"></script>
-    <script src="sesion.js?v=202612091349"></script>
-    <script src="soporte.js?v=202612091349"></script>
-    <script src="pedidos-tienda.js?v=202612091349"></script>
-    <script src="efectos.js?v=202612091349"></script>
-    <script src="marcas.js?v=202612091349"></script>
-    <script src="portafolio.js?v=202612091349"></script>
-    <script src="copiloto.js?v=202612091349"></script>
-    <script src="app-instalable.js?v=202612091349"></script>
-    <script src="detalles.js?v=202612091349"></script>
-    <script src="navidad.js?v=202612091349"></script>
-    <script src="nova.js?v=202612091349"></script>
+    <script src="vistas.js?v=202612091818"></script>
+    <script src="plantillas-whatsapp.js?v=202612091818"></script>
+    <script src="ui.js?v=202612091818"></script>
+    <script src="app.js?v=202612091818"></script>
+    <script src="tienda-carrito.js?v=202612091818"></script>
+    <script src="carrito.js?v=202612091818"></script>
+    <script src="sesion.js?v=202612091818"></script>
+    <script src="soporte.js?v=202612091818"></script>
+    <script src="pedidos-tienda.js?v=202612091818"></script>
+    <script src="efectos.js?v=202612091818"></script>
+    <script src="marcas.js?v=202612091818"></script>
+    <script src="portafolio.js?v=202612091818"></script>
+    <script src="copiloto.js?v=202612091818"></script>
+    <script src="app-instalable.js?v=202612091818"></script>
+    <script src="detalles.js?v=202612091818"></script>
+    <script src="navidad.js?v=202612091818"></script>
+    <script src="nova.js?v=202612091818"></script>
 
 </body>
 </html>
