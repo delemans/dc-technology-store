@@ -16,6 +16,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import './asegurar-git.mjs'; // git aunque no esté en el PATH (perfil nuevo de Windows, 09/12/2026)
 
 const require = createRequire(import.meta.url);
 const { RAIZ, cargarEntorno } = require('./entorno.js');

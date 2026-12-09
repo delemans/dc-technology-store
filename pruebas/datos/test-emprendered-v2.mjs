@@ -26,6 +26,10 @@ ok(carg.tipo === 'tecnologia' && carg.oculto === true && carg.variantes[0].preci
 const sql = m.generarSql(t, '2026-10-19');
 ok(sql.includes('"categoria":"HOGAR"') && sql.includes('proveedor_categorias') && !sql.includes('create or replace function public.sincronizar_proveedor'), 'el SQL generado manda la categoría y exige wo-047 (no redefine la función)');
 
+// Descripción corta que ya trae HTML (09/12/2026: quedaba <p><p>…</p></p> con \r\n\t)
+ok(m.parrafoCorto('<p>Luz LED.</p>\r\n\t<ul>\r\n\t<li>USB</li></ul>') === '<p>Luz LED.</p> <ul> <li>USB</li></ul>', 'corta con HTML: se limpia y no se envuelve otra vez');
+ok(m.parrafoCorto('Carga rápida 20W') === '<p>Carga rápida 20W</p>' && m.parrafoCorto('') === '' && m.parrafoCorto(null) === '', 'corta en texto plano: un solo <p>; vacía: nada');
+
 // productos.json publicado: ocultos marcados
 const productos = JSON.parse(fs.readFileSync(`${RAIZ}/productos.json`, 'utf8'));
 const er = productos.filter((p) => p.id.startsWith('er-'));

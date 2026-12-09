@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 const BASE = process.argv[2] ?? 'http://localhost:5599';
 const PUERTO = 9700 + Math.floor(Math.random() * 100);
-const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PUERTO}`, `--user-data-dir=${process.env.TEMP}/pn-${PUERTO}`, 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', '--disable-extensions', `--remote-debugging-port=${PUERTO}`, `--user-data-dir=${process.env.TEMP}/pn-${PUERTO}`, 'about:blank'], { stdio: 'ignore' });
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 let lista; for (let i = 0; i < 50; i++) { try { lista = await (await fetch(`http://127.0.0.1:${PUERTO}/json/list`)).json(); if (lista.some((t) => t.type === 'page')) break; } catch {} await esperar(200); }
 const ws = new WebSocket(lista.find((t) => t.type === 'page').webSocketDebuggerUrl); await new Promise((r) => ws.addEventListener('open', r, { once: true }));

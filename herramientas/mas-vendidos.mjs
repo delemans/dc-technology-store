@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import './asegurar-git.mjs'; // git aunque no esté en el PATH (perfil nuevo de Windows, 09/12/2026)
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SALIDA = path.join(RAIZ, 'herramientas', 'mas-vendidos.json');

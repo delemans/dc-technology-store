@@ -183,6 +183,13 @@ export const limpiarHtml = (html) => String(html ?? '')
     .replace(/<(p|li|strong|b|em)>\s*(&nbsp;|\s)*<\/\1>/gi, '')
     .replace(/\s+/g, ' ').trim();
 
+// Descripción corta del proveedor como HTML: a veces ya trae <p>, saltos y tabulaciones (09/12/2026: 357 productos
+// quedaban con <p><p>…</p></p>); se limpia y solo se envuelve en <p> si es texto plano
+export const parrafoCorto = (texto) => {
+    const t = limpiarHtml(texto);
+    return !t ? '' : /^<(p|ul)>/.test(t) ? t : `<p>${t}</p>`;
+};
+
 // Cero datos inventados: cada número del texto nuevo debe existir en el del proveedor
 export function validarIa(p, r) {
     const fuente = fuenteIa(p).replace(/[.,]/g, '');
@@ -225,7 +232,7 @@ export async function enriquecer(datos, { env = {}, limite = Infinity, concurren
         const c = cache[p.id];
         p.texto_ia = Boolean(c && !c.rechazo && c.hash === hash(fuenteIa(p)));
         p.descripcion_corta_dc = p.texto_ia ? c.corta : p.descripcion_corta;
-        p.descripcion_dc = p.texto_ia ? c.larga : limpiarHtml(p.descripcion) || (p.descripcion_corta ? `<p>${p.descripcion_corta}</p>` : '');
+        p.descripcion_dc = p.texto_ia ? c.larga : limpiarHtml(p.descripcion) || parrafoCorto(p.descripcion_corta);
     }
     return { ...cuenta, pendientes: pendientes.length, fatal: fatal?.message ?? null };
 }
@@ -298,7 +305,7 @@ export function productosTienda(datos, conservar = new Set()) {
             ...(marcaDe(p.nombre) ? { marca: marcaDe(p.nombre) } : {}),
             nombre: nombreBonito(p.nombre),
             imagen: p.imagenes[0],
-            descripcion: p.descripcion_dc ?? (limpiarHtml(p.descripcion) || (p.descripcion_corta ? `<p>${p.descripcion_corta}</p>` : '')),
+            descripcion: p.descripcion_dc ?? (limpiarHtml(p.descripcion) || parrafoCorto(p.descripcion_corta)),
             variantes: [{ nombre: 'Unidad', precio: precioVenta(p.costo), precio_anterior: null }],
             existencias: p.stock, // unidades que le quedan al proveedor (la base las actualiza cada 6 h)
             ...(p.stock > 0 ? {} : { agotado: true }),
