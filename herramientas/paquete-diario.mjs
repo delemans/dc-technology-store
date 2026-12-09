@@ -28,6 +28,7 @@ const PAQUETE = path.join(DESTINO, 'Paquete diario');
 const PROMOS = path.join(DESTINO, 'Promociones 1080x1350');
 const CUENTA = path.join(DESTINO, 'Cuenta regresiva 1080x1920');
 const REGISTRO = path.join(RAIZ, 'herramientas', 'salida', 'paquete-publicado.json');
+const MANIFIESTO = path.join(RAIZ, 'herramientas', 'salida', 'paquete-plan.json'); // lo armado = lo publicado
 const args = process.argv.slice(2);
 const cop = (v) => `$${Number(v).toLocaleString('es-CO')}`;
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -255,7 +256,26 @@ function especialDelDia(fecha, salto = 0) {
     const pref = LISTOS.find((e) => e.id === TURNOS[n]); if (pref && !salto) return pref;
     const rota = LISTOS.filter((e) => e.id !== TURNOS[n] && !['Y3', 'P1'].includes(e.id) && (!/^N/.test(e.id) || fecha <= '2026-12-25')); return rota.length ? rota[(n * 3 + salto) % rota.length] : pref;
 }
+// 09/12/2026 (director): hasta el lanzamiento del lunes 14, PRIMERO inducción (P) e instrucciones (E): 10:00, 12:30 y
+// 19:30 son videos de presentación/instrucción y a las 21:00 «Cómo comprar». El 14: recorrido P4 y la oferta (festivo).
+const PREVIO = {
+    '2026-12-09': ['P3', 'E1', 'E2'], '2026-12-10': ['P1', 'E7', 'E10'], '2026-12-11': ['P3', 'E4', 'E6'],
+    '2026-12-12': ['P1', 'E5', 'E3'], '2026-12-13': ['P3', 'E9', 'E8'], '2026-12-14': ['P4', null, 'E1'],
+};
 function piezas(p) {
+    const previo = PREVIO[p.fecha];
+    if (previo) {
+        const base = conEspecial(p);
+        const esp = (id) => LISTOS.find((e) => e.id === id);
+        const como = PROMO.find((x) => x.info === 'pasos');
+        return base.map((x) => {
+            const id = x.hora === '10:00' ? previo[0] : x.hora === '12:30' ? previo[1] : x.hora === '19:30' ? previo[2] : null;
+            const e = id && esp(id);
+            if (e) return { hora: x.hora, tipo: 'video', f: e.f, nombre: e.nombre, t: `${e.t}\n\n🛒 ${WEB}\n💬 WhatsApp ${WA}` };
+            if (x.hora === '21:00' && como) return { hora: '21:00', tipo: 'imagen', f: path.join(PROMOS, 'como-comprar.jpg'), t: textoPromo(como), nombre: 'Cómo comprar' };
+            return x;
+        });
+    }
     const lista = conEspecial(p); if (p.fase !== 'productos' || p.fecha < '2026-12-01') return lista;
     // Un video que aún no se ha generado (cupo de voz) se cubre con uno especial ya listo: ningún turno queda vacío
     const usados = new Set(lista.map((x) => x.f));
@@ -339,7 +359,8 @@ if (args.includes('--publicar')) {
     if (estado?.instance?.state !== 'open') { console.log(`WhatsApp no está conectado (${estado?.instance?.state}): no se publica. Vincúlalo con node herramientas/vincular-whatsapp.mjs`); process.exit(1); }
     const hechas = fs.existsSync(REGISTRO) ? JSON.parse(fs.readFileSync(REGISTRO, 'utf8')) : [];
     const todas = args.includes('--todo');
-    const toca = piezas(p).filter((x, k) => (todas || x.hora <= hhmm) && !hechas.some((h) => h.fecha === p.fecha && h.k === k));
+    const armado = (() => { try { return JSON.parse(fs.readFileSync(MANIFIESTO, 'utf8'))[p.fecha]; } catch { return null; } })() ?? piezas(p);
+    const toca = armado.filter((x, k) => (todas || x.hora <= hhmm) && !hechas.some((h) => h.fecha === p.fecha && h.k === k));
     if (!toca.length) { console.log(`Nada pendiente a las ${hhmm} (${p.fecha}).`); process.exit(0); }
     const contactos = await evo(`/chat/findContacts/${INST}`, {});
     const lista = [...new Set((Array.isArray(contactos) ? contactos : []).filter((c) => c.pushName && /^\d{8,15}@s\.whatsapp\.net$/.test(c.remoteJid ?? '')).map((c) => c.remoteJid))];
@@ -351,7 +372,7 @@ if (args.includes('--publicar')) {
     await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
     try {
         for (const x of toca) {
-            const k = piezas(p).findIndex((y) => y.f === x.f);
+            const k = armado.findIndex((y) => y.f === x.f);
             if (!fs.existsSync(x.f)) { console.log(`⚠ falta ${x.f}: genera primero el paquete`); continue; }
             // 09/12/2026: con 1.250 contactos un solo envío pasaba de 5 min y Evolution cortaba (ECONNRESET): tandas de 200
             // (cada contacto está en una sola tanda, así que lo ve una vez)
@@ -514,6 +535,9 @@ ${agot.length ? `<li><b>Agotado hoy (no se publicita):</b> ${agot.slice(0, 8).ma
 }
 
 fs.rmSync(TMP, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+// 09/12/2026: lo que se arma es lo que se publica (antes --publicar recalculaba con el ranking del momento y el texto
+// decía Netflix sobre la imagen de Apple TV)
+fs.writeFileSync(MANIFIESTO, JSON.stringify(Object.fromEntries(plan.map((p) => [p.fecha, piezas(p).map(({ hora, tipo, f, t, nombre }) => ({ hora, tipo, f, t, nombre }))])), null, 1) + '\n');
 console.log(`Listo: ${plan.length} días en ${PAQUETE} (desde hoy: ${plan.filter((x) => x.fecha >= HOY).length} días con 3 videos y 3 imágenes cada uno)`);
 if (faltan.length) console.log(`⚠ Faltan ${faltan.length} archivos (¿ya corrió videos-diciembre.mjs?):\n  ${faltan.slice(0, 10).join('\n  ')}${faltan.length > 10 ? '\n  …' : ''}`);
 if (fallas.length) { console.log(`⚠ Revisar ${fallas.length}:\n  ${fallas.join('\n  ')}`); process.exitCode = 1; }
