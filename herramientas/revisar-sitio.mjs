@@ -36,7 +36,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     const urls = urlsDelSitemap(xml);
     const estados = await enParalelo(urls, 8, (u) => estado(u));
     const malas = urls.filter((u, i) => estados[i] !== 200);
-    ok(urls.length > 50 && !malas.length, `sitemap: ${urls.length} páginas${malas.length ? ` · sin responder: ${malas.slice(0, 8).join(', ')}` : ''}`);
+    // 09/12/2026: solo ANC (24/11) → ~49 páginas y ~7 productos de tecnología en Shopping; los mínimos eran de cuando había Emprende Red
+    ok(urls.length > 30 && !malas.length, `sitemap: ${urls.length} páginas${malas.length ? ` · sin responder: ${malas.slice(0, 8).join(', ')}` : ''}`);
     // 2) Portada y sus recursos
     const html = await (await fetch(`${SITIO}/`)).text();
     const recursos = recursosDePortada(html);
@@ -45,7 +46,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     ok(/www\.dctecnology\.xyz/.test(html) || /dctecnology\.xyz/.test(html), 'la portada muestra la dirección de la tienda');
     // 3) Archivos que leen el bot y Google
     try { const kb = await (await fetch(`${SITIO}/bot-conocimiento.json`)).json(); ok(Array.isArray(kb.catalogo) && kb.catalogo.length > 20, `bot-conocimiento.json válido (${kb.catalogo.length} productos)`); } catch (e) { ok(false, `bot-conocimiento.json: ${e.message}`); }
-    try { const f = await (await fetch(`${SITIO}/merchant/productos.xml`)).text(); const n = (f.match(/<item>/g) ?? []).length; ok(n > 20 && /<\/rss>\s*$/.test(f), `Shopping: ${n} productos en merchant/productos.xml`); } catch (e) { ok(false, `merchant/productos.xml: ${e.message}`); }
+    try { const f = await (await fetch(`${SITIO}/merchant/productos.xml`)).text(); const n = (f.match(/<item>/g) ?? []).length; ok(n >= 3 && /<\/rss>\s*$/.test(f), `Shopping: ${n} productos en merchant/productos.xml`); } catch (e) { ok(false, `merchant/productos.xml: ${e.message}`); }
     // 4) Fotos del catálogo visible
     const productos = JSON.parse(fs.readFileSync(path.join(RAIZ, 'productos.json'), 'utf8')).filter((p) => !p.oculto && p.imagen);
     let fotos = [...new Set(productos.map((p) => p.imagen))];
