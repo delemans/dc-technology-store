@@ -274,6 +274,87 @@ Usa `/monetizacion-canal` y `/crecimiento-gratis`. Los guiones van a `docs/guion
 
 ---
 
+## Fase 09/12/2026 · Pedido del director: 8 frentes + 20 mejoras (T23–T42)
+> Pedido textual: estilo y botones perfectos; flujos de compra, cobro, inventario y notificaciones intactos; Google
+> (primeras búsquedas y reseñas); canal automatizado que monetice y sea desatendido; datos personales y seguridad;
+> nada dependa del PC; publicidad, estados y captación; bot perfecto en venta y compra; 20 mejoras.
+> **Límites que no cambian:** nadie puede garantizar el primer puesto en Google (se trabaja para subir, se mide en
+> Search Console); reseñas solo de clientes reales (nunca escritas por nosotros); «desatendido» = sin el PC y con avisos,
+> pero los pagos los sigue validando una persona (regla del negocio); nada se publica sin `npm test` en verde.
+> Ya hecho el 09/12: tareas de Windows apuntan al perfil nuevo; carpeta «Anuncios DC Tecnology» se encuentra sola
+> (`herramientas/carpeta-anuncios.mjs`); git sin PATH (`asegurar-git.mjs`); reparación «Revisión $25.000»; servicios
+> de portada grandes con capturas reales.
+
+### Frente 1 · Estilo, botones y menús
+- **T23 · Recorrido de botones (prueba):** `pruebas/web/prueba-botones.mjs` abre las 5 vistas (inicio, catálogo, servicios,
+  cuenta, soporte) en 390 y 1366, toca cada botón y enlace interno y falla si: no pasa nada, abre una vista vacía, el
+  enlace da 404, el objetivo táctil mide < 44 px o hay error de JS. Corre también en claro y oscuro.
+- **T24 · Ficha de reparación:** la base solo trae la variante con precio (aplicarPreciosBase quita las «a cotizar»):
+  agregar en la ficha una nota fija «Reparación y repuestos: se cotizan tras la revisión» con botón a WhatsApp, y prueba.
+- **T25 · Capturas del portafolio al día:** `img/portafolio/catalogo-tienda.webp` muestra la tienda vieja (productos de
+  Emprende Red con «DC Tecnology» como marca): regrabarla con la tienda actual o retirarla de #desarrollos.
+
+### Frente 2 · Compra, cobro, inventario y notificaciones
+- **T26 · Compra web de punta a punta (prueba):** ficha → carrito → datos → orden creada (Supabase simulado) → Mis
+  pedidos con la referencia; incluye agotado, tope de existencias, cupón y servicio a cotizar.
+- **T27 · Inventario bajo:** el aviso de ≤ 2 que hoy existe para pines (wo-043) también para tecnología de ANC
+  (stock_anc) y Emprende Red si se reactiva: una vez al día, con el nombre y las unidades.
+- **T28 · Avisos que no salieron:** en el panel, «Notificaciones» con lo enviado y lo fallido de la cola (24 h), y
+  reintento manual. Solo lectura de la cola existente; SQL nuevo wo-062 si hace falta una vista.
+
+### Frente 3 · Google: posicionamiento y reseñas
+- **T29 · Reseñas con estrellas solo si son reales:** `generar_seo.js` agrega `aggregateRating` a la página p/ SOLO
+  cuando la base tenga reseñas verificadas de ese producto (hoy ninguna: no sale nada). Prueba que con 0 reseñas no hay estrellas.
+- **T30 · Guías por búsqueda real:** 6 guías nuevas en `generar_guias.js` (por ejemplo «cuánto cuesta revisar un
+  computador en Colombia», «pantalla o cuenta completa de Netflix», «cómo pagar con Llave Bre-B»), solo con hechos del
+  negocio, enlazadas desde la ficha y el sitemap.
+- **T31 · Pedir la reseña en el momento justo:** ya existe tras la entrega (`enlace_resena_google`); falta que el
+  director cree el Perfil de Empresa y pegue el enlace (B12). Agregar en Mis pedidos el botón «Califícanos en Google»
+  cuando el pedido esté entregado.
+
+### Frente 4 · Canal automatizado y monetización
+- **T32 · Videos fuera del PC:** subir los MP4 del paquete diario a Supabase Storage (bucket público de solo lectura)
+  para que el servidor (B10) los publique; hoy se sirven desde 127.0.0.1. Script `subir-videos.mjs` (necesita la
+  clave de Storage del director: B13).
+- **T33 · Monetización honesta del canal:** YouTube y TikTok ya marcan contenido IA (containsSyntheticMedia / is_aigc).
+  Requisitos de monetización (suscriptores, horas, Shorts) en la guía del director; la publicación automática se
+  enciende cuando el director termine las claves (B7, REDES_AUTOMATICAS sigue en «no» por su decisión).
+
+### Frente 5 · Datos personales y seguridad
+- **T34 · Constancia de consentimiento:** guardar en cada orden web la versión de los términos/política aceptada y la
+  fecha (wo-062: columna `acepto_version`), y mostrarla en el panel. Ley 1581: prueba de la autorización.
+- **T35 · Supresión de datos desde Mis pedidos:** botón «Eliminar mis datos» que crea una PQR tipo «datos» (wo-056) con
+  el plazo legal; nunca borra solo: lo confirma el director.
+- **T36 · Auditoría de seguridad mensual (T20 repetida):** CSP sin `unsafe-inline`, dependencias de CDN con
+  integridad (SRI) donde se pueda, RPC públicas revisadas, y prueba que ningún archivo publicado tenga claves.
+
+### Frente 6 · Nada depende del PC
+- **T37 · Mudanza (T14/T15 + B10/B11):** n8n + Evolution en el VPS, tareas de estados/paquete/redes como cron del
+  servidor, vigilante y revisión del sitio en Actions, respaldo de la base por Actions (secreto con la cadena de
+  conexión de solo lectura). Al terminar, desactivar las tareas de Windows y actualizar CLAUDE.md.
+
+### Frente 7 · Publicidad, estados y captación
+- **T38 · Compartir con un amigo:** botón en la ficha (Web Share API, o copiar enlace) con `?de=compartido`, contado en
+  «Tienda web por origen» (wo-055). Sin premios inventados: si el director quiere un beneficio por referido, lo define él.
+- **T39 · Estados con resultado:** el resumen semanal (T12) suma cuántas órdenes llegaron con `?de=estado` por pieza,
+  para repetir lo que vende y retirar lo que no.
+
+### Frente 8 · Bot
+- **T40 · Batería de 50 conversaciones:** `pruebas/flujo/test-conversaciones.js` con el simulador: compra completa por
+  chat, pago con comprobante, plan agotado, servicio de reparación («la revisión vale $25.000; reparación y repuestos se
+  cotizan»), soporte, cliente molesto, horario y BAENAMORA. Cada respuesta se compara con lo esperado (sin IA: menú).
+- **T41 · Respuestas de servicios exactas:** revisar el prompt y la FAQ (`generar_bot_conocimiento.js`) para que el bot
+  nunca diga «desde» en reparación y ofrezca agendar la revisión.
+
+### Velocidad
+- **T42 · Presupuesto de velocidad (prueba):** la portada en celular carga < 1,5 MB y < 60 solicitudes, imágenes con
+  ancho/alto y lazy; la prueba falla si se pasa (evita que una foto pesada tumbe el posicionamiento).
+
+**Orden sugerido:** T23 → T26 → T40 → T24 → T41 → T29 → T30 → T34 → T35 → T27 → T28 → T38 → T39 → T42 → T25 → T36 →
+T31 (B12) → T32/T37 (B10, B11, B13) → T33 (B7).
+
+---
+
 ## Bloqueadas (necesitan algo del director: no tocar)
 | ID | Tarea | Qué falta |
 |---|---|---|
@@ -288,6 +369,9 @@ Usa `/monetizacion-canal` y `/crecimiento-gratis`. Los guiones van a `docs/guion
 | B9 | Activar categorías de Emprende Red | Elección del director en el panel |
 | B10 | Desplegar el servidor (n8n + WhatsApp en internet) | El director contrata el VPS y apunta el DNS (pendiente 15); después Claude hace la mudanza con el paquete de T14 |
 | B11 | Activar los workflows de T13 | El director carga los secretos en GitHub (pendiente 16) |
+| B12 | Reseñas en Google (T31) | El director crea el Perfil de Empresa en Google, verifica el sitio en Search Console, envía sitemap.xml y pega el enlace de reseñas en Config bot → enlace_resena_google |
+| B13 | Videos en Supabase Storage (T32) | El director crea el bucket y da una clave con permiso solo de subir a ese bucket (nunca la service_role) |
+| B14 | Publicar desde este PC (09/12/2026) | El director inicia sesión de GitHub una vez (git push) y vuelve a vincular WhatsApp por QR (`node herramientas/vincular-whatsapp.mjs`) |
 
 ## Para Claude al volver
 - **Mudanza fuera del PC:** revisar T13 y T14, activar Actions con los secretos (B11), desplegar el VPS (B10), mudar el flujo, vincular WhatsApp por QR, cambiar las URL en Config bot y en .env, apagar las tareas de Windows que ya corran afuera y actualizar CLAUDE.md.

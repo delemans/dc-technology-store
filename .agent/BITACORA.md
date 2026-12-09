@@ -87,3 +87,15 @@ La más reciente va arriba.
   - lo que no hay en ANC ni en Emprende Red no sale (`disponibilidad.json`);
   - SQL pendiente sin aplicar por el director (`supabase/APLICAR-PENDIENTES.sql`, wo-042 a wo-051).
 - **Siguiente:** T01 (resumen diario de ventas).
+
+## 09/12/2026 · Claude · Recuperación tras el cambio de perfil de Windows
+- **Qué se hizo:**
+  - tareas programadas reapuntadas a la carpeta nueva (paquete diario, estados, redes, respaldo, vigilante del catálogo): fallaban con 0x8007010B y no se publicaba nada desde las 10:00;
+  - `carpeta-anuncios.mjs` (la carpeta «Anuncios DC Tecnology» quedó en Escritorio\Desktop) y `asegurar-git.mjs`;
+  - reparación: «Revisión $25.000» (reparación y repuestos se cotizan) en tarjetas, ficha y páginas p/;
+  - portada: servicios más grandes, la tarjeta de negocios con capturas reales de sistemas desarrollados;
+  - Emprende Red: ids conservados como función con prueba simulada y descripciones sin `<p><p>`;
+  - pruebas web con `--disable-extensions` (Acrobat metía errores);
+  - BLUEPRINT: frentes T23–T42 y bloqueadas B12–B14.
+- **Pruebas:** `npm test` 1170 OK · 0 FALLA.
+- **Pendiente del director:** iniciar sesión de GitHub (push), vincular WhatsApp por QR, reinstalar el vigilante del bot como administrador.
