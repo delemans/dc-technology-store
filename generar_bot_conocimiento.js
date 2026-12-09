@@ -453,7 +453,8 @@ const menu = {
             { id: 'pagos', texto: 'Formas de pago' },
             { id: 'asesor', texto: 'Hablar con una persona' },
         ],
-        pie: 'O escríbeme lo que buscas, por ejemplo: _Netflix_ 🍿',
+        // 09/12/2026: WhatsApp solo muestra los estados a quien tiene guardado el número del bot
+        pie: 'O escríbeme lo que buscas, por ejemplo: _Netflix_ 🍿\n\n📌 *Guarda este número* como DC Tecnology para ver nuestras promos y regalos en los estados.',
     },
     // Orden de las categorías del catálogo (tipo de productos.json → título del menú)
     categorias: [

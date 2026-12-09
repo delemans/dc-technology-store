@@ -355,11 +355,21 @@ if (args.includes('--publicar')) {
             if (!fs.existsSync(x.f)) { console.log(`⚠ falta ${x.f}: genera primero el paquete`); continue; }
             // 09/12/2026: con 1.250 contactos un solo envío pasaba de 5 min y Evolution cortaba (ECONNRESET): tandas de 200
             // (cada contacto está en una sola tanda, así que lo ve una vez)
+            // Nunca repetir (09/12/2026: salió 3 veces): la pieza se anota ANTES de enviar y cada tanda al terminar. Si una
+            // tanda se corta (ECONNRESET/tiempo), WhatsApp suele haberla publicado igual: se da por enviada, no se reintenta.
+            const guardar = () => { fs.mkdirSync(path.dirname(REGISTRO), { recursive: true }); fs.writeFileSync(REGISTRO, JSON.stringify(hechas, null, 1) + '\n'); };
+            const registro = { fecha: p.fecha, k, hora: x.hora, pieza: x.nombre, inicio: new Date().toISOString(), tandas: 0, cortadas: 0 };
+            hechas.push(registro); guardar();
             for (let i = 0; i < lista.length; i += 200) {
-                await evo(`/message/sendStatus/${INST}`, { type: x.tipo === 'imagen' ? 'image' : x.tipo === 'video' ? 'video' : x.tipo, content: `http://127.0.0.1:${servidor.address().port}/${encodeURIComponent(x.f)}`, caption: x.t, statusJidList: lista.slice(i, i + 200) });
+                try {
+                    await evo(`/message/sendStatus/${INST}`, { type: x.tipo === 'imagen' ? 'image' : x.tipo === 'video' ? 'video' : x.tipo, content: `http://127.0.0.1:${servidor.address().port}/${encodeURIComponent(x.f)}`, caption: x.t, statusJidList: lista.slice(i, i + 200) });
+                } catch (e) {
+                    if (/Connection Closed|401|403/.test(String(e.message))) throw e; // WhatsApp caído: se ve en el registro y no se repite
+                    registro.cortadas++; console.log(`  ⚠ tanda ${i / 200 + 1} cortada (${String(e.cause?.code ?? e.message).slice(0, 60)}): se da por enviada`);
+                }
+                registro.tandas++; guardar();
             }
-            hechas.push({ fecha: p.fecha, k, hora: x.hora, pieza: x.nombre, publicado: new Date().toISOString() });
-            fs.mkdirSync(path.dirname(REGISTRO), { recursive: true }); fs.writeFileSync(REGISTRO, JSON.stringify(hechas, null, 1) + '\n');
+            registro.publicado = new Date().toISOString(); guardar();
             console.log(`✔ ${x.hora} ${x.tipo}: ${x.nombre} → estados (${lista.length} contactos)`);
             await new Promise((ok) => setTimeout(ok, 5000));
         }
