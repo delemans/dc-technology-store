@@ -96,7 +96,7 @@ function descripcionMeta(p) {
     const { desde, cotizable } = datosDe(p);
     const partes = [
         `${p.nombre}${desde ? textoDesde(p, desde) : ''} en DC Tecnology Colombia.`,
-        precioEsRevision(p) ? 'La reparación y los repuestos se cotizan según cada equipo.' : '',
+        precioEsRevision(p) ? 'Reparación y repuestos se cotizan; si reparas, la revisión se descuenta.' : '',
         DIGITALES.includes(p.tipo) ? `Entrega en máximo ${WA.ENTREGA_MAX_MIN} min tras validar tu pago.` : cotizable ? 'Cotización sin compromiso.' : 'Envíos a todo el país.',
         CON_GARANTIA.includes(p.tipo) ? `Garantía de ${GARANTIA_DIAS} días.` : '',
         `Paga con ${PAGO.texto}.`,
