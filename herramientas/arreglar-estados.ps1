@@ -1,7 +1,6 @@
 # herramientas/arreglar-estados.ps1 — Un clic (09/12/2026, pedido del director):
 #   1) reinicia Evolution para cargar el parche «PARCHE DC: borrar estados»
-#   2) borra TODOS los estados de las últimas 24 h (pruebas y repetidos)
-#   3) vuelve a publicar UNA vez lo que va del día (paquete diario)
+#   2) borra los estados de prueba y repetidos de las últimas 24 h y deja la última publicación
 # Clic derecho → "Ejecutar con PowerShell".
 
 $ErrorActionPreference = 'Continue'
@@ -31,11 +30,7 @@ if ($estado -ne 'open') { Write-Host "  ✘ WhatsApp no quedó conectado ($estad
 Write-Host '  ✔ WhatsApp conectado' -ForegroundColor Green
 Start-Sleep -Seconds 20
 
-Write-Host "`n2) Borrando los estados de hoy (pruebas y repetidos)…" -ForegroundColor Cyan
-node --use-system-ca herramientas/borrar-estados.mjs --todos
+Write-Host "`n2) Borrando los estados de prueba y repetidos (queda la última publicación)…" -ForegroundColor Cyan
+node --use-system-ca herramientas/borrar-estados.mjs --dejar-ultimo
 
-Write-Host "`n3) Publicando UNA vez lo que va del día…" -ForegroundColor Cyan
-Set-Content -Path (Join-Path $raiz 'herramientas\salida\paquete-publicado.json') -Value '[]' -Encoding utf8
-node --use-system-ca herramientas/paquete-diario.mjs --publicar --con-bot
-
-Write-Host "`nListo. Desde ahora sale un estado por publicación, a su hora. Puedes cerrar esta ventana (NO la de Evolution).`n" -ForegroundColor Green
+Write-Host "`nListo. Puedes cerrar esta ventana (NO la de Evolution). Revisa en otro celular que ya no estén.`n" -ForegroundColor Green
