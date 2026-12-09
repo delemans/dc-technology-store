@@ -1193,8 +1193,25 @@ async function cargarResenas() {
     if (error) console.error('resenas_publicas:', error);
     estado.resenas = data ?? [];
     caja.innerHTML = estado.resenas.length ? estado.resenas.slice(0, 9).map(tarjetaResena).join('') : vacio;
+    const conGoogle = pintarGoogleNegocio();
     const seccion = $('opiniones');
-    if (seccion) seccion.hidden = !estado.resenas.length;
+    if (seccion) seccion.hidden = !estado.resenas.length && !conGoogle;
+}
+
+// Perfil de Empresa en Google (09/12/2026): enlaces reales del director; vacíos = el bloque no sale
+const GOOGLE_NEGOCIO = { resena: '', perfil: '' };
+function pintarGoogleNegocio() {
+    const bloque = $('opiniones-google');
+    if (!bloque) return false;
+    let alguno = false;
+    bloque.querySelectorAll('[data-google]').forEach((a) => {
+        const url = GOOGLE_NEGOCIO[a.dataset.google];
+        const valido = /^https:\/\/(g\.page|maps\.app\.goo\.gl|(www\.)?google\.[a-z.]+|search\.google\.com|g\.co)\//.test(url ?? '');
+        a.hidden = !valido;
+        if (valido) { a.href = url; alguno = true; }
+    });
+    bloque.hidden = !alguno;
+    return alguno;
 }
 
 // En el modal: reseñas cuyo producto coincide con la marca o el nombre

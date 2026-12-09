@@ -48,6 +48,22 @@ async function cargarFormasDePago() {
     }
 }
 
+// Reseñas verificadas de la tienda → estrellas en Google (solo reales; sin reseñas no se marca nada)
+const { agruparResenas, datosResenas } = require('./resenas-seo.js');
+let RESENAS = new Map();
+async function cargarResenas() {
+    try {
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/resenas_publicas`, {
+            method: 'POST', headers: { apikey: SUPABASE_PUBLICA, 'Content-Type': 'application/json' }, body: '{"p_limite":100}',
+        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        RESENAS = agruparResenas(await r.json(), productos);
+        console.log(`Reseñas verificadas con producto: ${[...RESENAS.values()].reduce((s, l) => s + l.length, 0)}`);
+    } catch (error) {
+        console.warn(`Reseñas: no se marcan estrellas (${error.message}).`);
+    }
+}
+
 const CATEGORIAS = {
     streaming: 'Streaming', licencias: 'Licencias de software', pines: 'Pines virtuales', recargas: 'Recargas',
     tecnologia: 'Tecnología', servicios: 'Servicios técnicos', alquiler: 'Alquiler de equipos',
@@ -115,7 +131,7 @@ function jsonLd(p) {
     const { precios, desde, cotizable, categoria } = datosDe(p);
     const item = cotizable
         ? { '@type': 'Service', name: p.nombre, serviceType: categoria, areaServed: { '@type': 'Country', name: 'Colombia' }, provider: { '@id': `${SITIO}/#organizacion` }, image: p.imagen, url: urlProducto(p) }
-        : { '@type': 'Product', name: p.nombre, image: [p.imagen], ...(p.marca || !p.sincronizado ? { brand: { '@type': 'Brand', name: p.marca || 'DC Tecnology' } } : {}), category: categoria, url: urlProducto(p), description: descripcionMeta(p) };
+        : { '@type': 'Product', name: p.nombre, image: [p.imagen], ...(p.marca || !p.sincronizado ? { brand: { '@type': 'Brand', name: p.marca || 'DC Tecnology' } } : {}), category: categoria, url: urlProducto(p), description: descripcionMeta(p), ...datosResenas(RESENAS.get(p.id)) };
     if (desde) {
         // Una oferta por plan, con la política de devolución real (legal/garantias.html): tecnología 5 días hábiles de
         // retracto (envío de vuelta a cargo del cliente); digitales entregados sin devolución (art. 47, Ley 1480).
@@ -169,6 +185,17 @@ ol,ul{margin:0;padding-left:20px}li{margin:6px 0;color:var(--m)}li b{color:var(-
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.cats a{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--b);text-decoration:none}.cats a[aria-current]{color:#fff;background:var(--r);box-shadow:none}
 footer{margin-top:40px;padding:24px 0;border-top:1px solid var(--b);color:var(--m);font-size:13px}
 `;
+
+// Las mismas reseñas del JSON-LD, visibles (Google exige que se vean en la página). Sin reseñas: nada.
+function bloqueResenas(p) {
+    if (COTIZABLES.includes(p.tipo)) return '';
+    const d = datosResenas(RESENAS.get(p.id));
+    if (!d.aggregateRating) return '';
+    const est = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+    return `<section class="bloque" id="opiniones"><h2>Opiniones de compras verificadas</h2>
+<p style="color:var(--m)">${esc(String(d.aggregateRating.ratingValue).replace('.', ','))} de 5 · ${d.aggregateRating.reviewCount} ${d.aggregateRating.reviewCount === 1 ? 'opinión' : 'opiniones'}</p>
+${d.review.map((r) => `<blockquote style="margin:10px 0;padding:10px 12px;border-left:3px solid var(--r)"><span aria-label="${r.reviewRating.ratingValue} de 5 estrellas">${est(r.reviewRating.ratingValue)}</span> <strong>${esc(r.author.name)}</strong>${r.reviewBody ? `<br>${esc(r.reviewBody)}` : ''}</blockquote>`).join('')}</section>`;
+}
 
 function pagina(p) {
     const { desde, desc, cotizable, categoria } = datosDe(p);
@@ -231,6 +258,7 @@ ${!cotizable ? '<p style="color:var(--m);font-size:13px">¿Primera compra? Usa e
 </article>
 <section class="bloque"><h2>Cómo funciona</h2><ol>${pasos.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>
 ${detalles ? `<section class="bloque"><h2>Detalles del producto</h2><p style="color:var(--m)">${esc(detalles)}</p></section>` : ''}
+${bloqueResenas(p)}
 <section class="bloque"><h2>Reglas y garantía</h2><ul>${REGLAS[grupoReglas(p.tipo)].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 ${relacionados.length ? `<section><h2 style="font-size:18px">También en ${esc(categoria)}</h2><div class="rel">${relacionados.map((r) => `<a href="${SITIO}/p/${r.id}.html"><img src="${esc(r.imagen)}" alt="" width="44" height="44" loading="lazy">${esc(r.nombre)}</a>`).join('')}</div></section>` : ''}
 </main>
@@ -333,6 +361,7 @@ ${ld.map((o) => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).
 
 async function generar() {
 await cargarFormasDePago();
+await cargarResenas();
 // 1) Páginas de producto (se borran las de productos que ya no existen)
 const carpeta = path.join(RAIZ, 'p');
 fs.mkdirSync(carpeta, { recursive: true });

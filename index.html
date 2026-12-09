@@ -75,14 +75,14 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://dctecnology.xyz/#sitio","name":"DC Tecnology","url":"https://dctecnology.xyz/","inLanguage":"es-CO","publisher":{"@id":"https://dctecnology.xyz/#organizacion"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://dctecnology.xyz/?buscar={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 
     <!-- Estilos compilados con Tailwind (npm run css): sin CDN de desarrollo -->
-    <link rel="stylesheet" href="estilos/tailwind.css?v=202612092059">
+    <link rel="stylesheet" href="estilos/tailwind.css?v=202612092134">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
     <!-- Tema claro/oscuro (antes de pintar, sin destello) -->
-    <script src="tema.js?v=202612092059"></script>
-    <link rel="stylesheet" href="tema.css?v=202612092059">
+    <script src="tema.js?v=202612092134"></script>
+    <link rel="stylesheet" href="tema.css?v=202612092134">
     <!-- Carrito, combos y pago web: mismos estilos que el portal (carrito.js) -->
-    <link rel="stylesheet" href="estilos/cliente.css?v=202612092059">
+    <link rel="stylesheet" href="estilos/cliente.css?v=202612092134">
     <style>
         html { -webkit-tap-highlight-color: transparent; }
         [hidden] { display: none !important; }
@@ -269,13 +269,13 @@
         }
     </style>
     <!-- Estilo corporativo (va de último: recalibra colores y apaga efectos neón) -->
-    <link rel="stylesheet" href="estilos/profesional.css?v=202612092059">
-    <link rel="stylesheet" href="estilos/corriente.css?v=202612092059">
-    <link rel="stylesheet" href="estilos/navidad.css?v=202612092059">
-    <link rel="stylesheet" href="estilos/nova.css?v=202612092059">
+    <link rel="stylesheet" href="estilos/profesional.css?v=202612092134">
+    <link rel="stylesheet" href="estilos/corriente.css?v=202612092134">
+    <link rel="stylesheet" href="estilos/navidad.css?v=202612092134">
+    <link rel="stylesheet" href="estilos/nova.css?v=202612092134">
 </head>
 <body class="bg-dcDarkBg text-white min-h-screen flex flex-col font-sans antialiased selection:bg-dcRed/40">
-    <script src="intro.js?v=202612092059"></script>
+    <script src="intro.js?v=202612092134"></script>
     <a href="#contenido" class="saltar">Saltar al contenido</a>
     <div class="mesh" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="bg-grid fixed inset-0 pointer-events-none" aria-hidden="true"></div>
@@ -831,6 +831,25 @@
                 </a>
             </div>
             <div id="lista-resenas" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+            <!-- Opiniones en Google (09/12/2026): solo enlaces al perfil real; las reseñas de Google NO se copian aquí
+                 (Google no permite marcarlas como datos del sitio). Aparece cuando app.js → GOOGLE_NEGOCIO tiene los enlaces. -->
+            <div id="opiniones-google" hidden class="mt-5 flex flex-wrap items-center gap-3 rounded-3xl bg-white/[0.02] ring-1 ring-white/10 p-5">
+                <p class="text-sm font-bold flex-1 min-w-[200px]"><i class="fa-brands fa-google mr-1"></i> ¿Compraste con nosotros? Tu opinión en Google nos ayuda muchísimo.</p>
+                <a data-google="resena" target="_blank" rel="noopener" class="btn-cyber inline-flex items-center gap-2 min-h-[48px] px-4 rounded-2xl bg-white/[0.04] ring-1 ring-white/10 text-xs font-bold uppercase tracking-wider"><i class="fa-solid fa-star text-amber-400"></i> Opinar en Google</a>
+                <a data-google="perfil" target="_blank" rel="noopener" class="btn-cyber inline-flex items-center gap-2 min-h-[48px] px-4 rounded-2xl bg-white/[0.04] ring-1 ring-white/10 text-xs font-bold uppercase tracking-wider"><i class="fa-solid fa-location-dot"></i> Ver en Google</a>
+            </div>
+        </section>
+
+        <!-- Guarda nuestro número (09/12/2026): los estados de WhatsApp solo los ve quien tiene el número guardado -->
+        <section id="guardar-numero" data-vista="inicio" class="max-w-7xl mx-auto px-4 pb-12" aria-labelledby="titulo-guardar-numero">
+            <div class="flex flex-wrap items-center gap-4 rounded-3xl bg-white/[0.02] ring-1 ring-white/10 p-5">
+                <i class="fa-brands fa-whatsapp text-3xl text-emerald-400" aria-hidden="true"></i>
+                <div class="flex-1 min-w-[220px]">
+                    <h2 id="titulo-guardar-numero" class="font-bold text-base">Guarda nuestro número: 322 328 4622</h2>
+                    <p class="text-xs text-neutral-400 mt-1">Así ves nuestras promociones y novedades en los estados de WhatsApp.</p>
+                </div>
+                <a href="/contacto/dc-tecnology.vcf" download="DC Tecnology.vcf" data-guardar-numero class="btn-cyber inline-flex items-center gap-2 min-h-[48px] px-4 rounded-2xl bg-white/[0.04] ring-1 ring-white/10 text-xs font-bold uppercase tracking-wider"><i class="fa-solid fa-address-book"></i> Guardar contacto</a>
+            </div>
         </section>
 
         <!-- Formas de pago (wo-027): solo los métodos activos; aparece cuando hay alguno -->
@@ -1049,23 +1068,23 @@
     <div id="toasts" class="fixed z-[60] left-4 right-24 sm:right-auto bottom-[max(1rem,env(safe-area-inset-bottom))] flex flex-col items-start gap-2 pointer-events-none" aria-live="polite"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous"></script>
-    <script src="vistas.js?v=202612092059"></script>
-    <script src="plantillas-whatsapp.js?v=202612092059"></script>
-    <script src="ui.js?v=202612092059"></script>
-    <script src="app.js?v=202612092059"></script>
-    <script src="tienda-carrito.js?v=202612092059"></script>
-    <script src="carrito.js?v=202612092059"></script>
-    <script src="sesion.js?v=202612092059"></script>
-    <script src="soporte.js?v=202612092059"></script>
-    <script src="pedidos-tienda.js?v=202612092059"></script>
-    <script src="efectos.js?v=202612092059"></script>
-    <script src="marcas.js?v=202612092059"></script>
-    <script src="portafolio.js?v=202612092059"></script>
-    <script src="copiloto.js?v=202612092059"></script>
-    <script src="app-instalable.js?v=202612092059"></script>
-    <script src="detalles.js?v=202612092059"></script>
-    <script src="navidad.js?v=202612092059"></script>
-    <script src="nova.js?v=202612092059"></script>
+    <script src="vistas.js?v=202612092134"></script>
+    <script src="plantillas-whatsapp.js?v=202612092134"></script>
+    <script src="ui.js?v=202612092134"></script>
+    <script src="app.js?v=202612092134"></script>
+    <script src="tienda-carrito.js?v=202612092134"></script>
+    <script src="carrito.js?v=202612092134"></script>
+    <script src="sesion.js?v=202612092134"></script>
+    <script src="soporte.js?v=202612092134"></script>
+    <script src="pedidos-tienda.js?v=202612092134"></script>
+    <script src="efectos.js?v=202612092134"></script>
+    <script src="marcas.js?v=202612092134"></script>
+    <script src="portafolio.js?v=202612092134"></script>
+    <script src="copiloto.js?v=202612092134"></script>
+    <script src="app-instalable.js?v=202612092134"></script>
+    <script src="detalles.js?v=202612092134"></script>
+    <script src="navidad.js?v=202612092134"></script>
+    <script src="nova.js?v=202612092134"></script>
 
 </body>
 </html>

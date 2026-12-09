@@ -366,7 +366,9 @@
                 <div class="grid gap-2 mt-5">
                     <a href="${escaparHTML(window.DC.rutaPedidos ?? '#cuenta')}" class="btn-p" data-ir-pedidos><i class="fa-solid fa-receipt"></i> Seguir en Mis pedidos</a>
                     <a class="btn-s" target="_blank" rel="noopener" href="${escaparHTML(WA.enlace(WA.NUMERO_TIENDA, aviso))}"><i class="fa-brands fa-whatsapp text-emerald-400"></i> Avisar por WhatsApp (opcional)</a>
+                    <a class="btn-s" href="/contacto/dc-tecnology.vcf" download="DC Tecnology.vcf" data-guardar-numero><i class="fa-solid fa-address-book"></i> Guarda nuestro número</a>
                 </div>
+                <p class="text-xs text-neutral-500 mt-3">Guárdalo para ver promociones y novedades en nuestros estados de WhatsApp.</p>
             </div>`);
         document.querySelector('#hoja [data-ir-pedidos]')?.addEventListener('click', cerrarHoja);
         mostrarToast('Comprobante enviado ✅', 'ok');
