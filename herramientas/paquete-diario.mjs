@@ -374,7 +374,9 @@ if (args.includes('--publicar')) {
     await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
     try {
         for (const x of toca) {
-            const k = armado.findIndex((y) => y.f === x.f);
+            // 09/12/2026: por POSICIÓN, no por archivo: si el mismo video va dos veces en el día (republicado a pedido del
+            // director), findIndex por archivo anotaba la primera y la segunda se volvía a publicar cada 30 min
+            const k = armado.indexOf(x);
             if (!fs.existsSync(x.f)) { console.log(`⚠ falta ${x.f}: genera primero el paquete`); continue; }
             // 09/12/2026: con 1.250 contactos un solo envío pasaba de 5 min y Evolution cortaba (ECONNRESET): tandas de 200
             // (cada contacto está en una sola tanda, así que lo ve una vez)
