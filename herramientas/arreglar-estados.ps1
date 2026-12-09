@@ -5,6 +5,15 @@
 # Clic derecho → "Ejecutar con PowerShell".
 
 $ErrorActionPreference = 'Continue'
+# Evolution lo enciende el vigilante como SYSTEM: sin administrador no se puede cerrar y quedaban DOS copias (Bad MAC)
+$esAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $esAdmin) {
+    Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-NoExit', '-File', "`"$PSCommandPath`""
+    exit
+}
+# Cierra también otras copias de Evolution abiertas en ventanas (las que quedaron de intentos anteriores)
+Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -match 'evolution-api-main' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+Get-Process powershell -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq 'Evolution API (no cerrar)' } | ForEach-Object { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue }
 $raiz = Split-Path $PSScriptRoot -Parent
 Set-Location $raiz
 $clave = ((Get-Content (Join-Path $raiz '.env')) | Where-Object { $_ -match '^EVOLUTION_API_KEY=' } | Select-Object -First 1) -replace '^EVOLUTION_API_KEY=', ''
