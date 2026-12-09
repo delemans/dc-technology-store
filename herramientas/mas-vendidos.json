@@ -1,174 +1,174 @@
 {
  "_nota": "Generado por herramientas/mas-vendidos.mjs. Lo usa rotacion-diciembre.mjs (más días de publicidad para lo que más se vende).",
- "leido": "2026-12-04T13:54:43.827Z",
+ "leido": "2026-12-09T14:42:34.583Z",
  "fuente": "Tienda pública de ANC, orden «Más vendidos»",
  "ranking": [
   {
    "puesto": 1,
-   "nombre": "Disney Plus",
-   "id": "disney-plus",
-   "disponible_en_anc": true
-  },
-  {
-   "puesto": 2,
    "nombre": "Hbo Max",
    "id": "hbo-max",
    "disponible_en_anc": true
   },
   {
-   "puesto": 3,
+   "puesto": 2,
    "nombre": "Netflix",
    "id": "netflix",
    "disponible_en_anc": true
   },
   {
-   "puesto": 4,
+   "puesto": 3,
    "nombre": "Prime Video",
    "id": "prime-video",
    "disponible_en_anc": true
   },
   {
-   "puesto": 5,
+   "puesto": 4,
    "nombre": "Crunchyroll",
    "id": "crunchyroll",
    "disponible_en_anc": true
   },
   {
-   "puesto": 6,
+   "puesto": 5,
    "nombre": "Paramount Plus",
    "id": "paramount-plus",
    "disponible_en_anc": true
   },
   {
-   "puesto": 7,
+   "puesto": 6,
    "nombre": "Spotify Premium",
    "id": "spotify-premium",
    "disponible_en_anc": true
   },
   {
-   "puesto": 8,
+   "puesto": 7,
    "nombre": "Viki Rakuten",
    "id": "viki-rakuten",
    "disponible_en_anc": true
   },
   {
-   "puesto": 9,
+   "puesto": 8,
    "nombre": "Apple Tv",
    "id": "apple-tv",
    "disponible_en_anc": true
   },
   {
-   "puesto": 10,
+   "puesto": 9,
    "nombre": "Canva Pro",
    "id": "canva-pro",
    "disponible_en_anc": true
   },
   {
-   "puesto": 11,
-   "nombre": "DirecTV Go",
-   "id": "directv-go",
-   "disponible_en_anc": true
-  },
-  {
-   "puesto": 12,
+   "puesto": 10,
    "nombre": "Vix Premium",
    "id": "vix-premium",
    "disponible_en_anc": true
   },
   {
-   "puesto": 13,
+   "puesto": 11,
    "nombre": "Universal Plus",
    "id": "universal-plus",
    "disponible_en_anc": true
   },
   {
-   "puesto": 14,
+   "puesto": 12,
    "nombre": "Mubi",
    "id": "mubi",
    "disponible_en_anc": true
   },
   {
-   "puesto": 15,
+   "puesto": 13,
    "nombre": "Deezer Premium",
    "id": "deezer-premium",
    "disponible_en_anc": true
   },
   {
-   "puesto": 16,
+   "puesto": 14,
    "nombre": "Office 365",
    "id": "office-365",
    "disponible_en_anc": true
   },
   {
-   "puesto": 17,
-   "nombre": "Duolingo Super",
-   "id": "duolingo-super",
-   "disponible_en_anc": true
-  },
-  {
-   "puesto": 18,
+   "puesto": 15,
    "nombre": "McAfee Antivirus",
    "id": "mcafee-antivirus",
    "disponible_en_anc": true
   },
   {
-   "puesto": 19,
+   "puesto": 16,
    "nombre": "Auriculares Inalámbricos de Gancho SP16",
    "id": "auriculares-inalambricos-de-gancho-sp16",
    "disponible_en_anc": true
   },
   {
-   "puesto": 20,
+   "puesto": 17,
    "nombre": "Reloj Inteligente Smartwatch D16 con Auriculares Inalámbricos incorporados",
    "id": "reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados",
    "disponible_en_anc": true
   },
   {
-   "puesto": 21,
+   "puesto": 18,
    "nombre": "Diademas Gamer A3S Alámbrico",
    "id": "diademas-gamer-a3s-alambrico",
    "disponible_en_anc": true
   },
   {
-   "puesto": 22,
+   "puesto": 19,
    "nombre": "Diademas Inalámbricas CR-8 con Luces",
    "id": "diademas-inalambricas-cr-8-con-luces-r9s7x",
    "disponible_en_anc": true
   },
   {
-   "puesto": 23,
+   "puesto": 20,
    "nombre": "Reloj Inteligente Smartwatch GT5 Pro En Acero Inoxidable",
    "id": "reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable",
    "disponible_en_anc": true
   },
   {
-   "puesto": 24,
+   "puesto": 21,
    "nombre": "Reloj Inteligente Smartwatch P13 de Lujo en Acero Inoxidable",
    "id": "reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable",
    "disponible_en_anc": true
   },
   {
-   "puesto": 25,
+   "puesto": 22,
    "nombre": "Auriculares Inalámbricos M25 (Con Powerbank)",
    "id": "auriculares-inalambricos-m25-con-powerbank",
    "disponible_en_anc": true
   },
   {
-   "puesto": 26,
+   "puesto": 23,
+   "nombre": "Disney Plus",
+   "id": "disney-plus",
+   "disponible_en_anc": false
+  },
+  {
+   "puesto": 24,
    "nombre": "Combo de 3 o 4 Plataformas",
    "id": "combo-3-o-4-plataformas",
    "disponible_en_anc": false
   },
   {
-   "puesto": 27,
+   "puesto": 25,
    "nombre": "YouTube Premium",
    "id": "youtube-premium",
    "disponible_en_anc": false
   },
   {
-   "puesto": 28,
+   "puesto": 26,
+   "nombre": "DirecTV Go",
+   "id": "directv-go",
+   "disponible_en_anc": false
+  },
+  {
+   "puesto": 27,
    "nombre": "Capcut Pro",
    "id": "capcut-pro",
+   "disponible_en_anc": false
+  },
+  {
+   "puesto": 28,
+   "nombre": "Duolingo Super",
+   "id": "duolingo-super",
    "disponible_en_anc": false
   },
   {
@@ -240,7 +240,7 @@
  ],
  "historial": {
   "desde": "2026-10-26",
-  "lecturas": 30,
+  "lecturas": 33,
   "unidades": {
    "reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados": {
     "inicio": 2,
@@ -301,11 +301,17 @@
     "hoy": 1,
     "bajaron": 0,
     "repuso": 0
+   },
+   "disney-plus": {
+    "inicio": 1,
+    "hoy": 1,
+    "bajaron": 0,
+    "repuso": 0
    }
   },
   "rotacion": {
    "netflix": {
-    "agotado": 4
+    "agotado": 5
    },
    "paramount-plus": {
     "agotado": 1
@@ -314,7 +320,7 @@
     "agotado": 1
    },
    "disney-plus": {
-    "agotado": 4
+    "agotado": 6
    },
    "capcut-pro": {
     "agotado": 2
@@ -359,6 +365,12 @@
     "agotado": 1
    },
    "combo-3-o-4-plataformas": {
+    "agotado": 1
+   },
+   "directv-go": {
+    "agotado": 1
+   },
+   "duolingo-super": {
     "agotado": 1
    }
   }

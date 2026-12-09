@@ -26,11 +26,15 @@ ok(carg.tipo === 'tecnologia' && carg.oculto === true && carg.variantes[0].preci
 const sql = m.generarSql(t, '2026-10-19');
 ok(sql.includes('"categoria":"HOGAR"') && sql.includes('proveedor_categorias') && !sql.includes('create or replace function public.sincronizar_proveedor'), 'el SQL generado manda la categoría y exige wo-047 (no redefine la función)');
 
-// productos.json publicado: ocultos marcados, ids anteriores conservados
+// productos.json publicado: ocultos marcados
 const productos = JSON.parse(fs.readFileSync(`${RAIZ}/productos.json`, 'utf8'));
 const er = productos.filter((p) => p.id.startsWith('er-'));
 ok(er.length > 100 && er.every((p) => p.oculto && ['variedades', 'tecnologia'].includes(p.tipo)), `productos.json: Emprende Red en pausa, ${er.filter((p) => p.oculto).length} de ${er.length} ocultos`);
-ok(productos.some((p) => p.id === 'er-cargador-con-cable-original-yookie-20w-rapido-2'), 'se conserva el id anterior del cargador Yookie (página de Google y precio intactos)');
+// ids anteriores conservados (con datos simulados: el catálogo real cambia; el 30/11 el proveedor renombró el cargador Yookie «… EI3»)
+const previos = m.idsAnteriores([{ id: 'er-cargador-yookie-2' }, { id: 'er-olla-arrocera-55' }, { id: 'netflix' }]);
+const ids = m.conservarIds([{ id: 'er-cargador-yookie-7' }, { id: 'er-cargador-yookie-ei3-7' }, { id: 'er-tostadora-100' }], previos).map((p) => p.id);
+ok(ids[0] === 'er-cargador-yookie-2' && previos.size === 2, 'mismo slug con otro número del proveedor → se conserva el id anterior (página de Google y precio intactos)');
+ok(ids[1] === 'er-cargador-yookie-ei3-7' && ids[2] === 'er-tostadora-100', 'nombre cambiado u otro producto → id nuevo (el anterior sale como retirado)');
 
 // Nodo "Leer Emprende Red" del flujo (código real) con el proveedor simulado
 const flujo = JSON.parse(fs.readFileSync(`${RAIZ}/n8n/flujo_bot_dctechnology.json`, 'utf8'));

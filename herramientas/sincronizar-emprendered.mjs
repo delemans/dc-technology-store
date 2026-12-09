@@ -307,6 +307,17 @@ export function productosTienda(datos, conservar = new Set()) {
         }));
 }
 
+// Mismo producto, mismo id: el proveedor renumeró sus productos al pasar a emprendered.com.co (19/10/2026);
+// se conserva el id anterior cuando el slug coincide (páginas p/ de Google, precios y pedidos no cambian).
+// Si el proveedor le cambia el NOMBRE (otro slug), es otro producto: el anterior sale como retirado.
+export const slugBase = (id) => String(id).replace(/-\d+$/, '');
+export function idsAnteriores(productosPrevios) {
+    const previos = new Map();
+    for (const p of productosPrevios) if (String(p.id).startsWith('er-')) previos.set(slugBase(p.id), p.id);
+    return previos;
+}
+export const conservarIds = (nuevos, previos) => nuevos.map((p) => ({ ...p, id: previos.get(slugBase(p.id)) ?? p.id }));
+
 // productos.json conserva su formato: se reemplaza solo el bloque de productos "er-" (al final del arreglo)
 export function escribirProductosJson(ruta, nuevos) {
     const crudo = fs.readFileSync(ruta, 'utf8');
@@ -386,11 +397,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
     }
     if (process.argv.includes('--tienda')) {
         if (!process.argv.includes('--ia')) await enriquecer(datos, { llamar: async () => { throw Object.assign(new Error('sin IA'), { fatal: true }); } }); // solo caché
-        // Mismo producto, mismo id: el proveedor renumeró sus productos al pasar a emprendered.com.co (19/10/2026);
-        // se conserva el id anterior cuando el slug coincide (páginas p/ de Google, precios y pedidos no cambian)
-        const previos = new Map();
-        for (const p of JSON.parse(fs.readFileSync('productos.json', 'utf8'))) if (String(p.id).startsWith('er-')) previos.set(String(p.id).replace(/-\d+$/, ''), p.id);
-        const nuevos = productosTienda(datos, new Set(previos.keys())).map((p) => ({ ...p, id: previos.get(p.id.replace(/-\d+$/, '')) ?? p.id }));
+        const previos = idsAnteriores(JSON.parse(fs.readFileSync('productos.json', 'utf8')));
+        const nuevos = conservarIds(productosTienda(datos, new Set(previos.keys())), previos);
         console.log(`  ids conservados de la tienda anterior: ${nuevos.filter((p) => [...previos.values()].includes(p.id)).length} de ${previos.size}`);
         const r = escribirProductosJson('productos.json', nuevos);
         fs.writeFileSync('supabase/wo-041-emprendered.sql', generarSql(nuevos, datos.leido_at));
