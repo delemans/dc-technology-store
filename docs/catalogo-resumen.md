@@ -1,5 +1,5 @@
 # Catálogo resumido de DC Tecnology (para las IA)
-_Generado por herramientas/resumen-catalogo.js el 8/12/2026 a partir de productos.json y disponibilidad.json. No editar a mano._
+_Generado por herramientas/resumen-catalogo.js el 9/12/2026 a partir de productos.json y disponibilidad.json. No editar a mano._
 
 Precios en pesos colombianos. Son los de productos.json: en la tienda manda el precio de la base (precios_publicos), que puede cambiar.
 **Antes de publicar un precio, confírmalo en la página del producto.** Para el detalle de un producto: busca su id en productos.json (no lo leas entero).
@@ -38,7 +38,7 @@ Precios en pesos colombianos. Son los de productos.json: en la tienda manda el p
 - Deezer Premium · desde $ 10.000 · id `deezer-premium` · https://www.dctecnology.xyz/p/deezer-premium.html
 - Apple TV Plus · desde $ 12.000 · id `apple-tv` · https://www.dctecnology.xyz/p/apple-tv.html
 - Spotify Premium · desde $ 14.000 · 2 planes · id `spotify-premium` · https://www.dctecnology.xyz/p/spotify-premium.html
-- Disney Plus Premium · desde $ 15.000 · id `disney-plus` · https://www.dctecnology.xyz/p/disney-plus.html
+- Netflix Premium 4K · desde $ 17.000 · id `netflix` · https://www.dctecnology.xyz/p/netflix.html
 
 ## Licencias (2)
 

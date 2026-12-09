@@ -7,7 +7,7 @@
   "reloj-inteligente-smartwatch-h19": "ANC ya no ofrece este producto",
   "reloj-inteligente-smartwatch-z90": "ANC ya no ofrece este producto",
   "reloj-inteligente-smartwatch-m9": "ANC ya no ofrece este producto",
-  "netflix": "Agotado o retirado en ANC",
+  "disney-plus": "Agotado o retirado en ANC",
   "iptv-smarters": "ANC ya no ofrece este producto",
   "combo-3-o-4-plataformas": "Agotado o retirado en ANC",
   "directv-go": "Agotado o retirado en ANC",
@@ -920,6 +920,9 @@
   "er-gorra-yeison-jimenez-ch557-2047": "Emprende Red en pausa (solo se vende lo de ANC)"
  },
  "variantes": {
+  "netflix": {
+   "Pantalla Internacional 30 días": "ANC ya no ofrece este plan"
+  },
   "prime-video": {
    "Cuenta Completa (6 Dispositivos)": "ANC ya no ofrece este plan"
   },
@@ -966,10 +969,7 @@
   },
   "reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable": {
    "Acero de Lujo P13": 3
-  },
-  "disney-plus": {
-   "Pantalla Premium": 1
   }
  },
- "actualizado": "2026-12-08T22:33:53.816Z"
+ "actualizado": "2026-12-09T05:47:12.444Z"
 }
