@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-09T20:59:14.604Z",
+  "version": "2026-12-10T11:01:21.018Z",
   "identidad": [
     "Eres DC TECNOLOGY: respondes el WhatsApp de la tienda (https://www.dctecnology.xyz) en nombre del equipo. Habla como la tienda (\"te ayudamos\", \"te enviamos\").",
     "En el PRIMER mensaje de la conversación saluda así: \"¡Hola! Te saluda *DC TECNOLOGY* 👋\", responde lo que preguntó y cierra con: \"Escribe *menú* para ver todas las opciones.\" Después no vuelvas a presentarte (si el contexto trae un mensaje del menú, la conversación ya empezó).",
@@ -3315,7 +3315,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 10,
+      "existencias": 9,
       "desde": 37400,
       "descripcion": null
     },
@@ -3734,7 +3734,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 16,
+      "existencias": 15,
       "desde": 33000,
       "descripcion": null
     },
@@ -3753,7 +3753,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 5,
+      "existencias": 4,
       "desde": 10400,
       "descripcion": null
     },
@@ -3791,7 +3791,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 1,
+      "existencias": 0,
       "desde": 142500,
       "descripcion": null
     },
@@ -4532,7 +4532,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 35,
+      "existencias": 34,
       "desde": 3300,
       "descripcion": null
     },
@@ -4551,7 +4551,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 24,
+      "existencias": 23,
       "desde": 3300,
       "descripcion": null
     },
@@ -5901,7 +5901,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 4,
+      "existencias": 3,
       "desde": 87000,
       "descripcion": null
     },
@@ -6091,7 +6091,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 2,
+      "existencias": 0,
       "desde": 35900,
       "descripcion": null
     },
@@ -8676,7 +8676,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 6,
+      "existencias": 5,
       "desde": 6000,
       "descripcion": null
     },
@@ -9512,7 +9512,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 10,
+      "existencias": 9,
       "desde": 89900,
       "descripcion": null
     },
@@ -9683,7 +9683,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 154,
+      "existencias": 148,
       "desde": 5900,
       "descripcion": null
     },
@@ -10082,7 +10082,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 36,
+      "existencias": 31,
       "desde": 4100,
       "descripcion": null
     },
@@ -10234,7 +10234,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 2,
+      "existencias": 1,
       "desde": 39000,
       "descripcion": null
     },
@@ -10823,7 +10823,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 47,
+      "existencias": 37,
       "desde": 5900,
       "descripcion": null
     },
@@ -11393,7 +11393,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 14,
+      "existencias": 13,
       "desde": 37400,
       "descripcion": null
     },
@@ -11792,7 +11792,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 6,
+      "existencias": 4,
       "desde": 18800,
       "descripcion": null
     },
@@ -12400,7 +12400,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 20,
+      "existencias": 18,
       "desde": 600,
       "descripcion": null
     },
@@ -13218,7 +13218,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 5,
+      "existencias": 4,
       "desde": 186800,
       "descripcion": null
     },
@@ -13926,25 +13926,6 @@
       "descripcion": null
     },
     {
-      "id": "er-velas-x10-unidades-1713",
-      "tipo": "variedades",
-      "nombre": "Velas X10 Unidades",
-      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/1713-velas-x10-unidades-1.webp?v=1784071003",
-      "url": "https://www.dctecnology.xyz/?producto=er-velas-x10-unidades-1713",
-      "variantes": [
-        {
-          "nombre": "Unidad",
-          "precio": 5000,
-          "precio_anterior": null
-        }
-      ],
-      "sincronizado": true,
-      "oculto": true,
-      "existencias": 0,
-      "desde": 5000,
-      "descripcion": null
-    },
-    {
       "id": "er-set-destornilladores-6-piezas-1719",
       "tipo": "variedades",
       "nombre": "Set Destornilladores 6 Piezas",
@@ -14130,7 +14111,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 3,
+      "existencias": 2,
       "desde": 14000,
       "descripcion": null
     },
@@ -14434,7 +14415,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 1,
+      "existencias": 0,
       "desde": 89900,
       "descripcion": null
     },
@@ -14453,7 +14434,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 4,
+      "existencias": 3,
       "desde": 66000,
       "descripcion": null
     },
@@ -14757,7 +14738,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 12,
+      "existencias": 11,
       "desde": 57000,
       "descripcion": null
     },
@@ -15329,25 +15310,6 @@
       "oculto": true,
       "existencias": 3,
       "desde": 67500,
-      "descripcion": null
-    },
-    {
-      "id": "er-manguera-de-15-metros-1834",
-      "tipo": "variedades",
-      "nombre": "Manguera de 15 Metros",
-      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/1834-manguera-de-15-metros-1-5655c20c.webp?v=1788230664",
-      "url": "https://www.dctecnology.xyz/?producto=er-manguera-de-15-metros-1834",
-      "variantes": [
-        {
-          "nombre": "Unidad",
-          "precio": 23900,
-          "precio_anterior": null
-        }
-      ],
-      "sincronizado": true,
-      "oculto": true,
-      "existencias": 0,
-      "desde": 23900,
       "descripcion": null
     },
     {
@@ -16375,7 +16337,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 6,
+      "existencias": 7,
       "desde": 87800,
       "descripcion": null
     },
@@ -16833,7 +16795,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 6,
+      "existencias": 5,
       "desde": 44900,
       "descripcion": null
     },
@@ -16966,7 +16928,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 20,
+      "existencias": 19,
       "desde": 29900,
       "descripcion": null
     },
@@ -17061,27 +17023,8 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 4,
-      "desde": 59900,
-      "descripcion": null
-    },
-    {
-      "id": "er-smart-watch-x10-pro-max-314",
-      "tipo": "tecnologia",
-      "nombre": "Smart Watch X10 Pro Max",
-      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/1987-smart-watch-x10-pro-max-1-8e882402.webp?v=1791482650",
-      "url": "https://www.dctecnology.xyz/?producto=er-smart-watch-x10-pro-max-314",
-      "variantes": [
-        {
-          "nombre": "Unidad",
-          "precio": 84000,
-          "precio_anterior": null
-        }
-      ],
-      "sincronizado": true,
-      "oculto": true,
       "existencias": 3,
-      "desde": 84000,
+      "desde": 59900,
       "descripcion": null
     },
     {
@@ -17860,7 +17803,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 6,
+      "existencias": 5,
       "desde": 9200,
       "descripcion": null
     },
@@ -17936,7 +17879,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 5,
+      "existencias": 1,
       "desde": 10800,
       "descripcion": null
     },
@@ -17993,7 +17936,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 8,
+      "existencias": 9,
       "desde": 112400,
       "descripcion": null
     },
@@ -18316,7 +18259,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 21,
+      "existencias": 20,
       "desde": 146300,
       "descripcion": null
     },
@@ -18449,7 +18392,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 6,
+      "existencias": 5,
       "desde": 74100,
       "descripcion": null
     },
@@ -18546,25 +18489,6 @@
       "oculto": true,
       "existencias": 3,
       "desde": 33000,
-      "descripcion": null
-    },
-    {
-      "id": "er-hidrogel-a-k-en-humo-y-luz-2137",
-      "tipo": "variedades",
-      "nombre": "Hidrogel A-k en Humo y Luz",
-      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2137-hidrogel-a-k-en-humo-y-luz-1-c86d38d0.webp?v=1796055215",
-      "url": "https://www.dctecnology.xyz/?producto=er-hidrogel-a-k-en-humo-y-luz-2137",
-      "variantes": [
-        {
-          "nombre": "Unidad",
-          "precio": 74900,
-          "precio_anterior": null
-        }
-      ],
-      "sincronizado": true,
-      "oculto": true,
-      "existencias": 2,
-      "desde": 74900,
       "descripcion": null
     },
     {
@@ -18829,7 +18753,7 @@
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 1,
+      "existencias": 9,
       "desde": 134700,
       "descripcion": null
     },
@@ -18849,6 +18773,25 @@
       "sincronizado": true,
       "oculto": true,
       "existencias": 4,
+      "desde": 14700,
+      "descripcion": null
+    },
+    {
+      "id": "er-bolas-de-cristal-para-masaje-facial-ok-039-2172",
+      "tipo": "variedades",
+      "nombre": "Bolas de Cristal para Masaje Facial – OK-039",
+      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2172-bolas-de-cristal-para-masaje-facial-ok-039-1-5cb17284.webp?v=1796258617",
+      "url": "https://www.dctecnology.xyz/?producto=er-bolas-de-cristal-para-masaje-facial-ok-039-2172",
+      "variantes": [
+        {
+          "nombre": "Unidad",
+          "precio": 14700,
+          "precio_anterior": null
+        }
+      ],
+      "sincronizado": true,
+      "oculto": true,
+      "existencias": 11,
       "desde": 14700,
       "descripcion": null
     },
@@ -18907,6 +18850,25 @@
       "oculto": true,
       "existencias": 5,
       "desde": 88500,
+      "descripcion": null
+    },
+    {
+      "id": "er-iniciador-baterias-portatil-jmd-6s-2178",
+      "tipo": "variedades",
+      "nombre": "Iniciador Baterias Portatil JMD-6S",
+      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2178-iniciador-baterias-portatil-jmd-6s-1-1edc6baa.webp?v=1796319264",
+      "url": "https://www.dctecnology.xyz/?producto=er-iniciador-baterias-portatil-jmd-6s-2178",
+      "variantes": [
+        {
+          "nombre": "Unidad",
+          "precio": 62100,
+          "precio_anterior": null
+        }
+      ],
+      "sincronizado": true,
+      "oculto": true,
+      "existencias": 4,
+      "desde": 62100,
       "descripcion": null
     },
     {
@@ -18987,26 +18949,6 @@
       "descripcion": null
     },
     {
-      "id": "er-audifonos-inalambricos-yookie-open-ear-es49-2184",
-      "tipo": "tecnologia",
-      "marca": "Yookie",
-      "nombre": "Audifonos Inalambricos Yookie Open-ear – ES49",
-      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2184-audifonos-inalambricos-yookie-open-ear-es49-1-fefcf2a3.webp?v=1796670894",
-      "url": "https://www.dctecnology.xyz/?producto=er-audifonos-inalambricos-yookie-open-ear-es49-2184",
-      "variantes": [
-        {
-          "nombre": "Unidad",
-          "precio": 46500,
-          "precio_anterior": null
-        }
-      ],
-      "sincronizado": true,
-      "oculto": true,
-      "existencias": 18,
-      "desde": 46500,
-      "descripcion": null
-    },
-    {
       "id": "er-audifonos-inalambricos-yookie-rgb-eb35-2185",
       "tipo": "tecnologia",
       "marca": "Yookie",
@@ -19047,23 +18989,118 @@
       "descripcion": null
     },
     {
-      "id": "er-power-bank-solar-yookie-50000mah-yo115-2187",
-      "tipo": "tecnologia",
-      "marca": "Yookie",
-      "nombre": "Power Bank Solar Yookie 50000mAh - YO115",
-      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2187-power-bank-solar-yookie-50000mah-yo115-1-b1df9a77.webp?v=1796675210",
-      "url": "https://www.dctecnology.xyz/?producto=er-power-bank-solar-yookie-50000mah-yo115-2187",
+      "id": "er-manguera-8-metros-elastica-2188",
+      "tipo": "variedades",
+      "nombre": "Manguera 8 Metros Elastica",
+      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2188-manguera-8-metros-elastica-1-660ef643.webp?v=1796839884",
+      "url": "https://www.dctecnology.xyz/?producto=er-manguera-8-metros-elastica-2188",
       "variantes": [
         {
           "nombre": "Unidad",
-          "precio": 180000,
+          "precio": 21800,
           "precio_anterior": null
         }
       ],
       "sincronizado": true,
       "oculto": true,
-      "existencias": 19,
-      "desde": 180000,
+      "existencias": 50,
+      "desde": 21800,
+      "descripcion": null
+    },
+    {
+      "id": "er-barra-de-sonido-bluetooth-okey-v70-2189",
+      "tipo": "tecnologia",
+      "nombre": "Barra de Sonido Bluetooth Okey - V70",
+      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2189-barra-de-sonido-bluetooth-okey-v70-1-15fc905a.webp?v=1796840952",
+      "url": "https://www.dctecnology.xyz/?producto=er-barra-de-sonido-bluetooth-okey-v70-2189",
+      "variantes": [
+        {
+          "nombre": "Unidad",
+          "precio": 81800,
+          "precio_anterior": null
+        }
+      ],
+      "sincronizado": true,
+      "oculto": true,
+      "existencias": 3,
+      "desde": 81800,
+      "descripcion": null
+    },
+    {
+      "id": "er-barra-de-sonido-bluetooth-bs-10-2190",
+      "tipo": "tecnologia",
+      "nombre": "Barra de Sonido Bluetooth - BS-10",
+      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2190-barra-de-sonido-bluetooth-bs-10-1-ce4bc55d.webp?v=1796841710",
+      "url": "https://www.dctecnology.xyz/?producto=er-barra-de-sonido-bluetooth-bs-10-2190",
+      "variantes": [
+        {
+          "nombre": "Unidad",
+          "precio": 213000,
+          "precio_anterior": null
+        }
+      ],
+      "sincronizado": true,
+      "oculto": true,
+      "existencias": 1,
+      "desde": 213000,
+      "descripcion": null
+    },
+    {
+      "id": "er-parlante-bluetooth-alaxe-spot-2191",
+      "tipo": "tecnologia",
+      "nombre": "Parlante Bluetooth Alaxe Spot",
+      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2191-parlante-bluetooth-alaxe-spot-1-71c929d2.webp?v=1796843309",
+      "url": "https://www.dctecnology.xyz/?producto=er-parlante-bluetooth-alaxe-spot-2191",
+      "variantes": [
+        {
+          "nombre": "Unidad",
+          "precio": 77700,
+          "precio_anterior": null
+        }
+      ],
+      "sincronizado": true,
+      "oculto": true,
+      "existencias": 3,
+      "desde": 77700,
+      "descripcion": null
+    },
+    {
+      "id": "er-audifonos-inalambricos-clip-on-okey-yxg-30-2192",
+      "tipo": "tecnologia",
+      "nombre": "Audifonos Inalambricos Clip-on Okey - YXG-30",
+      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2192-audifonos-inalambricos-clip-on-okey-yxg-30-1-d04180e6.webp?v=1796844668",
+      "url": "https://www.dctecnology.xyz/?producto=er-audifonos-inalambricos-clip-on-okey-yxg-30-2192",
+      "variantes": [
+        {
+          "nombre": "Unidad",
+          "precio": 54500,
+          "precio_anterior": null
+        }
+      ],
+      "sincronizado": true,
+      "oculto": true,
+      "existencias": 3,
+      "desde": 54500,
+      "descripcion": null
+    },
+    {
+      "id": "er-cargador-completo-samsung-45w-tipo-c-2193",
+      "tipo": "tecnologia",
+      "marca": "Samsung",
+      "nombre": "Cargador Completo Samsung 45W Tipo C",
+      "imagen": "https://emprendered.com.co/storage/shop/front/img/products/2193-cargador-completo-samsung-45w-tipo-c-1-cd492eed.webp?v=1796846019",
+      "url": "https://www.dctecnology.xyz/?producto=er-cargador-completo-samsung-45w-tipo-c-2193",
+      "variantes": [
+        {
+          "nombre": "Unidad",
+          "precio": 20300,
+          "precio_anterior": null
+        }
+      ],
+      "sincronizado": true,
+      "oculto": true,
+      "existencias": 3,
+      "desde": 20300,
       "descripcion": null
     }
   ]
