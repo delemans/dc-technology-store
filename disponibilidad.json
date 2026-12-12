@@ -2,10 +2,12 @@
  "_nota": "Generado por herramientas/disponibilidad-proveedores.mjs: lo que no se muestra porque ya no lo hay en ANC ni en Emprende Red.",
  "fuente": "tienda pública de ANC (el portal no respondió)",
  "ocultos": {
+  "reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable": "Agotado o retirado en ANC",
   "powerbank-portatil-recargable-20-000-mah": "Agotado o retirado en ANC",
   "auriculares-inalambricos-m19-con-powerbank": "ANC ya no ofrece este producto",
   "reloj-inteligente-smartwatch-h19": "ANC ya no ofrece este producto",
   "reloj-inteligente-smartwatch-z90": "ANC ya no ofrece este producto",
+  "reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable": "Agotado o retirado en ANC",
   "reloj-inteligente-smartwatch-m9": "ANC ya no ofrece este producto",
   "disney-plus": "Agotado o retirado en ANC",
   "iptv-smarters": "ANC ya no ofrece este producto",
@@ -952,7 +954,7 @@
  },
  "existencias": {
   "reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados": {
-   "Unidad Completa": 2
+   "Unidad Completa": 1
   },
   "diademas-inalambricas-cr-8-con-luces-r9s7x": {
    "Unidad Completa": 7
@@ -960,18 +962,12 @@
   "diademas-gamer-a3s-alambrico": {
    "Unidad Gamer": 3
   },
-  "reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable": {
-   "Acero Inoxidable": 2
-  },
   "auriculares-inalambricos-de-gancho-sp16": {
    "Unidad Estándar": 4
   },
   "auriculares-inalambricos-m25-con-powerbank": {
    "Gamer M25": 3
-  },
-  "reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable": {
-   "Acero de Lujo P13": 3
   }
  },
- "actualizado": "2026-12-10T11:01:18.401Z"
+ "actualizado": "2026-12-12T04:26:42.324Z"
 }

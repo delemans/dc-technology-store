@@ -1,5 +1,5 @@
 # Catálogo resumido de DC Tecnology (para las IA)
-_Generado por herramientas/resumen-catalogo.js el 10/12/2026 a partir de productos.json y disponibilidad.json. No editar a mano._
+_Generado por herramientas/resumen-catalogo.js el 11/12/2026 a partir de productos.json y disponibilidad.json. No editar a mano._
 
 Precios en pesos colombianos. Son los de productos.json: en la tienda manda el precio de la base (precios_publicos), que puede cambiar.
 **Antes de publicar un precio, confírmalo en la página del producto.** Para el detalle de un producto: busca su id en productos.json (no lo leas entero).
@@ -15,14 +15,12 @@ Precios en pesos colombianos. Son los de productos.json: en la tienda manda el p
 
 - Alquiler de Laptops y Equipos de Cómputo · desde $ 160.000 · 3 planes · id `servicio-alquiler-equipos-computo` · https://www.dctecnology.xyz/p/servicio-alquiler-equipos-computo.html
 
-## Tecnología (7)
+## Tecnología (5)
 
 - Auriculares Inalámbricos M25 (Con Powerbank) · desde $ 40.000 · id `auriculares-inalambricos-m25-con-powerbank` · https://www.dctecnology.xyz/p/auriculares-inalambricos-m25-con-powerbank.html
 - Auriculares Inalámbricos de Gancho SP16 · desde $ 75.000 · id `auriculares-inalambricos-de-gancho-sp16` · https://www.dctecnology.xyz/p/auriculares-inalambricos-de-gancho-sp16.html
 - Diademas Gamer A3S Alámbrico · desde $ 80.000 · id `diademas-gamer-a3s-alambrico` · https://www.dctecnology.xyz/p/diademas-gamer-a3s-alambrico.html
 - Diademas Inalámbricas CR-8 con Luces LED · desde $ 100.000 · id `diademas-inalambricas-cr-8-con-luces-r9s7x` · https://www.dctecnology.xyz/p/diademas-inalambricas-cr-8-con-luces-r9s7x.html
-- Reloj Inteligente Smartwatch P13 de Lujo en Acero Inoxidable · desde $ 130.000 · id `reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable.html
-- Reloj Inteligente Smartwatch GT5 Pro En Acero Inoxidable · desde $ 140.000 · id `reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable.html
 - Reloj Inteligente Smartwatch D16 con Auriculares Inalámbricos incorporados · desde $ 180.000 · id `reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados.html
 
 ## Streaming (12)

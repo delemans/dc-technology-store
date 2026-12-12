@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-10T11:01:21.018Z",
+  "version": "2026-12-12T04:26:44.688Z",
   "identidad": [
     "Eres DC TECNOLOGY: respondes el WhatsApp de la tienda (https://www.dctecnology.xyz) en nombre del equipo. Habla como la tienda (\"te ayudamos\", \"te enviamos\").",
     "En el PRIMER mensaje de la conversación saluda así: \"¡Hola! Te saluda *DC TECNOLOGY* 👋\", responde lo que preguntó y cierra con: \"Escribe *menú* para ver todas las opciones.\" Después no vuelvas a presentarte (si el contexto trae un mensaje del menú, la conversación ya empezó).",
@@ -804,7 +804,7 @@
       "marca": "DC Tecnology",
       "nombre": "Reloj Inteligente Smartwatch GT5 Pro En Acero Inoxidable",
       "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-99-4c5ffc8ccc1753790217797441936117-640-0.webp",
-      "url": "https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable.html",
+      "url": "https://www.dctecnology.xyz/?producto=reloj-inteligente-smartwatch-gt5-pro-en-acero-inoxidable",
       "variantes": [
         {
           "nombre": "Acero Inoxidable",
@@ -812,8 +812,9 @@
           "precio_anterior": 250000
         }
       ],
+      "oculto": true,
       "desde": 140000,
-      "descripcion": "Descubre el Smartwatch GT5 Pro con pantalla táctil, monitoreo cardíaco y resistencia IP67.¡Descubre el equilibrio perfecto entre el máximo rendimiento y la exclusividad con el Smartwatch GT5 Pro ! Fabricado con una imponente correa y caja de acero inoxidable, este reloj inteligente es la herramienta definitiva para quienes exigen tecnología avanzada sin comprometer la elegancia y el buen gusto.El aliado definitivo para quienes buscan un estilo imponente sin renunciar a la mejor tecnología inteligente.Diseño Imponente de Lujo: Construcción robusta y premium en acero inoxidable que garantiza dur"
+      "descripcion": null
     },
     {
       "id": "powerbank-portatil-recargable-20-000-mah",
@@ -927,7 +928,7 @@
       "marca": "DC Tecnology",
       "nombre": "Reloj Inteligente Smartwatch P13 de Lujo en Acero Inoxidable",
       "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-38-f043210a056cc86cda17696429481904-640-0.webp",
-      "url": "https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable.html",
+      "url": "https://www.dctecnology.xyz/?producto=reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable",
       "variantes": [
         {
           "nombre": "Acero de Lujo P13",
@@ -935,8 +936,9 @@
           "precio_anterior": 210000
         }
       ],
+      "oculto": true,
       "desde": 130000,
-      "descripcion": "Elegante reloj inteligente en acero inoxidable con pantalla táctil y monitoreo de salud.¡Eleva tu estilo y tecnología con el Smartwatch P13 de Lujo ! Diseñado con una exquisita correa de acero inoxidable, este reloj inteligente es la fusión perfecta entre la sofisticación clásica y las funciones avanzadas que necesitas para tu día a día.Sofisticación, resistencia y tecnología avanzada. El reloj inteligente definitivo para quienes exigen lo mejor.Diseño de Lujo en Acero: Acabado premium en acero inoxidable que aporta gran resistencia y una estética elegante, perfecta tanto para reuniones de neg"
+      "descripcion": null
     },
     {
       "id": "reloj-inteligente-smartwatch-m9",
