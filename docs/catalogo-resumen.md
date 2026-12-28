@@ -23,8 +23,9 @@ Precios en pesos colombianos. Son los de productos.json: en la tienda manda el p
 - Diademas Inalámbricas CR-8 con Luces LED · desde $ 100.000 · id `diademas-inalambricas-cr-8-con-luces-r9s7x` · https://www.dctecnology.xyz/p/diademas-inalambricas-cr-8-con-luces-r9s7x.html
 - Reloj Inteligente Smartwatch D16 con Auriculares Inalámbricos incorporados · desde $ 180.000 · id `reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados.html
 
-## Streaming (13)
+## Streaming (14)
 
+- Max (HBO) · desde $ 8.000 · 3 planes · id `hbo-max` · https://www.dctecnology.xyz/p/hbo-max.html
 - Vix Premium · desde $ 8.000 · id `vix-premium` · https://www.dctecnology.xyz/p/vix-premium.html
 - Prime Video Ultra HD · desde $ 10.000 · id `prime-video` · https://www.dctecnology.xyz/p/prime-video.html
 - Crunchyroll Mega Fan · desde $ 10.000 · id `crunchyroll` · https://www.dctecnology.xyz/p/crunchyroll.html
