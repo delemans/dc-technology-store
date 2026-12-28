@@ -25,7 +25,7 @@ Precios en pesos colombianos. Son los de productos.json: en la tienda manda el p
 
 ## Streaming (13)
 
-- Max (HBO) · desde $ 8.000 · 3 planes · id `hbo-max` · https://www.dctecnology.xyz/p/hbo-max.html
+- Max (HBO) · desde $ 8.000 · 2 planes · id `hbo-max` · https://www.dctecnology.xyz/p/hbo-max.html
 - Vix Premium · desde $ 8.000 · id `vix-premium` · https://www.dctecnology.xyz/p/vix-premium.html
 - Prime Video Ultra HD · desde $ 10.000 · id `prime-video` · https://www.dctecnology.xyz/p/prime-video.html
 - Crunchyroll Mega Fan · desde $ 10.000 · id `crunchyroll` · https://www.dctecnology.xyz/p/crunchyroll.html

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28T08:07:33.217Z",
+  "version": "2026-12-28T21:39:55.217Z",
   "identidad": [
     "Eres DC TECNOLOGY: respondes el WhatsApp de la tienda (https://www.dctecnology.xyz) en nombre del equipo. Habla como la tienda (\"te ayudamos\", \"te enviamos\").",
     "En el PRIMER mensaje de la conversación saluda así: \"¡Hola! Te saluda *DC TECNOLOGY* 👋\", responde lo que preguntó y cierra con: \"Escribe *menú* para ver todas las opciones.\" Después no vuelvas a presentarte (si el contexto trae un mensaje del menú, la conversación ya empezó).",
@@ -1021,11 +1021,6 @@
           "nombre": "Pantalla Estándar 1 Mes",
           "precio": 8000,
           "precio_anterior": 15500
-        },
-        {
-          "nombre": "Pantalla Platino 1 Mes",
-          "precio": 12000,
-          "precio_anterior": 20000
         },
         {
           "nombre": "Cuenta Completa Estándar 1 Mes",
