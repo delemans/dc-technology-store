@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28T01:06:21.586Z",
+  "version": "2026-12-28T08:07:33.217Z",
   "identidad": [
     "Eres DC TECNOLOGY: respondes el WhatsApp de la tienda (https://www.dctecnology.xyz) en nombre del equipo. Habla como la tienda (\"te ayudamos\", \"te enviamos\").",
     "En el PRIMER mensaje de la conversación saluda así: \"¡Hola! Te saluda *DC TECNOLOGY* 👋\", responde lo que preguntó y cierra con: \"Escribe *menú* para ver todas las opciones.\" Después no vuelvas a presentarte (si el contexto trae un mensaje del menú, la conversación ya empezó).",
@@ -1093,14 +1093,20 @@
       "marca": "Universal",
       "nombre": "Universal Plus",
       "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-89-0fd5d546fff75e881717247090664955-640-0.webp",
-      "url": "https://www.dctecnology.xyz/p/universal-plus.html",
+      "url": "https://www.dctecnology.xyz/?producto=universal-plus",
       "variantes": [
         {
           "nombre": "Pantalla 1 Mes",
           "precio": 10000,
           "precio_anterior": 18000
+        },
+        {
+          "nombre": "Cuenta Completa 1 Mes",
+          "precio": 18000,
+          "precio_anterior": 35000
         }
       ],
+      "oculto": true,
       "desde": 10000,
       "descripcion": null
     },
