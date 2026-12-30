@@ -29,7 +29,7 @@
   "pin-virtual-roblox": "Agotado o retirado en ANC",
   "pin-virtual-razer-gold": "Sin proveedor (no está en ANC ni en Emprende Red)",
   "pin-virtual-imvu": "Sin proveedor (no está en ANC ni en Emprende Red)",
-  "pin-virtual-mcafee": "Agotado o retirado en ANC",
+  "pin-virtual-mcafee": "ANC ya no ofrece este producto",
   "pin-virtual-datacredito": "Agotado o retirado en ANC",
   "pin-virtual-uber": "Sin proveedor (no está en ANC ni en Emprende Red)",
   "directv-prepago-4s7gd": "Sin proveedor (no está en ANC ni en Emprende Red)",
@@ -969,5 +969,5 @@
    "Gamer M25": 3
   }
  },
- "actualizado": "2026-12-28T21:39:53.758Z"
+ "actualizado": "2026-12-30T07:54:59.926Z"
 }
