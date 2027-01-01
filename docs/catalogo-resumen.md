@@ -1,5 +1,5 @@
 # Catálogo resumido de DC Tecnology (para las IA)
-_Generado por herramientas/resumen-catalogo.js el 30/12/2026 a partir de productos.json y disponibilidad.json. No editar a mano._
+_Generado por herramientas/resumen-catalogo.js el 1/1/2027 a partir de productos.json y disponibilidad.json. No editar a mano._
 
 Precios en pesos colombianos. Son los de productos.json: en la tienda manda el precio de la base (precios_publicos), que puede cambiar.
 **Antes de publicar un precio, confírmalo en la página del producto.** Para el detalle de un producto: busca su id en productos.json (no lo leas entero).
@@ -23,7 +23,7 @@ Precios en pesos colombianos. Son los de productos.json: en la tienda manda el p
 - Diademas Inalámbricas CR-8 con Luces LED · desde $ 100.000 · id `diademas-inalambricas-cr-8-con-luces-r9s7x` · https://www.dctecnology.xyz/p/diademas-inalambricas-cr-8-con-luces-r9s7x.html
 - Reloj Inteligente Smartwatch D16 con Auriculares Inalámbricos incorporados · desde $ 180.000 · id `reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados` · https://www.dctecnology.xyz/p/reloj-inteligente-smartwatch-d16-con-auriculares-inalambricos-incorporados.html
 
-## Streaming (13)
+## Streaming (14)
 
 - Max (HBO) · desde $ 8.000 · 2 planes · id `hbo-max` · https://www.dctecnology.xyz/p/hbo-max.html
 - Vix Premium · desde $ 8.000 · id `vix-premium` · https://www.dctecnology.xyz/p/vix-premium.html
@@ -37,6 +37,7 @@ Precios en pesos colombianos. Son los de productos.json: en la tienda manda el p
 - Spotify Premium · desde $ 14.000 · 2 planes · id `spotify-premium` · https://www.dctecnology.xyz/p/spotify-premium.html
 - Disney Plus Premium · desde $ 15.000 · id `disney-plus` · https://www.dctecnology.xyz/p/disney-plus.html
 - Netflix Premium 4K · desde $ 17.000 · id `netflix` · https://www.dctecnology.xyz/p/netflix.html
+- Combo de 3 o 4 Plataformas · desde $ 30.000 · 4 planes · id `combo-3-o-4-plataformas` · https://www.dctecnology.xyz/p/combo-3-o-4-plataformas.html
 - DirecTV Go · desde $ 35.000 · id `directv-go` · https://www.dctecnology.xyz/p/directv-go.html
 
 ## Licencias (2)
