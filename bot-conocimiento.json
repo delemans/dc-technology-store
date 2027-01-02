@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-01T23:38:19.357Z",
+  "version": "2027-01-02T06:16:44.498Z",
   "identidad": [
     "Eres DC TECNOLOGY: respondes el WhatsApp de la tienda (https://www.dctecnology.xyz) en nombre del equipo. Habla como la tienda (\"te ayudamos\", \"te enviamos\").",
     "En el PRIMER mensaje de la conversación saluda así: \"¡Hola! Te saluda *DC TECNOLOGY* 👋\", responde lo que preguntó y cierra con: \"Escribe *menú* para ver todas las opciones.\" Después no vuelvas a presentarte (si el contexto trae un mensaje del menú, la conversación ya empezó).",
@@ -1015,7 +1015,7 @@
       "marca": "Max",
       "nombre": "Max (HBO)",
       "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/diseno-sin-titulo-2024-08-27t101929-364-5d53c57354216ecd4417247719752817-640-0.webp",
-      "url": "https://www.dctecnology.xyz/p/hbo-max.html",
+      "url": "https://www.dctecnology.xyz/?producto=hbo-max",
       "variantes": [
         {
           "nombre": "Pantalla Estándar 1 Mes",
@@ -1023,11 +1023,22 @@
           "precio_anterior": 15500
         },
         {
+          "nombre": "Pantalla Platino 1 Mes",
+          "precio": 12000,
+          "precio_anterior": 20000
+        },
+        {
           "nombre": "Cuenta Completa Estándar 1 Mes",
           "precio": 18000,
           "precio_anterior": 27000
+        },
+        {
+          "nombre": "Cuenta Completa Platino 1 Mes",
+          "precio": 25000,
+          "precio_anterior": 34000
         }
       ],
+      "oculto": true,
       "desde": 8000,
       "descripcion": null
     },
@@ -1204,7 +1215,7 @@
       "tipo": "streaming",
       "nombre": "Combo de 3 o 4 Plataformas",
       "imagen": "https://acdn-us.mitiendanube.com/stores/004/384/271/products/con-o-sin-27-d4f74a2f140931c33b17534930007986-640-0.webp",
-      "url": "https://www.dctecnology.xyz/p/combo-3-o-4-plataformas.html",
+      "url": "https://www.dctecnology.xyz/?producto=combo-3-o-4-plataformas",
       "variantes": [
         {
           "nombre": "Netflix + Prime Video + Disney Premium + Max",
@@ -1227,8 +1238,9 @@
           "precio_anterior": null
         }
       ],
+      "oculto": true,
       "desde": 30000,
-      "descripcion": "Varias plataformas en un solo pedido: un perfil en cada una.Prohibido usar, vincular o reproducir el producto en más dispositivos de los permitidos (1 por cada plataforma del combo).Prohibido modificar correo, contraseña, PIN, perfiles o datos de facturación bajo cualquier motivo.Prohibido compartir, revender o transferir el acceso a terceros.Netflix + Prime + Disney + Max: Netflix + Prime Video + Disney Plus + Max: un (1) perfil en cada plataforma, cada uno para 1 solo dispositivo.Netflix + Prime + Disney: Netflix + Prime Video + Disney Plus: un (1) perfil en cada plataforma, cada uno para 1 "
+      "descripcion": null
     },
     {
       "id": "directv-go",

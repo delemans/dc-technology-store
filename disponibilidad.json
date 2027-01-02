@@ -9,8 +9,10 @@
   "reloj-inteligente-smartwatch-z90": "ANC ya no ofrece este producto",
   "reloj-inteligente-smartwatch-p13-de-lujo-en-acero-inoxidable": "Agotado o retirado en ANC",
   "reloj-inteligente-smartwatch-m9": "ANC ya no ofrece este producto",
+  "hbo-max": "Agotado o retirado en ANC",
   "universal-plus": "Agotado o retirado en ANC",
   "iptv-smarters": "ANC ya no ofrece este producto",
+  "combo-3-o-4-plataformas": "Agotado o retirado en ANC",
   "youtube-premium": "Agotado o retirado en ANC",
   "capcut-pro": "Agotado o retirado en ANC",
   "duolingo-super": "Agotado o retirado en ANC",
@@ -928,10 +930,6 @@
   "prime-video": {
    "Cuenta Completa (6 Dispositivos)": "ANC ya no ofrece este plan"
   },
-  "hbo-max": {
-   "Pantalla Platino 1 Mes": "Agotado en ANC",
-   "Cuenta Completa Platino 1 Mes": "ANC ya no ofrece este plan"
-  },
   "crunchyroll": {
    "Cuenta Completa 1 Mes": "ANC ya no ofrece este plan"
   },
@@ -968,5 +966,5 @@
    "Gamer M25": 3
   }
  },
- "actualizado": "2027-01-01T23:38:17.155Z"
+ "actualizado": "2027-01-02T06:16:41.979Z"
 }
